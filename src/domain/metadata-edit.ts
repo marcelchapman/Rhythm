@@ -347,6 +347,26 @@ function put(
     .prepare("UPDATE metadata_edits SET phase=?,journal=?,error=? WHERE id=?")
     .run(phase, JSON.stringify(journal), error ?? null, id);
 }
+function recordRecoveryFailure(
+  l: Library,
+  id: string,
+  error: unknown,
+  stagedJournal?: Journal,
+) {
+  // The committed phase was written in the same transaction as the receipt.
+  l.db
+    .prepare(
+      `UPDATE metadata_edits SET
+        phase=CASE WHEN phase='committed' THEN phase ELSE 'recovery-required' END,
+        journal=CASE WHEN phase='committed' THEN journal ELSE COALESCE(?,journal) END,
+        error=? WHERE id=?`,
+    )
+    .run(
+      stagedJournal ? JSON.stringify(stagedJournal) : null,
+      String(error),
+      id,
+    );
+}
 function rootOf(l: Library, rootId: string) {
   const root = l.db
     .prepare(
@@ -452,7 +472,8 @@ function commit(
         (receipt.digest === j.originalSha256 &&
           receipt.device === j.original.device &&
           receipt.inode === j.original.inode) ||
-        (receipt.digest === digest &&
+        (j.strategy !== "in-place" &&
+          receipt.digest === digest &&
           receipt.device === device &&
           receipt.inode === inode)
       )
@@ -509,6 +530,27 @@ function commit(
 }
 async function reconcile(l: Library, j: Journal, timing?: MetadataTiming) {
   checkTrack(l, j);
+  // A receipt for a different revision cannot finalize this in-place commit.
+  if (
+    j.strategy === "in-place" &&
+    (!j.candidateSha256 ||
+      !l.db
+        .prepare(
+          `SELECT 1 FROM managed_file_receipts
+            WHERE trackId=? AND rootId=? AND relative=? AND device=? AND inode=? AND digest=?`,
+        )
+        .get(
+          j.trackId,
+          j.root.id,
+          j.relative,
+          j.original.device,
+          j.original.inode,
+          j.candidateSha256,
+        ))
+  )
+    throw new Error(
+      "Current receipt does not match the committed metadata edit.",
+    );
   await validateCurrentManagedReceipt(
     l.db,
     j.root,
@@ -888,9 +930,16 @@ export async function editManagedFlac(
     return { status: "committed" as const, editId: id, track: reconciled };
   } catch (error) {
     if (id && journal && !(error instanceof MetadataEditInterruption)) {
-      await recoverOne(l, id, journal).catch((recovery) =>
-        put(l, id!, "recovery-required", journal!, String(recovery)),
-      );
+      try {
+        await recoverOne(l, id, journal);
+      } catch (recovery) {
+        recordRecoveryFailure(
+          l,
+          id,
+          recovery,
+          journal.strategy === "in-place" ? undefined : journal,
+        );
+      }
       const phase = l.db
         .prepare("SELECT phase FROM metadata_edits WHERE id=?")
         .get(id)?.phase;
@@ -927,8 +976,10 @@ function originalReceipt(l: Library, j: Journal) {
   )
     throw new Error("Original receipt no longer agrees with recovery.");
 }
-/** No backup or pathname cleanup. Only adopt exact, fully verified candidate bytes. */
+/** Replay only a complete uncommitted rewrite. */
 async function recoverInPlace(l: Library, id: string, j: Journal) {
+  originalReceipt(l, j);
+  let candidate: Buffer | undefined;
   try {
     await validateMediaRoot(j.root);
     const { bytes, digest } = await withObservedFile(
@@ -937,51 +988,18 @@ async function recoverInPlace(l: Library, id: string, j: Journal) {
       undefined,
       (observed) => ({ bytes: observed.bytes, digest: observed.digest }),
     );
-    if (digest === j.originalSha256) {
-      originalReceipt(l, j);
-      put(l, id, "aborted", j);
-      return;
-    }
-    if (
-      !j.writeStarted ||
-      !j.candidateSha256 ||
-      !j.audioSha256 ||
-      digest !== j.candidateSha256
-    )
-      throw new Error(
-        "Interrupted in-place rewrite does not match the verified candidate.",
-      );
-    const metadata = await worker<TrackMetadata>({
-      mode: "recover-in-place",
-      candidate: bytes,
-      patch: j.patch,
-      filename: j.filename,
-      audioSha256: j.audioSha256,
-    });
-    // Normal filesystem flush, followed by another identity/content check.
-    const handle = await open(
-      j.filename,
-      constants.O_RDONLY | constants.O_NOFOLLOW,
-    );
-    try {
-      const info = await handle.stat({ bigint: true });
+    if (digest !== j.originalSha256) {
       if (
-        String(info.dev) !== j.original.device ||
-        String(info.ino) !== j.original.inode
+        !j.writeStarted ||
+        !j.candidateSha256 ||
+        !j.audioSha256 ||
+        digest !== j.candidateSha256
       )
-        throw new Error("Metadata target changed during recovery.");
-      await handle.sync();
-    } finally {
-      await handle.close();
+        throw new Error(
+          "Interrupted in-place rewrite does not match the verified candidate.",
+        );
+      candidate = bytes;
     }
-    await withObservedFile(
-      j.filename,
-      j.original,
-      j.candidateSha256,
-      (observed) => commit(l, id, j, observed, metadata),
-    );
-    await reconcile(l, j);
-    put(l, id, "done", j);
   } catch (error) {
     // An interrupted rewrite cannot be rolled back. Preserve the receipt and file;
     // release the global operation lock so the existing Locate flow can repair it.
@@ -1000,7 +1018,43 @@ async function recoverInPlace(l: Library, id: string, j: Journal) {
       l.db.exec("ROLLBACK");
       throw dbError;
     }
+    return;
   }
+  if (!candidate) {
+    put(l, id, "aborted", j);
+    return;
+  }
+  const metadata = await worker<TrackMetadata>({
+    mode: "recover-in-place",
+    candidate,
+    patch: j.patch,
+    filename: j.filename,
+    audioSha256: j.audioSha256,
+  });
+  // Normal filesystem flush, followed by another identity/content check.
+  const handle = await open(
+    j.filename,
+    constants.O_RDONLY | constants.O_NOFOLLOW,
+  );
+  try {
+    const info = await handle.stat({ bigint: true });
+    if (
+      String(info.dev) !== j.original.device ||
+      String(info.ino) !== j.original.inode
+    )
+      throw new Error("Metadata target changed during recovery.");
+    await handle.sync();
+  } finally {
+    await handle.close();
+  }
+  await withObservedFile(
+    j.filename,
+    j.original,
+    j.candidateSha256,
+    (observed) => commit(l, id, j, observed, metadata),
+  );
+  await reconcile(l, j);
+  put(l, id, "done", j);
 }
 async function recoverOne(l: Library, id: string, j: Journal) {
   const phase = String(
@@ -1010,11 +1064,20 @@ async function recoverOne(l: Library, id: string, j: Journal) {
   if (j.version !== 1) throw new Error("Unsupported metadata journal.");
   checkTrack(l, j);
   if (j.strategy === "in-place") {
-    await recoverInPlace(l, id, j);
+    if (phase === "committed") {
+      await reconcile(l, j);
+      put(l, id, "done", j);
+    } else {
+      await recoverInPlace(l, id, j);
+    }
     return;
   }
   await validateMediaRoot(j.root);
   if (!j.record) {
+    if (phase === "committed")
+      throw new Error(
+        "Committed metadata edit is missing its publication record.",
+      );
     await bytesAt(j.filename, j.original, j.originalSha256);
     if (
       (await readdir(path.dirname(j.filename))).some((n) =>
@@ -1139,11 +1202,7 @@ export async function recoverMetadataEdits(l: Library) {
         const j = JSON.parse(String(row.journal)) as Journal;
         await recoverOne(l, String(row.id), j);
       } catch (error) {
-        l.db
-          .prepare(
-            "UPDATE metadata_edits SET phase='recovery-required',error=? WHERE id=?",
-          )
-          .run(String(error), row.id);
+        recordRecoveryFailure(l, String(row.id), error);
       }
     }
   } finally {

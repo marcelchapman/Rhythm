@@ -183,12 +183,16 @@ verified afterward. A physical rewrite interrupted by process/OS failure can
 leave a file needing recovery, consistent with the practical in-place model used
 by desktop music editors. Startup accepts only the original bytes or the exact
 previously verified candidate on the original inode. It aborts an untouched
-operation or verifies and reconciles the complete candidate forward. Partial,
-missing or substituted results are not adopted: the file and existing receipt are
-preserved, the track is marked unavailable, and a terminal journal error permits
-the existing Locate File recovery path. No rollback is promised. Normal errors
-remain visible with concise guidance and a diagnostic reference, even if a fully
-written candidate can subsequently be reconciled.
+operation or verifies and reconciles the complete candidate forward. If the
+initial recovery inspection finds a partial, missing or substituted file before
+commit, Rio preserves the file and receipt, marks the track unavailable, and
+records a terminal error so the user can use Locate File. A complete candidate
+whose SQLite commit fails remains pending for startup retry. After SQLite
+commits, recovery preserves the journal and rechecks the file, receipt and catalog
+without replaying the transaction. A mismatch keeps the journal pending and blocks
+conflicting operations. No rollback is promised. Normal errors remain visible
+with concise guidance and a diagnostic reference, even if a fully written
+candidate can subsequently be reconciled.
 
 The UI harness supports `--noowners` for a disposable APFS image and
 `RIO_METADATA_EXTERNAL_PARENT` for an isolated disposable folder on an existing

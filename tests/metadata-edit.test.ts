@@ -24,6 +24,7 @@ import {
   recoverMetadataEdits,
 } from "../src/domain/metadata-edit";
 import { flacFixture, inspectFlac } from "./metadata-fixtures";
+import * as managedCopy from "../src/domain/managed-copy";
 import {
   validateManagedTrash,
   type MediaRoot,
@@ -629,11 +630,37 @@ for (const strategy of ["staged", "in-place"] as const) {
               "Verified metadata file identity changed before commit",
             );
           if (strategy === "in-place") {
-            expect(journal(l).phase).toBe("aborted");
-            expect(journal(l).error).toContain("Locate File");
-            expect(l.tracks(t.id)[0].missing).toBe(true);
+            if (boundary === "after verification") {
+              expect(journal(l).phase).toBe("aborted");
+              expect(journal(l).error).toContain("Locate File");
+              expect(l.tracks(t.id)[0].missing).toBe(true);
+            } else {
+              const phase = committed ? "committed" : "recovery-required";
+              expect(journal(l).phase).toBe(phase);
+              expect(l.tracks(t.id)[0].missing).toBe(false);
+              l.close();
+              if (committed) {
+                const unresolved = await open();
+                expect(journal(unresolved).phase).toBe("committed");
+                expect(receipt(unresolved, t.id)?.inode).toBe(verifiedInode);
+                expect(unresolved.media(t.id)).toBeUndefined();
+                expect(unresolved.tracks(t.id)[0].missing).toBe(false);
+                expect(await readFile(t.path)).toEqual(verifiedBytes);
+                unresolved.close();
+              }
+              await rename(retained, t.path);
+              const reconciled = await open();
+              expect(journal(reconciled).phase).toBe("done");
+              expect(receipt(reconciled, t.id)?.inode).toBe(verifiedInode);
+              expect(reconciled.tracks(t.id)[0]).toMatchObject({
+                title: "New title",
+                missing: false,
+              });
+            }
           } else {
-            expect(journal(l).phase).toBe("recovery-required");
+            expect(journal(l).phase).toBe(
+              committed ? "committed" : "recovery-required",
+            );
             expect(await readFile(path.join(workspace(l), "rollback"))).toEqual(
               before,
             );
@@ -664,40 +691,67 @@ for (const strategy of ["staged", "in-place"] as const) {
   );
 }
 
-test("SQLite COMMIT failure rolls back the verified receipt and leaves staged recovery retryable", async () => {
-  await fixture(async ({ l, t, use, before, open }) => {
-    const oldReceipt = receipt(l, t.id);
-    // Let the receipt UPDATE run successfully. SQLite checks this constraint
-    // only when COMMIT executes, including on the immediate recovery attempt.
-    l.db.exec(`
-      CREATE TABLE commit_parent (id INTEGER PRIMARY KEY);
-      CREATE TABLE commit_child (
-        parent INTEGER REFERENCES commit_parent(id) DEFERRABLE INITIALLY DEFERRED
-      );
-      CREATE TRIGGER fail_receipt_commit AFTER UPDATE ON managed_file_receipts
-        BEGIN INSERT INTO commit_child VALUES (1); END;
-    `);
-    try {
-      await expect(
-        editManagedFlac(l, t.id, titlePatch, { usage: use }),
-      ).rejects.toThrow(/FOREIGN KEY constraint failed/);
-    } finally {
-      l.db.exec(
-        "DROP TRIGGER fail_receipt_commit; DROP TABLE commit_child; DROP TABLE commit_parent;",
-      );
-    }
-    expect(receipt(l, t.id)).toEqual(oldReceipt);
-    expect(l.tracks(t.id)[0].title).toBe(t.title);
-    expect(journal(l).phase).toBe("recovery-required");
-    expect(await readFile(path.join(workspace(l), "rollback"))).toEqual(before);
-    const published = await lstat(t.path, { bigint: true });
-    l.close();
-    const reopened = await open();
-    expect(journal(reopened).phase).toBe("done");
-    expect(receipt(reopened, t.id)?.inode).toBe(String(published.ino));
-    expect(reopened.tracks(t.id)[0].title).toBe("New title");
-  });
-});
+for (const strategy of ["staged", "in-place"] as const) {
+  test.skipIf(strategy === "in-place" && process.platform !== "darwin")(
+    `SQLite COMMIT failure rolls back the verified receipt and leaves ${strategy} recovery retryable`,
+    async () => {
+      const selection = vi
+        .spyOn(metadataPublication, "selectMetadataPublication")
+        .mockReturnValue(strategy);
+      try {
+        await fixture(async ({ l, t, use, before, open }) => {
+          const oldReceipt = receipt(l, t.id);
+          // Let the receipt UPDATE run successfully. SQLite checks this constraint
+          // only when COMMIT executes, including on immediate recovery.
+          l.db.exec(`
+            CREATE TABLE commit_parent (id INTEGER PRIMARY KEY);
+            CREATE TABLE commit_child (
+              parent INTEGER REFERENCES commit_parent(id) DEFERRABLE INITIALLY DEFERRED
+            );
+            CREATE TRIGGER fail_receipt_commit AFTER UPDATE ON managed_file_receipts
+              BEGIN INSERT INTO commit_child VALUES (1); END;
+          `);
+          await expect(
+            editManagedFlac(l, t.id, titlePatch, { usage: use }),
+          ).rejects.toThrow(/FOREIGN KEY constraint failed/);
+          expect(receipt(l, t.id)).toEqual(oldReceipt);
+          expect(l.tracks(t.id)[0]).toMatchObject({
+            title: t.title,
+            missing: false,
+          });
+          expect(journal(l).phase).toBe("recovery-required");
+          expect(l.media(t.id)).toBeUndefined();
+          const candidate = await readFile(t.path);
+          const published = await lstat(t.path, { bigint: true });
+          expect(candidate).not.toEqual(before);
+          if (strategy === "staged")
+            expect(await readFile(path.join(workspace(l), "rollback"))).toEqual(
+              before,
+            );
+          l.close();
+          const pending = await open();
+          expect(journal(pending).phase).toBe("recovery-required");
+          expect(receipt(pending, t.id)).toEqual(oldReceipt);
+          expect(pending.tracks(t.id)[0].missing).toBe(false);
+          pending.db.exec(
+            "DROP TRIGGER fail_receipt_commit; DROP TABLE commit_child; DROP TABLE commit_parent;",
+          );
+          pending.close();
+          const reopened = await open();
+          expect(journal(reopened).phase).toBe("done");
+          expect(receipt(reopened, t.id)?.inode).toBe(String(published.ino));
+          expect(reopened.tracks(t.id)[0]).toMatchObject({
+            title: "New title",
+            missing: false,
+          });
+          expect(await readFile(t.path)).toEqual(candidate);
+        });
+      } finally {
+        selection.mockRestore();
+      }
+    },
+  );
+}
 
 test("crash between cleanup and journal finalization resolves from committed receipt", async () => {
   await fixture(async ({ l, t, use, open }: any) => {
@@ -719,6 +773,66 @@ test("crash between cleanup and journal finalization resolves from committed rec
     expect(reopened.tracks(t.id)[0].title).toBe("New title");
   });
 });
+
+test.each([
+  ["malformed JSON", () => "{", /SyntaxError/],
+  [
+    "unsupported journal version",
+    () => '{"version":2}',
+    /Unsupported metadata journal/,
+  ],
+  [
+    "missing publication record",
+    (evidence: string) =>
+      JSON.stringify({ ...JSON.parse(evidence), record: undefined }),
+    /missing its publication record/,
+  ],
+] as const)(
+  "committed edit stays pending across restarts with %s",
+  async (_, corruptJournal, diagnostic) => {
+    await fixture(async ({ l, t, use, open }) => {
+      await expect(
+        editManagedFlac(l, t.id, titlePatch, {
+          usage: use,
+          hooks: {
+            at: async (phase) => {
+              if (phase === "committed")
+                throw new MetadataEditInterruption("after commit");
+            },
+          },
+        }),
+      ).rejects.toThrow("after commit");
+      const committed = journal(l);
+      expect(committed.phase).toBe("committed");
+      const invalidJournal = corruptJournal(String(committed.journal));
+      const committedReceipt = receipt(l, t.id);
+      const published = await readFile(t.path);
+      l.db
+        .prepare("UPDATE metadata_edits SET journal=? WHERE id=?")
+        .run(invalidJournal, committed.id!);
+      l.close();
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const reopened = await open();
+        expect(journal(reopened)).toMatchObject({
+          phase: "committed",
+          journal: invalidJournal,
+          error: expect.stringMatching(diagnostic),
+        });
+        expect(reopened.tracks(t.id)[0]).toMatchObject({
+          title: "New title",
+          missing: false,
+        });
+        expect(receipt(reopened, t.id)).toEqual(committedReceipt);
+        expect(await readFile(t.path)).toEqual(published);
+        expect(reopened.media(t.id)).toBeUndefined();
+        await expect(
+          editManagedFlac(reopened, t.id, titlePatch, { usage: use }),
+        ).rejects.toThrow(/Resolve unfinished metadata edits/);
+        reopened.close();
+      }
+    });
+  },
+);
 
 test("staged/backup artifacts are excluded from explicit and ordinary import", async () => {
   await fixture(async ({ l, t, use, open }: any) => {
@@ -930,6 +1044,173 @@ test("recordless recovery never resolves over a changed current receipt", async 
 
 // Exercise the real native in-place writer on disposable local APFS files.
 // Mounted noowners selection and the complete real UI path are covered by metadata-ui.
+test
+  .skipIf(process.platform !== "darwin")
+  .each(["published", "committed", "live save"] as const)(
+  "in-place recovery after %s preserves a single commit across reconciliation failures and restarts",
+  async (boundary) => {
+    const selection = vi
+      .spyOn(metadataPublication, "selectMetadataPublication")
+      .mockReturnValue("in-place");
+    try {
+      await fixture(async ({ l, t, use, before, open }) => {
+        l.db.exec(`
+          CREATE TABLE receipt_updates (trackId TEXT);
+          CREATE TRIGGER count_receipt_updates AFTER UPDATE ON managed_file_receipts
+            BEGIN INSERT INTO receipt_updates VALUES (NEW.trackId); END;
+        `);
+        const originalReceipt = receipt(l, t.id)!;
+        const failReconciliation = () =>
+          vi
+            .spyOn(managedCopy, "validateCurrentManagedReceipt")
+            .mockRejectedValue(new Error("injected reconciliation failure"));
+        let reconcileFault: ReturnType<typeof failReconciliation> | undefined;
+        let reopened: Library;
+        let candidate: Buffer;
+        let committedReceipt: typeof originalReceipt;
+        try {
+          await expect(
+            editManagedFlac(l, t.id, titlePatch, {
+              usage: use,
+              hooks: {
+                at: async (phase) => {
+                  if (phase === boundary)
+                    throw new MetadataEditInterruption(
+                      "simulated interruption",
+                    );
+                  if (phase === "committed" && boundary === "live save")
+                    reconcileFault = failReconciliation();
+                },
+              },
+            }),
+          ).rejects.toThrow(
+            boundary === "live save"
+              ? "injected reconciliation failure"
+              : "simulated interruption",
+          );
+          expect(journal(l).phase).toBe(
+            boundary === "published" ? "published" : "committed",
+          );
+          if (boundary === "live save") {
+            expect(journal(l).error).toContain(
+              "injected reconciliation failure",
+            );
+            expect(l.tracks(t.id)[0].missing).toBe(false);
+          }
+          candidate = await readFile(t.path);
+          committedReceipt = {
+            ...originalReceipt,
+            digest: createHash("sha256").update(candidate).digest("hex"),
+          };
+          expect(committedReceipt.digest).not.toBe(originalReceipt.digest);
+          reconcileFault ??= failReconciliation();
+          l.close();
+          for (let attempt = 0; attempt < 2; attempt++) {
+            reopened = await open();
+            expect(journal(reopened)).toMatchObject({
+              phase: "committed",
+              error: expect.stringContaining("injected reconciliation failure"),
+            });
+            expect(JSON.parse(String(journal(reopened).journal))).toMatchObject(
+              {
+                original: {
+                  device: originalReceipt.device,
+                  inode: originalReceipt.inode,
+                },
+                candidateSha256: committedReceipt.digest,
+              },
+            );
+            expect(receipt(reopened, t.id)).toEqual(committedReceipt);
+            expect(reopened.tracks(t.id)[0]).toMatchObject({
+              id: t.id,
+              path: t.path,
+              title: "New title",
+              missing: false,
+            });
+            expect(reopened.media(t.id)).toBeUndefined();
+            expect(
+              reopened.db.prepare("SELECT * FROM receipt_updates").all(),
+            ).toEqual([{ trackId: t.id }]);
+            reopened.close();
+          }
+        } finally {
+          reconcileFault?.mockRestore();
+        }
+        reopened = await open();
+        await recoverMetadataEdits(reopened);
+        expect(journal(reopened)).toMatchObject({ phase: "done", error: null });
+        expect(
+          reopened.db.prepare("SELECT * FROM receipt_updates").all(),
+        ).toEqual([{ trackId: t.id }]);
+        expect(receipt(reopened, t.id)).toEqual(committedReceipt);
+        expect(reopened.media(t.id)?.path).toBe(t.path);
+        expect(await readFile(t.path)).toEqual(candidate);
+        expect(inspectFlac(candidate).audio).toEqual(inspectFlac(before).audio);
+      });
+    } finally {
+      selection.mockRestore();
+    }
+  },
+);
+
+test.skipIf(process.platform !== "darwin")(
+  "committed in-place recovery refuses matching file and receipt when they conflict with the journal",
+  async () => {
+    const selection = vi
+      .spyOn(metadataPublication, "selectMetadataPublication")
+      .mockReturnValue("in-place");
+    try {
+      await fixture(async ({ l, t, use, before, open }) => {
+        const original = receipt(l, t.id)!;
+        await expect(
+          editManagedFlac(l, t.id, titlePatch, {
+            usage: use,
+            hooks: {
+              at: async (phase) => {
+                if (phase === "committed")
+                  throw new MetadataEditInterruption("after commit");
+              },
+            },
+          }),
+        ).rejects.toThrow("after commit");
+        const committed = receipt(l, t.id)!;
+        const candidate = await readFile(t.path);
+        const evidence = journal(l).journal;
+        expect(candidate).not.toEqual(before);
+        await writeFile(t.path, before);
+        l.db
+          .prepare("UPDATE managed_file_receipts SET digest=? WHERE trackId=?")
+          .run(original.digest!, t.id);
+        l.close();
+        const conflicted = await open();
+        expect(journal(conflicted)).toMatchObject({
+          phase: "committed",
+          journal: evidence,
+          error: expect.stringContaining("receipt does not match"),
+        });
+        expect(conflicted.tracks(t.id)[0]).toMatchObject({
+          title: "New title",
+          missing: false,
+        });
+        expect(conflicted.media(t.id)).toBeUndefined();
+        expect(receipt(conflicted, t.id)).toEqual(original);
+        expect(await readFile(t.path)).toEqual(before);
+        await writeFile(t.path, candidate);
+        conflicted.db
+          .prepare("UPDATE managed_file_receipts SET digest=? WHERE trackId=?")
+          .run(committed.digest!, t.id);
+        conflicted.close();
+        const reopened = await open();
+        expect(journal(reopened)).toMatchObject({ phase: "done", error: null });
+        expect(receipt(reopened, t.id)).toEqual(committed);
+        expect(reopened.media(t.id)?.path).toBe(t.path);
+      });
+    } finally {
+      selection.mockRestore();
+    }
+  },
+);
+
 test.skipIf(process.platform !== "darwin")(
   "in-place managed FLAC preserves identity, audio, references and reconciles a published interruption",
   async () => {
