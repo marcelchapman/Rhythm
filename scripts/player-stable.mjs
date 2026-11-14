@@ -98,9 +98,9 @@ async function state() {
     };
   });
 }
-async function hold(failure) {
+async function hold(failure, deferAvailabilityCheck = false) {
   await main(
-    (_, { modules, failure }) => {
+    (_, { modules, failure, deferAvailabilityCheck }) => {
       const req = process
           .getBuiltinModule("module")
           .createRequire(modules.manager),
@@ -114,6 +114,19 @@ async function hold(failure) {
             await new Promise(
               (resolve) => (globalThis.playerLabHold = resolve),
             );
+            if (deferAvailabilityCheck) {
+              const { Library } = req(modules.library);
+              const check = Library.prototype.checkTrack;
+              Library.prototype.checkTrack = async function (id) {
+                if (id === config.id) {
+                  Library.prototype.checkTrack = check;
+                  await new Promise((resolve) => {
+                    globalThis.playerLabFailureCheck = resolve;
+                  });
+                }
+                return check.call(this, id);
+              };
+            }
             if (failure)
               throw Object.assign(Error("Disposable acquisition failure"), {
                 code: failure,
@@ -127,7 +140,7 @@ async function hold(failure) {
         };
       };
     },
-    { failure },
+    { failure, deferAvailabilityCheck },
   );
 }
 async function releaseHold() {
@@ -829,23 +842,77 @@ try {
         .toBe(true);
       await expect.poll(() => idle(ids.A)).toBe(true);
       emit({ event: "next-during-acquisition", passed: true });
-      for (const code of ["ENOSPC", "EIO"]) {
+      const preparationAlert = page
+        .getByRole("alert")
+        .filter({ hasText: "Rio could not prepare this track" });
+      for (const [code, advice] of [
+        ["ENOSPC", "Free some space on its drive and try again."],
+        ["EIO", "Check its drive and permissions, then try again."],
+      ]) {
         await play(ids.wav);
-        await hold(code);
-        await row(ids.A)
-          .getByRole("button", { name: /^Play / })
-          .click();
-        await expect.poll(async () => (await state()).held).toBe(true);
-        await releaseHold();
-        await expect(
-          page
-            .getByRole("alert")
-            .filter({ hasText: "Rio could not prepare this track" }),
-        ).toBeVisible();
+        await expect(preparationAlert).toHaveCount(0);
+        const deferSelection = code === "EIO";
+        await hold(code, deferSelection);
+        if (deferSelection) {
+          // Hold React Scheduler's MessageChannel work until the acquisition
+          // failure reaches the renderer. IPC and the actual source stay live.
+          await page.evaluate(() => {
+            const post = MessagePort.prototype.postMessage;
+            const pending = [];
+            MessagePort.prototype.postMessage = function (value, ...args) {
+              if (value === null)
+                pending.push(() => post.call(this, value, ...args));
+              else post.call(this, value, ...args);
+            };
+            window.playerLab.releaseRender = () => {
+              MessagePort.prototype.postMessage = post;
+              delete window.playerLab.releaseRender;
+              for (const send of pending) send();
+            };
+          });
+        }
+        try {
+          await row(ids.A)
+            .getByRole("button", { name: /^Play / })
+            .click();
+          await expect.poll(async () => (await state()).held).toBe(true);
+          await releaseHold();
+          if (deferSelection) {
+            await expect
+              .poll(() =>
+                app.evaluate(() => !!globalThis.playerLabFailureCheck),
+              )
+              .toBe(true);
+            await expect(row(ids.wav)).toHaveClass(/\bis-playing\b/);
+          }
+        } finally {
+          if (deferSelection)
+            await page.evaluate(() => window.playerLab.releaseRender());
+        }
+        if (deferSelection) {
+          // The selection effect writes the catalog duration. Give it a
+          // chance to run before the failed request's availability check returns.
+          try {
+            await expect.poll(seekRange).toMatchObject({
+              currentId: ids.A,
+              max: duration,
+            });
+          } finally {
+            await app.evaluate(() => {
+              globalThis.playerLabFailureCheck();
+              delete globalThis.playerLabFailureCheck;
+            });
+          }
+        }
+        const alert = preparationAlert.filter({ hasText: advice });
+        await expect(alert).toBeVisible();
+        await expect.poll(async () => (await state()).sources).toEqual([]);
         assert.equal((await state()).active, 0);
         assert.equal(await idle(ids.A), true);
         emit({ event: "failed-acquisition", code, noFallback: true });
       }
+      await play(ids.A);
+      await expect(preparationAlert).toHaveCount(0);
     }
     await row(ids.Broken)
       .getByRole("button", { name: /^Play / })

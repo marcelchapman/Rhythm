@@ -69,6 +69,8 @@ const time = (seconds: number) => {
   return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
 };
 const media = (t: Track) => `rio-media://track/${t.id}`;
+const mediaKey = (directory: string | null | undefined, track: Track) =>
+  `${directory}\0${track.id}\0${track.path}`;
 const nav = [
   ["Albums", Disc3],
   ["Artists", UserRound],
@@ -268,6 +270,7 @@ export function App() {
   );
   const reportedPlaybackError = useRef("");
   const playbackMounted = useRef(true);
+  const requestedMedia = useRef<string | null>(null);
   const loadedTrackId = useRef<string | null>(null);
   const lastPlaybackPosition = useRef(0);
   const stateRef = useRef(state);
@@ -382,7 +385,7 @@ export function App() {
     const intent = new URL(media(track));
     intent.searchParams.set("library", directory ?? "");
     return loader.ensure(
-      `${directory}\0${track.id}\0${track.path}`,
+      mediaKey(directory, track),
       intent.href,
       position,
       force,
@@ -651,6 +654,7 @@ export function App() {
     setPreparingPlayback(false);
     playRequest.current++;
     mediaSource.current?.clear();
+    requestedMedia.current = null;
     loadedTrackId.current = null;
     setRecoveryId(null);
     setConsolidationReport(null);
@@ -704,6 +708,8 @@ export function App() {
   }, []);
   useEffect(() => {
     const a = audio.current!;
+    const requested = requestedMedia.current;
+    requestedMedia.current = null;
     if (!current) {
       mediaSource.current?.clear();
       setPlaying(false);
@@ -725,6 +731,9 @@ export function App() {
     lastPlaybackPosition.current = savedPosition;
     resume.current = 0;
     setDuration(current.duration);
+    // The transport already owns preparation for this selection, even if its
+    // acquisition failed before React ran this effect.
+    if (requested === mediaKey(data?.libraryPath, current)) return;
     const request = playRequest.current;
     const ready = prepareMedia(current, savedPosition);
     const generation = mediaSource.current!.generation;
@@ -842,6 +851,7 @@ export function App() {
         lastPlaybackPosition.current = 0;
         setPosition(0);
       }
+      requestedMedia.current = mediaKey(libraryPath, track);
       setState((s) => ({
         ...s,
         currentId: track.id,
