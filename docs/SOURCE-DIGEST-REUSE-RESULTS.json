@@ -1,0 +1,4925 @@
+{
+  "phase": "2F.1",
+  "baseline": {
+    "event": "provenance",
+    "baselineCommit": "a56a4dda82977e614c434a82415d9691842e269b",
+    "warmPairsPerFixtureAndStrategy": 20,
+    "runtime": "v26.12.0",
+    "productionDifferences": ["domain/metadata-edit.js"],
+    "coordinatorHashes": {
+      "baseline": "85b58ae14d0830679465e809a3e06b104934aeb1ddc8a2b417ae179029a75ea2",
+      "experimental": "80807068d1a9eb692a681ad00f149e2d1bd0c4df12b4369bdec62476f4100fd4"
+    },
+    "memoryScope": "main process including Node workers/native allocations; high-water RSS is cumulative per application process; renderer/GPU excluded"
+  },
+  "fixtures": [
+    {
+      "event": "fixture",
+      "label": "small",
+      "bytes": 749478,
+      "seconds": 3,
+      "sha256": "04aaf30f3bf23288f58c352168d230abc6cac57f090eff5f16707480dc98f5d0",
+      "independentlyDecoded": true
+    },
+    {
+      "event": "fixture",
+      "label": "large",
+      "bytes": 44487518,
+      "seconds": 180,
+      "sha256": "600ea34b7f7a4a74efb6319a7eb4dc4d5d2942c45c9394ec8214be5a3cb3aa72",
+      "independentlyDecoded": true
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "warmPairs": 20,
+      "first": {
+        "baseline": {
+          "totalMs": 1000.7000000029802,
+          "duplicateHashStageMs": 3.9020399999999427,
+          "mainMs": 995.3582219999998,
+          "maxGapMs": 178.2055680000003,
+          "sampledRssBytes": 193040384,
+          "processHighWaterRssBytes": 193040384
+        },
+        "experimental": {
+          "totalMs": 1123.0999999940395,
+          "duplicateHashStageMs": 0.05054900000050111,
+          "mainMs": 1116.9082630000003,
+          "maxGapMs": 184.47541900000033,
+          "sampledRssBytes": 193437696,
+          "processHighWaterRssBytes": 193437696
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "median": 932.75,
+            "p10": 841.7500000074506,
+            "p90": 1003.0200000077486,
+            "min": 833.0999999940395,
+            "max": 1401.7000000029802
+          },
+          "duplicateHashStageMs": {
+            "median": 1.7638830000014423,
+            "p10": 1.6919375999992554,
+            "p90": 1.8610786999988704,
+            "min": 1.6877730000051088,
+            "max": 1.9586789999957546
+          },
+          "mainMs": {
+            "median": 928.936807,
+            "p10": 838.2759961000004,
+            "p90": 998.9958145999963,
+            "min": 829.6447460000018,
+            "max": 1398.0725799999927
+          },
+          "maxGapMs": {
+            "median": 175.98205450000023,
+            "p10": 171.9311826000012,
+            "p90": 186.11941850000224,
+            "min": 170.782604,
+            "max": 215.15203199999814
+          },
+          "sampledRssBytes": {
+            "median": 195287040.0,
+            "p10": 192561561.6,
+            "p90": 201100492.8,
+            "min": 190787584,
+            "max": 206938112
+          },
+          "processHighWaterRssBytes": {
+            "median": 208728064.0,
+            "p10": 208728064.0,
+            "p90": 208728064.0,
+            "min": 208728064,
+            "max": 208728064
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "median": 927.3999999985099,
+            "p10": 832.5800000026823,
+            "p90": 1062.8000000029801,
+            "min": 826.7000000029802,
+            "max": 1097.0999999940395
+          },
+          "duplicateHashStageMs": {
+            "median": 0.02921550000064599,
+            "p10": 0.025876000000425847,
+            "p90": 0.06061780000054572,
+            "min": 0.025457000003370922,
+            "max": 0.09174999999959255
+          },
+          "mainMs": {
+            "median": 924.0371445000019,
+            "p10": 829.0816808000025,
+            "p90": 1059.6717347000026,
+            "min": 823.8271739999982,
+            "max": 1092.1154849999948
+          },
+          "maxGapMs": {
+            "median": 177.20954950000305,
+            "p10": 173.85147620000754,
+            "p90": 191.94989949999876,
+            "min": 168.24919900000532,
+            "max": 218.05196199999955
+          },
+          "sampledRssBytes": {
+            "median": 209119232.0,
+            "p10": 205980876.8,
+            "p90": 214582886.4,
+            "min": 197935104,
+            "max": 218112000
+          },
+          "processHighWaterRssBytes": {
+            "median": 218365952.0,
+            "p10": 217492275.2,
+            "p90": 218365952.0,
+            "min": 209629184,
+            "max": 218365952
+          }
+        }
+      },
+      "pairedImprovementMs": {
+        "median": -36.599999994039536,
+        "p10": -124.80999999195336,
+        "p90": 115.95000000000003,
+        "min": -182.6000000089407,
+        "max": 406.70000000298023,
+        "positivePairs": 9,
+        "bootstrapMedian95CI": [-79.34999999403954, 50.04999999701977]
+      },
+      "duplicateHashMedianReductionPercent": 98.34368265918873,
+      "medianTotalDifferenceMs": 5.350000001490116,
+      "maxObservedRssBytes": {
+        "baseline": 208728064,
+        "experimental": 218365952
+      },
+      "criteria": {
+        "hashReductionAtLeast80Percent": true,
+        "positivePairedMedian": false,
+        "positiveMedianConfidenceLowerBound": false,
+        "mainGapMedianWithin10PercentPlus10Ms": true,
+        "mainGapP90Within20PercentPlus10Ms": true,
+        "peakRssWithin10Percent": true
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "warmPairs": 20,
+      "first": {
+        "baseline": {
+          "totalMs": 7973.9000000059605,
+          "duplicateHashStageMs": 109.30368599999929,
+          "mainMs": 7970.19307899999,
+          "maxGapMs": 1290.5807150000037,
+          "sampledRssBytes": 722419712,
+          "processHighWaterRssBytes": 726507520
+        },
+        "experimental": {
+          "totalMs": 8084,
+          "duplicateHashStageMs": 0.03517400000419002,
+          "mainMs": 8080.987493000008,
+          "maxGapMs": 1302.922040000005,
+          "sampledRssBytes": 729886720,
+          "processHighWaterRssBytes": 735690752
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "median": 7374.35000000149,
+            "p10": 7166.24999999106,
+            "p90": 8581.919999997319,
+            "min": 7142.100000008941,
+            "max": 8988.40000000596
+          },
+          "duplicateHashStageMs": {
+            "median": 100.52967250000802,
+            "p10": 100.1923865000368,
+            "p90": 110.99618039999915,
+            "min": 100.03854999999749,
+            "max": 114.99697000000742
+          },
+          "mainMs": {
+            "median": 7371.152486000006,
+            "p10": 7162.918540200009,
+            "p90": 8578.43143879998,
+            "min": 7138.639515999996,
+            "max": 8985.127959000005
+          },
+          "maxGapMs": {
+            "median": 1237.605023000011,
+            "p10": 1203.1153737999907,
+            "p90": 1468.976031699992,
+            "min": 1197.4761730000027,
+            "max": 1589.4237770000182
+          },
+          "sampledRssBytes": {
+            "median": 836225024.0,
+            "p10": 719361638.4,
+            "p90": 953168281.6,
+            "min": 716328960,
+            "max": 953806848
+          },
+          "processHighWaterRssBytes": {
+            "median": 954646528.0,
+            "p10": 953970688.0,
+            "p90": 955150336.0,
+            "min": 726507520,
+            "max": 955191296
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "median": 7210.25,
+            "p10": 7043.020000007748,
+            "p90": 8195.240000011026,
+            "min": 7039.0999999940395,
+            "max": 8882.59999999404
+          },
+          "duplicateHashStageMs": {
+            "median": 0.03249699999287259,
+            "p10": 0.027035400009481236,
+            "p90": 0.03725100002484396,
+            "min": 0.024282999977003783,
+            "max": 0.18198599998140708
+          },
+          "mainMs": {
+            "median": 7206.63194750002,
+            "p10": 7039.934419100004,
+            "p90": 8191.733697099998,
+            "min": 7036.141806999978,
+            "max": 8879.508640999993
+          },
+          "maxGapMs": {
+            "median": 1216.6687655000133,
+            "p10": 1199.2700058999937,
+            "p90": 1386.9582079999905,
+            "min": 1187.5969249999616,
+            "max": 1452.2398059999978
+          },
+          "sampledRssBytes": {
+            "median": 846487552.0,
+            "p10": 731161804.8,
+            "p90": 962674688.0,
+            "min": 729411584,
+            "max": 964227072
+          },
+          "processHighWaterRssBytes": {
+            "median": 964448256.0,
+            "p10": 963810918.4,
+            "p90": 965210521.6,
+            "min": 963457024,
+            "max": 965287936
+          }
+        }
+      },
+      "pairedImprovementMs": {
+        "median": 122.74999999254942,
+        "p10": -81.67000000774857,
+        "p90": 506.4099999964238,
+        "min": -434.00000001490116,
+        "max": 1173.7000000029802,
+        "positivePairs": 17,
+        "bootstrapMedian95CI": [82.30000000447035, 257.09999999403954]
+      },
+      "duplicateHashMedianReductionPercent": 99.96767422077012,
+      "medianTotalDifferenceMs": 164.10000000149012,
+      "maxObservedRssBytes": {
+        "baseline": 955191296,
+        "experimental": 965287936
+      },
+      "criteria": {
+        "hashReductionAtLeast80Percent": true,
+        "positivePairedMedian": true,
+        "positiveMedianConfidenceLowerBound": true,
+        "mainGapMedianWithin10PercentPlus10Ms": true,
+        "mainGapP90Within20PercentPlus10Ms": true,
+        "peakRssWithin10Percent": true
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "warmPairs": 20,
+      "first": {
+        "baseline": {
+          "totalMs": 316.20000000298023,
+          "duplicateHashStageMs": 1.749279000000115,
+          "mainMs": 311.4842120000003,
+          "maxGapMs": 6.349331999999777,
+          "sampledRssBytes": 188096512,
+          "processHighWaterRssBytes": 188157952
+        },
+        "experimental": {
+          "totalMs": 312.19999998807907,
+          "duplicateHashStageMs": 0.05911199999991368,
+          "mainMs": 307.58494299999984,
+          "maxGapMs": 9.85932399999956,
+          "sampledRssBytes": 188469248,
+          "processHighWaterRssBytes": 188469248
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "median": 281.65000000596046,
+            "p10": 277.0900000080466,
+            "p90": 289.6099999949336,
+            "min": 276,
+            "max": 294
+          },
+          "duplicateHashStageMs": {
+            "median": 1.7162039999993794,
+            "p10": 1.6968938000003617,
+            "p90": 1.8280734000001757,
+            "min": 1.6853510000000824,
+            "max": 1.8572189999995317
+          },
+          "mainMs": {
+            "median": 278.8029084999989,
+            "p10": 274.2080832000005,
+            "p90": 286.6199127000007,
+            "min": 273.44754699999976,
+            "max": 290.50174100000004
+          },
+          "maxGapMs": {
+            "median": 7.309691999999359,
+            "p10": 6.587336500001038,
+            "p90": 8.750743400000193,
+            "min": 6.232296000001952,
+            "max": 9.203557000000728
+          },
+          "sampledRssBytes": {
+            "median": 196718592.0,
+            "p10": 191074304.0,
+            "p90": 201738240.0,
+            "min": 183939072,
+            "max": 213192704
+          },
+          "processHighWaterRssBytes": {
+            "median": 214745088.0,
+            "p10": 200278016.0,
+            "p90": 214745088.0,
+            "min": 200278016,
+            "max": 214745088
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "median": 282.80000000447035,
+            "p10": 279.5699999958277,
+            "p90": 300.98999999165534,
+            "min": 277.8999999910593,
+            "max": 429.79999999701977
+          },
+          "duplicateHashStageMs": {
+            "median": 0.034677499999816064,
+            "p10": 0.024036699999760457,
+            "p90": 0.08701880000030544,
+            "min": 0.017593000000488246,
+            "max": 0.12973599999895669
+          },
+          "mainMs": {
+            "median": 279.80989099999897,
+            "p10": 276.65384239999867,
+            "p90": 297.87562450000104,
+            "min": 274.9722780000011,
+            "max": 426.53056599999945
+          },
+          "maxGapMs": {
+            "median": 6.934621000000334,
+            "p10": 6.273851100000593,
+            "p90": 8.42839319999921,
+            "min": 6.1835980000000745,
+            "max": 96.62381800000003
+          },
+          "sampledRssBytes": {
+            "median": 198907904.0,
+            "p10": 191823052.8,
+            "p90": 201780428.8,
+            "min": 184348672,
+            "max": 213336064
+          },
+          "processHighWaterRssBytes": {
+            "median": 214921216.0,
+            "p10": 200335360.0,
+            "p90": 214921216.0,
+            "min": 200335360,
+            "max": 214921216
+          }
+        }
+      },
+      "pairedImprovementMs": {
+        "median": -3.2999999970197678,
+        "p10": -11.969999997317789,
+        "p90": 6.33000001013279,
+        "min": -147.8999999910593,
+        "max": 9.199999988079071,
+        "positivePairs": 5,
+        "bootstrapMedian95CI": [-6.899999998509884, -1.0499999970197678]
+      },
+      "duplicateHashMedianReductionPercent": 97.97940687704792,
+      "medianTotalDifferenceMs": -1.1499999985098839,
+      "maxObservedRssBytes": {
+        "baseline": 214745088,
+        "experimental": 214921216
+      },
+      "criteria": {
+        "hashReductionAtLeast80Percent": true,
+        "positivePairedMedian": false,
+        "positiveMedianConfidenceLowerBound": false,
+        "mainGapMedianWithin10PercentPlus10Ms": true,
+        "mainGapP90Within20PercentPlus10Ms": true,
+        "peakRssWithin10Percent": true
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "warmPairs": 20,
+      "first": {
+        "baseline": {
+          "totalMs": 3492,
+          "duplicateHashStageMs": 100.1645929999977,
+          "mainMs": 3489.441192000002,
+          "maxGapMs": 174.24733800000104,
+          "sampledRssBytes": 717398016,
+          "processHighWaterRssBytes": 721838080
+        },
+        "experimental": {
+          "totalMs": 3410.5999999940395,
+          "duplicateHashStageMs": 0.028519999999844003,
+          "mainMs": 3407.622083000002,
+          "maxGapMs": 174.35215799999787,
+          "sampledRssBytes": 721403904,
+          "processHighWaterRssBytes": 721936384
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "median": 3534.3000000044703,
+            "p10": 3495.5200000077484,
+            "p90": 3596.4299999922514,
+            "min": 3488.2000000029802,
+            "max": 3658.1000000089407
+          },
+          "duplicateHashStageMs": {
+            "median": 100.31440300001123,
+            "p10": 99.9930339000035,
+            "p90": 101.02409279999411,
+            "min": 99.7758579999936,
+            "max": 101.25737300000037
+          },
+          "mainMs": {
+            "median": 3531.297015999997,
+            "p10": 3492.8407676999987,
+            "p90": 3593.472063599997,
+            "min": 3485.4078299999965,
+            "max": 3654.7684849999932
+          },
+          "maxGapMs": {
+            "median": 177.82305599999745,
+            "p10": 175.43926019999782,
+            "p90": 183.08563679999935,
+            "min": 174.76313300000038,
+            "max": 191.25851200000034
+          },
+          "sampledRssBytes": {
+            "median": 787726336.0,
+            "p10": 714979737.6,
+            "p90": 858741964.8,
+            "min": 713580544,
+            "max": 860921856
+          },
+          "processHighWaterRssBytes": {
+            "median": 862597120.0,
+            "p10": 862035968.0,
+            "p90": 862924800.0,
+            "min": 721838080,
+            "max": 862924800
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "median": 3430.2500000074506,
+            "p10": 3396.919999991357,
+            "p90": 3452.790000000596,
+            "min": 3390.300000011921,
+            "max": 3971.4000000059605
+          },
+          "duplicateHashStageMs": {
+            "median": 0.03722449999622768,
+            "p10": 0.029214499997033273,
+            "p90": 0.0420325999846682,
+            "min": 0.02777099999366328,
+            "max": 0.04559099999823957
+          },
+          "mainMs": {
+            "median": 3426.8592175000085,
+            "p10": 3393.3242244000016,
+            "p90": 3449.914063399995,
+            "min": 3387.5385280000046,
+            "max": 3967.394339999999
+          },
+          "maxGapMs": {
+            "median": 176.60818100001052,
+            "p10": 174.62692049999933,
+            "p90": 179.78191800000786,
+            "min": 173.75826800000505,
+            "max": 225.30810199998086
+          },
+          "sampledRssBytes": {
+            "median": 788305920.0,
+            "p10": 715514675.2,
+            "p90": 862659379.2,
+            "min": 712359936,
+            "max": 862924800
+          },
+          "processHighWaterRssBytes": {
+            "median": 863195136.0,
+            "p10": 862859264.0,
+            "p90": 863330304.0,
+            "min": 862859264,
+            "max": 863330304
+          }
+        }
+      },
+      "pairedImprovementMs": {
+        "median": 99.25000000745058,
+        "p10": 76.55999998748302,
+        "p90": 175.5899999916554,
+        "min": -446.40000000596046,
+        "max": 214.0,
+        "positivePairs": 19,
+        "bootstrapMedian95CI": [86.19999999552965, 119.75]
+      },
+      "duplicateHashMedianReductionPercent": 99.96289216814039,
+      "medianTotalDifferenceMs": 104.04999999701977,
+      "maxObservedRssBytes": {
+        "baseline": 862924800,
+        "experimental": 863330304
+      },
+      "criteria": {
+        "hashReductionAtLeast80Percent": true,
+        "positivePairedMedian": true,
+        "positiveMedianConfidenceLowerBound": true,
+        "mainGapMedianWithin10PercentPlus10Ms": true,
+        "mainGapP90Within20PercentPlus10Ms": true,
+        "peakRssWithin10Percent": true
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 1000.7000000029802,
+        "duplicateHashStageMs": 3.9020399999999427,
+        "mainMs": 995.3582219999998,
+        "maxGapMs": 178.2055680000003,
+        "sampledRssBytes": 193040384,
+        "processHighWaterRssBytes": 193040384,
+        "ipcMs": 996.7000000029802,
+        "outputSha256": "209be718d36f08f770f3f9d9e0ce35055ebd96dc68e8f7f3d3716be0c6da91c9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 749478, 0],
+          ["staged-prepare", 1494864, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 1123.0999999940395,
+        "duplicateHashStageMs": 0.05054900000050111,
+        "mainMs": 1116.9082630000003,
+        "maxGapMs": 184.47541900000033,
+        "sampledRssBytes": 193437696,
+        "processHighWaterRssBytes": 193437696,
+        "ipcMs": 1118.0999999940395,
+        "outputSha256": "209be718d36f08f770f3f9d9e0ce35055ebd96dc68e8f7f3d3716be0c6da91c9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 749478, 0],
+          ["staged-prepare", 1494864, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 1024.7999999970198,
+        "duplicateHashStageMs": 1.8607089999986783,
+        "mainMs": 1019.687387,
+        "maxGapMs": 178.45488999999907,
+        "sampledRssBytes": 206938112,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 1021,
+        "outputSha256": "9a64501b1bedf0e3219f688a45bb5b2925e9f4c60812e2fd5176e484d3ddfdc0",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 913.4000000059605,
+        "duplicateHashStageMs": 0.039931999999680556,
+        "mainMs": 909.2536019999998,
+        "maxGapMs": 218.05196199999955,
+        "sampledRssBytes": 207917056,
+        "processHighWaterRssBytes": 209629184,
+        "ipcMs": 910.2999999970198,
+        "outputSha256": "9a64501b1bedf0e3219f688a45bb5b2925e9f4c60812e2fd5176e484d3ddfdc0",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 888.7000000029802,
+        "duplicateHashStageMs": 1.6922099999992497,
+        "mainMs": 880.5159069999991,
+        "maxGapMs": 174.31709199999932,
+        "sampledRssBytes": 193044480,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 886.6000000089407,
+        "outputSha256": "d502a1995af0e3274cb3ec1de4f79d6442680b9aec92c2ad9367723b8087b805",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 966.8999999910593,
+        "duplicateHashStageMs": 0.05802100000073551,
+        "mainMs": 963.8643169999996,
+        "maxGapMs": 178.8144940000002,
+        "sampledRssBytes": 197935104,
+        "processHighWaterRssBytes": 209629184,
+        "ipcMs": 964.7999999970198,
+        "outputSha256": "d502a1995af0e3274cb3ec1de4f79d6442680b9aec92c2ad9367723b8087b805",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 833.0999999940395,
+        "duplicateHashStageMs": 1.8644060000005993,
+        "mainMs": 829.6447460000018,
+        "maxGapMs": 175.57524099999864,
+        "sampledRssBytes": 190787584,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 830.6000000089407,
+        "outputSha256": "6ebad4dc4c03ee7a5d9d271822d25b8cc9b8a8e60484b81dbde279fe85f64b05",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 913.5999999940395,
+        "duplicateHashStageMs": 0.036344000000099186,
+        "mainMs": 908.4993940000004,
+        "maxGapMs": 213.83238699999856,
+        "sampledRssBytes": 218112000,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 911.2999999970198,
+        "outputSha256": "6ebad4dc4c03ee7a5d9d271822d25b8cc9b8a8e60484b81dbde279fe85f64b05",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 925.2999999970198,
+        "duplicateHashStageMs": 1.7756350000017846,
+        "mainMs": 921.0413949999966,
+        "maxGapMs": 215.15203199999814,
+        "sampledRssBytes": 193208320,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 922.5999999940395,
+        "outputSha256": "768b3bf061207c1ffd07d687507f4ccc859fc823ffb5d2cc58bb4a6461387dcf",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 862.7000000029802,
+        "duplicateHashStageMs": 0.02844800000093528,
+        "mainMs": 858.5998770000006,
+        "maxGapMs": 189.51851199999874,
+        "sampledRssBytes": 212131840,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 859.7000000029802,
+        "outputSha256": "768b3bf061207c1ffd07d687507f4ccc859fc823ffb5d2cc58bb4a6461387dcf",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 912.1000000089407,
+        "duplicateHashStageMs": 1.6984940000002098,
+        "mainMs": 908.3892610000003,
+        "maxGapMs": 172.24126900000192,
+        "sampledRssBytes": 197869568,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 909.3999999910593,
+        "outputSha256": "bdf96a4a9945125d429640d99e9ade3f1a8a8ecf686281902c955f49a2d4cc04",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 1017.9000000059605,
+        "duplicateHashStageMs": 0.040200999999797205,
+        "mainMs": 1014.7520540000005,
+        "maxGapMs": 171.3551120000011,
+        "sampledRssBytes": 216662016,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 1015.8000000119209,
+        "outputSha256": "bdf96a4a9945125d429640d99e9ade3f1a8a8ecf686281902c955f49a2d4cc04",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 6,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 857.6000000089407,
+        "duplicateHashStageMs": 1.689485999999306,
+        "mainMs": 854.7281539999967,
+        "maxGapMs": 171.97249300000112,
+        "sampledRssBytes": 195567616,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 855.7000000029802,
+        "outputSha256": "2e92bc0facb2c8db0d549eac88c0a12ae8f72507d0910e74f1ec1c87ea07622a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 911.5999999940395,
+        "duplicateHashStageMs": 0.02587900000071386,
+        "mainMs": 908.3571400000001,
+        "maxGapMs": 178.09901100000206,
+        "sampledRssBytes": 210051072,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 909.2999999970198,
+        "outputSha256": "2e92bc0facb2c8db0d549eac88c0a12ae8f72507d0910e74f1ec1c87ea07622a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 7,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 964.5,
+        "duplicateHashStageMs": 1.7915700000012293,
+        "mainMs": 960.2421800000011,
+        "maxGapMs": 174.57368600000336,
+        "sampledRssBytes": 191643648,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 961.4000000059605,
+        "outputSha256": "df14abec13397186a4bcbfdee6bd88cbb9b353402ae9d3259bc477008c38d5d9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 927,
+        "duplicateHashStageMs": 0.03945699999894714,
+        "mainMs": 923.9566279999999,
+        "maxGapMs": 174.42409599999883,
+        "sampledRssBytes": 207650816,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 924.9000000059605,
+        "outputSha256": "df14abec13397186a4bcbfdee6bd88cbb9b353402ae9d3259bc477008c38d5d9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 8,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 978.2000000029802,
+        "duplicateHashStageMs": 1.842544999999518,
+        "mainMs": 974.8665089999995,
+        "maxGapMs": 179.9408390000026,
+        "sampledRssBytes": 192663552,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 975.7000000029802,
+        "outputSha256": "8c0ba8b984c35ad1100041b672038a2a6577a2bfe5c6ee2a63910892a3fec67d",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 1097.0999999940395,
+        "duplicateHashStageMs": 0.027297000000544358,
+        "mainMs": 1092.1154849999948,
+        "maxGapMs": 179.37380400000256,
+        "sampledRssBytes": 207749120,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 1093.0999999940395,
+        "outputSha256": "8c0ba8b984c35ad1100041b672038a2a6577a2bfe5c6ee2a63910892a3fec67d",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 9,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 988.2000000029802,
+        "duplicateHashStageMs": 1.7521310000011,
+        "mainMs": 984.401426999997,
+        "maxGapMs": 174.67316700000083,
+        "sampledRssBytes": 196526080,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 985.2999999970198,
+        "outputSha256": "554cb29b06ad65de562572b0927d2276210c849c4097a1bcacf1020fd2806d83",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 1077.2000000029802,
+        "duplicateHashStageMs": 0.08398899999883724,
+        "mainMs": 1072.248295999998,
+        "maxGapMs": 174.34628299999895,
+        "sampledRssBytes": 212152320,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 1073.4000000059605,
+        "outputSha256": "554cb29b06ad65de562572b0927d2276210c849c4097a1bcacf1020fd2806d83",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 10,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 940.2000000029802,
+        "duplicateHashStageMs": 1.7270060000009835,
+        "mainMs": 936.8322190000035,
+        "maxGapMs": 211.31603899999755,
+        "sampledRssBytes": 197894144,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 937.7000000029802,
+        "outputSha256": "aea1ec4401592351abd5f66fdfcc6a25c2f664f97c12e67fe969391d404742ac",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 826.7000000029802,
+        "duplicateHashStageMs": 0.025457000003370922,
+        "mainMs": 823.8271739999982,
+        "maxGapMs": 175.11915299999964,
+        "sampledRssBytes": 208785408,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 824.5999999940395,
+        "outputSha256": "aea1ec4401592351abd5f66fdfcc6a25c2f664f97c12e67fe969391d404742ac",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 11,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 980.5999999940395,
+        "duplicateHashStageMs": 1.9586789999957546,
+        "mainMs": 977.4565700000021,
+        "maxGapMs": 177.38242100000207,
+        "sampledRssBytes": 195006464,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 978.5,
+        "outputSha256": "3f1a2651ae1eb5703fc1a7bdb4ec48eb64c7af182b98be2ebc09d0cae9f22ec5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 1050.7000000029802,
+        "duplicateHashStageMs": 0.026081000003614463,
+        "mainMs": 1045.2112130000023,
+        "maxGapMs": 174.72758999999496,
+        "sampledRssBytes": 212586496,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 1046.699999988079,
+        "outputSha256": "3f1a2651ae1eb5703fc1a7bdb4ec48eb64c7af182b98be2ebc09d0cae9f22ec5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 12,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 1000.6000000089407,
+        "duplicateHashStageMs": 1.6877730000051088,
+        "mainMs": 996.6967509999959,
+        "maxGapMs": 176.19205099999817,
+        "sampledRssBytes": 201064448,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 997.7000000029802,
+        "outputSha256": "6f9d10d8bde754d159b70814af3786f34b06370c8973699729905371312a8d18",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 927.7999999970198,
+        "duplicateHashStageMs": 0.025848999997833744,
+        "mainMs": 924.1176610000039,
+        "maxGapMs": 177.65084400000342,
+        "sampledRssBytes": 206032896,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 925.1999999880791,
+        "outputSha256": "6f9d10d8bde754d159b70814af3786f34b06370c8973699729905371312a8d18",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 13,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 842.1000000089407,
+        "duplicateHashStageMs": 1.8348519999999553,
+        "mainMs": 838.6178440000003,
+        "maxGapMs": 181.75280299999577,
+        "sampledRssBytes": 193007616,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 839.5,
+        "outputSha256": "5e33106046a2b3121a791f2d51beb681a90de7638f9af442d7461e58f480abb1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 1020.1000000089407,
+        "duplicateHashStageMs": 0.09174999999959255,
+        "mainMs": 1016.1097380000065,
+        "maxGapMs": 178.1582120000021,
+        "sampledRssBytes": 207605760,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 1017.2000000029802,
+        "outputSha256": "5e33106046a2b3121a791f2d51beb681a90de7638f9af442d7461e58f480abb1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 14,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 838.5999999940395,
+        "duplicateHashStageMs": 1.7114769999971031,
+        "mainMs": 835.1993650000004,
+        "maxGapMs": 170.782604,
+        "sampledRssBytes": 194719744,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 836,
+        "outputSha256": "d5f419ab55a623643f7d8ceb41e761973012d82d8d0c71a2689bb0ee224a2050",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 831.5,
+        "duplicateHashStageMs": 0.028329000000667293,
+        "mainMs": 828.4075789999988,
+        "maxGapMs": 168.24919900000532,
+        "sampledRssBytes": 207720448,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 829.2000000029802,
+        "outputSha256": "d5f419ab55a623643f7d8ceb41e761973012d82d8d0c71a2689bb0ee224a2050",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 15,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 970.7000000029802,
+        "duplicateHashStageMs": 1.7128720000036992,
+        "mainMs": 968.0113629999978,
+        "maxGapMs": 178.4688510000051,
+        "sampledRssBytes": 196530176,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 968.7999999970198,
+        "outputSha256": "fab6897d3ab68afee20ff11a817892bf4a31bf72adea78aa0314cabeda5b60a1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 832.7000000029802,
+        "duplicateHashStageMs": 0.026589000000967644,
+        "mainMs": 829.1565810000029,
+        "maxGapMs": 178.51457400000072,
+        "sampledRssBytes": 212541440,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 830.0999999940395,
+        "outputSha256": "fab6897d3ab68afee20ff11a817892bf4a31bf72adea78aa0314cabeda5b60a1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 16,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 878.5999999940395,
+        "duplicateHashStageMs": 1.703388999994786,
+        "mainMs": 875.1195759999973,
+        "maxGapMs": 183.31979400000273,
+        "sampledRssBytes": 198393856,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 876,
+        "outputSha256": "0c4b32a9bd1dccf55ac0a28e7717dcb0268b2d801124d2e8d7de0dbd65663432",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 1061.2000000029802,
+        "duplicateHashStageMs": 0.029983000000356697,
+        "mainMs": 1058.2743390000032,
+        "maxGapMs": 175.38713200000348,
+        "sampledRssBytes": 209567744,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 1059,
+        "outputSha256": "0c4b32a9bd1dccf55ac0a28e7717dcb0268b2d801124d2e8d7de0dbd65663432",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 17,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 856.7999999970198,
+        "duplicateHashStageMs": 1.7977090000058524,
+        "mainMs": 853.4958079999924,
+        "maxGapMs": 173.86095500001102,
+        "sampledRssBytes": 194605056,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 854.5,
+        "outputSha256": "2c6e8cfe1a65a843a8bebebd41ef3a8d739eb2c3d90a2b33c864d769f8dff949",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 908.8999999910593,
+        "duplicateHashStageMs": 0.0271610000054352,
+        "mainMs": 904.4716569999946,
+        "maxGapMs": 174.12885000000824,
+        "sampledRssBytes": 214351872,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 906.5999999940395,
+        "outputSha256": "2c6e8cfe1a65a843a8bebebd41ef3a8d739eb2c3d90a2b33c864d769f8dff949",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 18,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 904.2000000029802,
+        "duplicateHashStageMs": 1.8113009999942733,
+        "mainMs": 901.000258,
+        "maxGapMs": 175.7720580000023,
+        "sampledRssBytes": 201424896,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 901.8000000119209,
+        "outputSha256": "6e6f5495f80a96a6c7bb10616aa4bd330bb0cd6a7e846a3cadecdd9d3b919f07",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 891.2000000029802,
+        "duplicateHashStageMs": 0.03647900000214577,
+        "mainMs": 887.8982709999982,
+        "maxGapMs": 175.7864280000067,
+        "sampledRssBytes": 205512704,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 889,
+        "outputSha256": "6e6f5495f80a96a6c7bb10616aa4bd330bb0cd6a7e846a3cadecdd9d3b919f07",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 19,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 954.2000000029802,
+        "duplicateHashStageMs": 1.8459040000016103,
+        "mainMs": 949.4362439999968,
+        "maxGapMs": 171.55938900000183,
+        "sampledRssBytes": 193753088,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 950.8000000119209,
+        "outputSha256": "8bc2231ada116d85ff8387150213876d5aff26e539760a1c4996c51a068b698a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 975.2999999970198,
+        "duplicateHashStageMs": 0.057369999994989485,
+        "mainMs": 969.1723940000084,
+        "maxGapMs": 178.8689619999932,
+        "sampledRssBytes": 208760832,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 970.2000000029802,
+        "outputSha256": "8bc2231ada116d85ff8387150213876d5aff26e539760a1c4996c51a068b698a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 20,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 1401.7000000029802,
+        "duplicateHashStageMs": 1.745056999992812,
+        "mainMs": 1398.0725799999927,
+        "maxGapMs": 178.81535400000575,
+        "sampledRssBytes": 195612672,
+        "processHighWaterRssBytes": 208728064,
+        "ipcMs": 1399.0999999940395,
+        "outputSha256": "2ce34194654757ce2d9c93d231aed62a93fa175aa5d6581dbd89678ae6eb7f4f",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 995,
+        "duplicateHashStageMs": 0.025969000009354204,
+        "mainMs": 990.9197920000006,
+        "maxGapMs": 176.76825500000268,
+        "sampledRssBytes": 209453056,
+        "processHighWaterRssBytes": 218365952,
+        "ipcMs": 991.5999999940395,
+        "outputSha256": "2ce34194654757ce2d9c93d231aed62a93fa175aa5d6581dbd89678ae6eb7f4f",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 745386, 0],
+          ["staged-prepare", 1490772, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 7973.9000000059605,
+        "duplicateHashStageMs": 109.30368599999929,
+        "mainMs": 7970.19307899999,
+        "maxGapMs": 1290.5807150000037,
+        "sampledRssBytes": 722419712,
+        "processHighWaterRssBytes": 726507520,
+        "ipcMs": 7971.29999999702,
+        "outputSha256": "bf9fa4b0fcb039f5d753265b7a724731a6dc514415d4c34777e4165f167dcdb4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 8084,
+        "duplicateHashStageMs": 0.03517400000419002,
+        "mainMs": 8080.987493000008,
+        "maxGapMs": 1302.922040000005,
+        "sampledRssBytes": 729886720,
+        "processHighWaterRssBytes": 735690752,
+        "ipcMs": 8081.79999999702,
+        "outputSha256": "bf9fa4b0fcb039f5d753265b7a724731a6dc514415d4c34777e4165f167dcdb4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 7727.79999999702,
+        "duplicateHashStageMs": 100.2043330000015,
+        "mainMs": 7722.785199999998,
+        "maxGapMs": 1413.7065989999974,
+        "sampledRssBytes": 716328960,
+        "processHighWaterRssBytes": 726507520,
+        "ipcMs": 7723.70000000298,
+        "outputSha256": "32219f74335bde4a85ee18c5c837c2bc69e48df7a5f1f97f4bd071b6766b25fd",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 8161.800000011921,
+        "duplicateHashStageMs": 0.02780900000652764,
+        "mainMs": 8158.702067999999,
+        "maxGapMs": 1360.814339000004,
+        "sampledRssBytes": 955715584,
+        "processHighWaterRssBytes": 963457024,
+        "ipcMs": 8159.399999991059,
+        "outputSha256": "32219f74335bde4a85ee18c5c837c2bc69e48df7a5f1f97f4bd071b6766b25fd",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 8096.9000000059605,
+        "duplicateHashStageMs": 112.03788899999927,
+        "mainMs": 8092.877826000011,
+        "maxGapMs": 1382.292717000004,
+        "sampledRssBytes": 953651200,
+        "processHighWaterRssBytes": 953970688,
+        "ipcMs": 8093.79999999702,
+        "outputSha256": "f0fbb6bfaa103b29fbc3d722abafc1adf7c976b039f84261779699539ed8dea6",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7985.20000000298,
+        "duplicateHashStageMs": 0.03575899999123067,
+        "mainMs": 7980.735123999999,
+        "maxGapMs": 1253.2198749999952,
+        "sampledRssBytes": 735195136,
+        "processHighWaterRssBytes": 963457024,
+        "ipcMs": 7981.9000000059605,
+        "outputSha256": "f0fbb6bfaa103b29fbc3d722abafc1adf7c976b039f84261779699539ed8dea6",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 8147.9000000059605,
+        "duplicateHashStageMs": 102.48925799998688,
+        "mainMs": 8143.162894000008,
+        "maxGapMs": 1239.9949999999953,
+        "sampledRssBytes": 722382848,
+        "processHighWaterRssBytes": 953970688,
+        "ipcMs": 8144.29999999702,
+        "outputSha256": "728346a1dfe24d0a67a221a0346e128f152a2ef683f3a1bd5004da3330b2bd75",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 8058.600000008941,
+        "duplicateHashStageMs": 0.030187999975169078,
+        "mainMs": 8052.137346000003,
+        "maxGapMs": 1399.1459089999844,
+        "sampledRssBytes": 962969600,
+        "processHighWaterRssBytes": 963850240,
+        "ipcMs": 8053.600000008941,
+        "outputSha256": "728346a1dfe24d0a67a221a0346e128f152a2ef683f3a1bd5004da3330b2bd75",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 8988.40000000596,
+        "duplicateHashStageMs": 110.88043499999912,
+        "mainMs": 8985.127959000005,
+        "maxGapMs": 1488.6291490000149,
+        "sampledRssBytes": 947847168,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 8985.90000000596,
+        "outputSha256": "815f4f838836dec14fa7dde2b5413233c50e79f064ccfa5e5ebe221b9076da99",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 8496.20000000298,
+        "duplicateHashStageMs": 0.035758000012720004,
+        "mainMs": 8489.01835899998,
+        "maxGapMs": 1385.6040189999912,
+        "sampledRssBytes": 730398720,
+        "processHighWaterRssBytes": 963850240,
+        "ipcMs": 8490.59999999404,
+        "outputSha256": "815f4f838836dec14fa7dde2b5413233c50e79f064ccfa5e5ebe221b9076da99",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 8548.29999999702,
+        "duplicateHashStageMs": 110.45270799999707,
+        "mainMs": 8544.778991999978,
+        "maxGapMs": 1466.7923519999895,
+        "sampledRssBytes": 719499264,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 8545.70000000298,
+        "outputSha256": "944a87d33f96e001fdd4e1e5e7280adbb62ffeae61c0fa42b1f82095146700ab",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 8882.59999999404,
+        "duplicateHashStageMs": 0.02969299998949282,
+        "mainMs": 8879.508640999993,
+        "maxGapMs": 1452.2398059999978,
+        "sampledRssBytes": 962641920,
+        "processHighWaterRssBytes": 964386816,
+        "ipcMs": 8880.300000011921,
+        "outputSha256": "944a87d33f96e001fdd4e1e5e7280adbb62ffeae61c0fa42b1f82095146700ab",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 6,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 8308,
+        "duplicateHashStageMs": 105.33173799997894,
+        "mainMs": 8304.621858000028,
+        "maxGapMs": 1418.0092200000072,
+        "sampledRssBytes": 952872960,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 8305.5,
+        "outputSha256": "d358151a38470192f559bf2176ed5b90936787317976857d05ceca8e14542c9b",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7804.70000000298,
+        "duplicateHashStageMs": 0.03704300001845695,
+        "mainMs": 7801.366685000015,
+        "maxGapMs": 1289.3313710000075,
+        "sampledRssBytes": 733933568,
+        "processHighWaterRssBytes": 964386816,
+        "ipcMs": 7802.5,
+        "outputSha256": "d358151a38470192f559bf2176ed5b90936787317976857d05ceca8e14542c9b",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 7,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 8884.5,
+        "duplicateHashStageMs": 102.58312900000601,
+        "mainMs": 8881.303459999996,
+        "maxGapMs": 1440.8492679999908,
+        "sampledRssBytes": 721698816,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 8882.199999988079,
+        "outputSha256": "990ff6332c49050cbd80d881d397ddc11e8180687938c3e34dd0f2abd84c9db3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7710.79999999702,
+        "duplicateHashStageMs": 0.035425999987637624,
+        "mainMs": 7707.6397439999855,
+        "maxGapMs": 1262.560890999972,
+        "sampledRssBytes": 956661760,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7708.5,
+        "outputSha256": "990ff6332c49050cbd80d881d397ddc11e8180687938c3e34dd0f2abd84c9db3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 8,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 8376.199999988079,
+        "duplicateHashStageMs": 114.99697000000742,
+        "mainMs": 8372.968886000017,
+        "maxGapMs": 1589.4237770000182,
+        "sampledRssBytes": 953114624,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 8373.79999999702,
+        "outputSha256": "8120703a750f1a9a1ce170d032b0b54fee00b1ae76e3d7e207b4b5df1d4023c4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7841.79999999702,
+        "duplicateHashStageMs": 0.18198599998140708,
+        "mainMs": 7837.926410000015,
+        "maxGapMs": 1357.3178560000088,
+        "sampledRssBytes": 731246592,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7838.79999999702,
+        "outputSha256": "8120703a750f1a9a1ce170d032b0b54fee00b1ae76e3d7e207b4b5df1d4023c4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 9,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 7371.20000000298,
+        "duplicateHashStageMs": 102.0214960000012,
+        "mainMs": 7367.840751999989,
+        "maxGapMs": 1224.7784659999888,
+        "sampledRssBytes": 726155264,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 7368.79999999702,
+        "outputSha256": "fbb6f08d679140689bd21eabf545d50bef2e60c85c5a1b5febb3d598d8a1c9f5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7295.899999991059,
+        "duplicateHashStageMs": 0.027047000010497868,
+        "mainMs": 7293.114996000018,
+        "maxGapMs": 1221.4897120000096,
+        "sampledRssBytes": 964227072,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7293.79999999702,
+        "outputSha256": "fbb6f08d679140689bd21eabf545d50bef2e60c85c5a1b5febb3d598d8a1c9f5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 10,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 7207.79999999702,
+        "duplicateHashStageMs": 100.61880900000688,
+        "mainMs": 7204.303386999993,
+        "maxGapMs": 1203.3013379999902,
+        "sampledRssBytes": 946294784,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 7205.29999999702,
+        "outputSha256": "50e463b722057e00de78b9891008a8dfc1178e02cd6b0e46798cadaac8f19979",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7086.9000000059605,
+        "duplicateHashStageMs": 0.03537500003585592,
+        "mainMs": 7083.25011199998,
+        "maxGapMs": 1211.847819000017,
+        "sampledRssBytes": 735547392,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7084.399999991059,
+        "outputSha256": "50e463b722057e00de78b9891008a8dfc1178e02cd6b0e46798cadaac8f19979",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 11,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 7195.100000008941,
+        "duplicateHashStageMs": 100.43997299997136,
+        "mainMs": 7191.4271130000125,
+        "maxGapMs": 1209.002409000008,
+        "sampledRssBytes": 720310272,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 7192.20000000298,
+        "outputSha256": "5e79b155daa3925528a01d34b315f1a6b5ce7901c8ad78786c49eb29a0225830",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7163.5,
+        "duplicateHashStageMs": 0.02775199996540323,
+        "mainMs": 7159.731794000021,
+        "maxGapMs": 1255.1137180000078,
+        "sampledRssBytes": 956743680,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7160.5,
+        "outputSha256": "5e79b155daa3925528a01d34b315f1a6b5ce7901c8ad78786c49eb29a0225830",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 12,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 7184.4000000059605,
+        "duplicateHashStageMs": 100.03854999999749,
+        "mainMs": 7181.432771999971,
+        "maxGapMs": 1243.1888959999778,
+        "sampledRssBytes": 949338112,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 7182.300000011921,
+        "outputSha256": "cd58d9bdd52cf2f84851bf95697e9749ce613386bf8ad9bffa1ce76e706e07d3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7043.100000008941,
+        "duplicateHashStageMs": 0.024282999977003783,
+        "mainMs": 7040.013233000005,
+        "maxGapMs": 1199.3238809999893,
+        "sampledRssBytes": 732438528,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7040.899999991059,
+        "outputSha256": "cd58d9bdd52cf2f84851bf95697e9749ce613386bf8ad9bffa1ce76e706e07d3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 13,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 7380.5999999940395,
+        "duplicateHashStageMs": 100.37354900001083,
+        "mainMs": 7377.312677999958,
+        "maxGapMs": 1228.765195999993,
+        "sampledRssBytes": 726073344,
+        "processHighWaterRssBytes": 954646528,
+        "ipcMs": 7378.29999999702,
+        "outputSha256": "cb3657a4bb0c8b51897370e0ae63d8ab7d4387781079d8fb84f29b0355c7ecde",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7069.20000000298,
+        "duplicateHashStageMs": 0.02754300000378862,
+        "mainMs": 7065.433833999967,
+        "maxGapMs": 1207.8670289999573,
+        "sampledRssBytes": 961200128,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7066.20000000298,
+        "outputSha256": "cb3657a4bb0c8b51897370e0ae63d8ab7d4387781079d8fb84f29b0355c7ecde",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 14,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 7243,
+        "duplicateHashStageMs": 100.43935900001088,
+        "mainMs": 7239.065934999962,
+        "maxGapMs": 1197.4761730000027,
+        "sampledRssBytes": 948109312,
+        "processHighWaterRssBytes": 954929152,
+        "ipcMs": 7239.9000000059605,
+        "outputSha256": "d2a40ca965753a53b89b8b572dff5f5bf22fe7ca3385e938019dd7eb7db7e568",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7206.5,
+        "duplicateHashStageMs": 0.03852900001220405,
+        "mainMs": 7203.367449000012,
+        "maxGapMs": 1199.9425969999866,
+        "sampledRssBytes": 737259520,
+        "processHighWaterRssBytes": 964448256,
+        "ipcMs": 7204.0999999940395,
+        "outputSha256": "d2a40ca965753a53b89b8b572dff5f5bf22fe7ca3385e938019dd7eb7db7e568",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 15,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 7166.899999991059,
+        "duplicateHashStageMs": 100.44053600000916,
+        "mainMs": 7163.5382690000115,
+        "maxGapMs": 1201.4416959999944,
+        "sampledRssBytes": 718123008,
+        "processHighWaterRssBytes": 954929152,
+        "ipcMs": 7164.5,
+        "outputSha256": "e5a82cc8d7b0db0e99544aa360d09c5553e3dc4a9e1ba0602b583de65b7bf5f3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7042.29999999702,
+        "duplicateHashStageMs": 0.02693100000033155,
+        "mainMs": 7039.225093999994,
+        "maxGapMs": 1198.785130000033,
+        "sampledRssBytes": 960942080,
+        "processHighWaterRssBytes": 965156864,
+        "ipcMs": 7040,
+        "outputSha256": "e5a82cc8d7b0db0e99544aa360d09c5553e3dc4a9e1ba0602b583de65b7bf5f3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 16,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 7142.100000008941,
+        "duplicateHashStageMs": 100.18918699998176,
+        "mainMs": 7138.639515999996,
+        "maxGapMs": 1207.8369040000252,
+        "sampledRssBytes": 953806848,
+        "processHighWaterRssBytes": 954933248,
+        "ipcMs": 7139.4000000059605,
+        "outputSha256": "ea4db19348607b9447116e24cff5cd0a440f39367b57be775fb1a80879b5a394",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7046,
+        "duplicateHashStageMs": 0.037109000026248395,
+        "mainMs": 7041.412796999968,
+        "maxGapMs": 1202.0937860000413,
+        "sampledRssBytes": 736567296,
+        "processHighWaterRssBytes": 965156864,
+        "ipcMs": 7042.199999988079,
+        "outputSha256": "ea4db19348607b9447116e24cff5cd0a440f39367b57be775fb1a80879b5a394",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 17,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 7160.399999991059,
+        "duplicateHashStageMs": 100.36068400001386,
+        "mainMs": 7157.340980999987,
+        "maxGapMs": 1208.7084889999824,
+        "sampledRssBytes": 721010688,
+        "processHighWaterRssBytes": 954933248,
+        "ipcMs": 7158.20000000298,
+        "outputSha256": "6e2f0120100f757a36c71d57eb2dbe6a045f01337786de1451e2855b26038719",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7214,
+        "duplicateHashStageMs": 0.027080999978352338,
+        "mainMs": 7209.896446000028,
+        "maxGapMs": 1207.7877399999998,
+        "sampledRssBytes": 958279680,
+        "processHighWaterRssBytes": 965201920,
+        "ipcMs": 7211.20000000298,
+        "outputSha256": "6e2f0120100f757a36c71d57eb2dbe6a045f01337786de1451e2855b26038719",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 18,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 7210.20000000298,
+        "duplicateHashStageMs": 100.19274200004293,
+        "mainMs": 7207.172153999971,
+        "maxGapMs": 1235.2150460000266,
+        "sampledRssBytes": 946458624,
+        "processHighWaterRssBytes": 955150336,
+        "ipcMs": 7208,
+        "outputSha256": "c73500acda87d4d2407f982914d04618f26d8649bc6f7af5352d75396d2ec711",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7054.70000000298,
+        "duplicateHashStageMs": 0.0348060000105761,
+        "mainMs": 7051.602255000034,
+        "maxGapMs": 1187.5969249999616,
+        "sampledRssBytes": 731574272,
+        "processHighWaterRssBytes": 965201920,
+        "ipcMs": 7052.5,
+        "outputSha256": "c73500acda87d4d2407f982914d04618f26d8649bc6f7af5352d75396d2ec711",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 19,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 7377.5,
+        "duplicateHashStageMs": 100.25399100000504,
+        "mainMs": 7374.4642200000235,
+        "maxGapMs": 1245.715526999964,
+        "sampledRssBytes": 723210240,
+        "processHighWaterRssBytes": 955150336,
+        "ipcMs": 7375.300000011921,
+        "outputSha256": "0a876167d9babc78fad2352d33a09c3c06cce7e33ff8cb48f3e743dbb624bcd5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7039.0999999940395,
+        "duplicateHashStageMs": 0.027830999984871596,
+        "mainMs": 7036.141806999978,
+        "maxGapMs": 1200.6473919999553,
+        "sampledRssBytes": 960442368,
+        "processHighWaterRssBytes": 965287936,
+        "ipcMs": 7037,
+        "outputSha256": "0a876167d9babc78fad2352d33a09c3c06cce7e33ff8cb48f3e743dbb624bcd5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 20,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 7261.79999999702,
+        "duplicateHashStageMs": 101.88627299998188,
+        "mainMs": 7258.597001999966,
+        "maxGapMs": 1203.96875,
+        "sampledRssBytes": 947486720,
+        "processHighWaterRssBytes": 955191296,
+        "ipcMs": 7259.29999999702,
+        "outputSha256": "acbd59cb1ff0139b512087c8fb2ba992ada1f92ad2d116a3c85262b392e01561",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      },
+      "experimental": {
+        "totalMs": 7059,
+        "duplicateHashStageMs": 0.034979999996721745,
+        "mainMs": 7055.531353999977,
+        "maxGapMs": 1204.3307720000157,
+        "sampledRssBytes": 729411584,
+        "processHighWaterRssBytes": 965287936,
+        "ipcMs": 7056.5,
+        "outputSha256": "acbd59cb1ff0139b512087c8fb2ba992ada1f92ad2d116a3c85262b392e01561",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "publication-read": 2,
+          "receipt-revalidate": 2,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [
+          ["capability-probe", 0, 6],
+          ["staged-read", 44487518, 0],
+          ["staged-prepare", 88975036, 9],
+          ["staged-sync", 0, 5],
+          ["staged-sync", 0, 5],
+          ["staged-cleanup", 0, 2]
+        ]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 316.20000000298023,
+        "duplicateHashStageMs": 1.749279000000115,
+        "mainMs": 311.4842120000003,
+        "maxGapMs": 6.349331999999777,
+        "sampledRssBytes": 188096512,
+        "processHighWaterRssBytes": 188157952,
+        "ipcMs": 312.5,
+        "outputSha256": "209be718d36f08f770f3f9d9e0ce35055ebd96dc68e8f7f3d3716be0c6da91c9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 749478, 1]]
+      },
+      "experimental": {
+        "totalMs": 312.19999998807907,
+        "duplicateHashStageMs": 0.05911199999991368,
+        "mainMs": 307.58494299999984,
+        "maxGapMs": 9.85932399999956,
+        "sampledRssBytes": 188469248,
+        "processHighWaterRssBytes": 188469248,
+        "ipcMs": 308.3999999910593,
+        "outputSha256": "209be718d36f08f770f3f9d9e0ce35055ebd96dc68e8f7f3d3716be0c6da91c9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 749478, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 285.20000000298023,
+        "duplicateHashStageMs": 1.7654359999996814,
+        "mainMs": 281.9083010000004,
+        "maxGapMs": 8.986402999999882,
+        "sampledRssBytes": 200146944,
+        "processHighWaterRssBytes": 200278016,
+        "ipcMs": 282.70000000298023,
+        "outputSha256": "9a64501b1bedf0e3219f688a45bb5b2925e9f4c60812e2fd5176e484d3ddfdc0",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 286.29999999701977,
+        "duplicateHashStageMs": 0.027180000000043947,
+        "mainMs": 282.67172900000014,
+        "maxGapMs": 6.1835980000000745,
+        "sampledRssBytes": 200318976,
+        "processHighWaterRssBytes": 200335360,
+        "ipcMs": 283.40000000596046,
+        "outputSha256": "9a64501b1bedf0e3219f688a45bb5b2925e9f4c60812e2fd5176e484d3ddfdc0",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 288.69999998807907,
+        "duplicateHashStageMs": 1.8572189999995317,
+        "mainMs": 285.4612710000001,
+        "maxGapMs": 8.713234999999258,
+        "sampledRssBytes": 183939072,
+        "processHighWaterRssBytes": 200278016,
+        "ipcMs": 286.40000000596046,
+        "outputSha256": "d502a1995af0e3274cb3ec1de4f79d6442680b9aec92c2ad9367723b8087b805",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 291.29999999701977,
+        "duplicateHashStageMs": 0.08518500000036511,
+        "mainMs": 287.934393,
+        "maxGapMs": 7.063505999999961,
+        "sampledRssBytes": 184348672,
+        "processHighWaterRssBytes": 200335360,
+        "ipcMs": 288.80000001192093,
+        "outputSha256": "d502a1995af0e3274cb3ec1de4f79d6442680b9aec92c2ad9367723b8087b805",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 277.79999999701977,
+        "duplicateHashStageMs": 1.7055609999997614,
+        "mainMs": 274.7632219999996,
+        "maxGapMs": 7.586279000000104,
+        "sampledRssBytes": 192315392,
+        "processHighWaterRssBytes": 200278016,
+        "ipcMs": 275.40000000596046,
+        "outputSha256": "6ebad4dc4c03ee7a5d9d271822d25b8cc9b8a8e60484b81dbde279fe85f64b05",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 288.6000000089407,
+        "duplicateHashStageMs": 0.030681999999615073,
+        "mainMs": 285.24583599999914,
+        "maxGapMs": 6.936937000000398,
+        "sampledRssBytes": 192741376,
+        "processHighWaterRssBytes": 200335360,
+        "ipcMs": 286,
+        "outputSha256": "6ebad4dc4c03ee7a5d9d271822d25b8cc9b8a8e60484b81dbde279fe85f64b05",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 294,
+        "duplicateHashStageMs": 1.765903999999864,
+        "mainMs": 290.50174100000004,
+        "maxGapMs": 8.291618999999628,
+        "sampledRssBytes": 202641408,
+        "processHighWaterRssBytes": 202661888,
+        "ipcMs": 291.70000000298023,
+        "outputSha256": "768b3bf061207c1ffd07d687507f4ccc859fc823ffb5d2cc58bb4a6461387dcf",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 301.79999999701977,
+        "duplicateHashStageMs": 0.030504999999720894,
+        "mainMs": 298.7010280000004,
+        "maxGapMs": 7.751381000000038,
+        "sampledRssBytes": 202952704,
+        "processHighWaterRssBytes": 202969088,
+        "ipcMs": 299.5,
+        "outputSha256": "768b3bf061207c1ffd07d687507f4ccc859fc823ffb5d2cc58bb4a6461387dcf",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 289.70000000298023,
+        "duplicateHashStageMs": 1.8243540000003122,
+        "mainMs": 286.71371700000054,
+        "maxGapMs": 8.724559000000227,
+        "sampledRssBytes": 213192704,
+        "processHighWaterRssBytes": 213209088,
+        "ipcMs": 287.5,
+        "outputSha256": "bdf96a4a9945125d429640d99e9ade3f1a8a8ecf686281902c955f49a2d4cc04",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 283.1000000089407,
+        "duplicateHashStageMs": 0.024583999999777006,
+        "mainMs": 279.95487499999945,
+        "maxGapMs": 6.9323050000002695,
+        "sampledRssBytes": 213336064,
+        "processHighWaterRssBytes": 213356544,
+        "ipcMs": 280.79999999701977,
+        "outputSha256": "bdf96a4a9945125d429640d99e9ade3f1a8a8ecf686281902c955f49a2d4cc04",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 6,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 288.5,
+        "duplicateHashStageMs": 1.8262389999999868,
+        "mainMs": 285.39015700000164,
+        "maxGapMs": 6.884464000000662,
+        "sampledRssBytes": 194568192,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 286.20000000298023,
+        "outputSha256": "2e92bc0facb2c8db0d549eac88c0a12ae8f72507d0910e74f1ec1c87ea07622a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 279.30000001192093,
+        "duplicateHashStageMs": 0.037889999999606516,
+        "mainMs": 276.3812360000002,
+        "maxGapMs": 6.271268999999847,
+        "sampledRssBytes": 194723840,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 277.20000000298023,
+        "outputSha256": "2e92bc0facb2c8db0d549eac88c0a12ae8f72507d0910e74f1ec1c87ea07622a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 7,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 277.1000000089407,
+        "duplicateHashStageMs": 1.716945999998643,
+        "mainMs": 274.2155330000005,
+        "maxGapMs": 6.628844999999274,
+        "sampledRssBytes": 200740864,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 274.8999999910593,
+        "outputSha256": "df14abec13397186a4bcbfdee6bd88cbb9b353402ae9d3259bc477008c38d5d9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 282.5,
+        "duplicateHashStageMs": 0.03127200000017183,
+        "mainMs": 279.3188360000004,
+        "maxGapMs": 8.459904000000279,
+        "sampledRssBytes": 200769536,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 280.29999999701977,
+        "outputSha256": "df14abec13397186a4bcbfdee6bd88cbb9b353402ae9d3259bc477008c38d5d9",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 8,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 289.59999999403954,
+        "duplicateHashStageMs": 1.6907090000004246,
+        "mainMs": 286.60949000000073,
+        "maxGapMs": 9.203557000000728,
+        "sampledRssBytes": 201637888,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 287.5,
+        "outputSha256": "8c0ba8b984c35ad1100041b672038a2a6577a2bfe5c6ee2a63910892a3fec67d",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 300.8999999910593,
+        "duplicateHashStageMs": 0.12973599999895669,
+        "mainMs": 297.7839130000011,
+        "maxGapMs": 8.42489199999909,
+        "sampledRssBytes": 201650176,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 298.59999999403954,
+        "outputSha256": "8c0ba8b984c35ad1100041b672038a2a6577a2bfe5c6ee2a63910892a3fec67d",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 9,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 281.90000000596046,
+        "duplicateHashStageMs": 1.7373719999995956,
+        "mainMs": 279.0090369999998,
+        "maxGapMs": 8.217844999999215,
+        "sampledRssBytes": 195035136,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 279.80000001192093,
+        "outputSha256": "554cb29b06ad65de562572b0927d2276210c849c4097a1bcacf1020fd2806d83",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 429.79999999701977,
+        "duplicateHashStageMs": 0.04437899999902584,
+        "mainMs": 426.53056599999945,
+        "maxGapMs": 96.62381800000003,
+        "sampledRssBytes": 195715072,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 427.5,
+        "outputSha256": "554cb29b06ad65de562572b0927d2276210c849c4097a1bcacf1020fd2806d83",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 10,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 279.40000000596046,
+        "duplicateHashStageMs": 1.6853510000000824,
+        "mainMs": 276.55912400000125,
+        "maxGapMs": 8.450042000000394,
+        "sampledRssBytes": 194674688,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 277.29999999701977,
+        "outputSha256": "aea1ec4401592351abd5f66fdfcc6a25c2f664f97c12e67fe969391d404742ac",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 280.70000000298023,
+        "duplicateHashStageMs": 0.039663999999902444,
+        "mainMs": 277.95163499999944,
+        "maxGapMs": 7.233721000000514,
+        "sampledRssBytes": 200601600,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 278.70000000298023,
+        "outputSha256": "aea1ec4401592351abd5f66fdfcc6a25c2f664f97c12e67fe969391d404742ac",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 11,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 277.40000000596046,
+        "duplicateHashStageMs": 1.7072799999987183,
+        "mainMs": 274.5106450000003,
+        "maxGapMs": 7.0331049999986135,
+        "sampledRssBytes": 191324160,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 275.3999999910593,
+        "outputSha256": "3f1a2651ae1eb5703fc1a7bdb4ec48eb64c7af182b98be2ebc09d0cae9f22ec5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 281.20000000298023,
+        "duplicateHashStageMs": 0.03937500000029104,
+        "mainMs": 278.4483500000006,
+        "maxGapMs": 6.42580099999941,
+        "sampledRssBytes": 196136960,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 279.20000000298023,
+        "outputSha256": "3f1a2651ae1eb5703fc1a7bdb4ec48eb64c7af182b98be2ebc09d0cae9f22ec5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 12,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 277.20000000298023,
+        "duplicateHashStageMs": 1.7086660000004485,
+        "mainMs": 274.47964500000126,
+        "maxGapMs": 6.685774999999921,
+        "sampledRssBytes": 197619712,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 275.1000000089407,
+        "outputSha256": "6f9d10d8bde754d159b70814af3786f34b06370c8973699729905371312a8d18",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 295.20000000298023,
+        "duplicateHashStageMs": 0.03589300000021467,
+        "mainMs": 292.07104099999924,
+        "maxGapMs": 6.723558000001503,
+        "sampledRssBytes": 199897088,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 292.79999999701977,
+        "outputSha256": "6f9d10d8bde754d159b70814af3786f34b06370c8973699729905371312a8d18",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 13,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 280.90000000596046,
+        "duplicateHashStageMs": 1.6975810000003548,
+        "mainMs": 278.08768299999974,
+        "maxGapMs": 6.719398999999612,
+        "sampledRssBytes": 199991296,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 278.80000001192093,
+        "outputSha256": "5e33106046a2b3121a791f2d51beb681a90de7638f9af442d7461e58f480abb1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 289.29999999701977,
+        "duplicateHashStageMs": 0.10352299999976822,
+        "mainMs": 286.53089799999907,
+        "maxGapMs": 6.274138000000676,
+        "sampledRssBytes": 200077312,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 287.19999998807907,
+        "outputSha256": "5e33106046a2b3121a791f2d51beb681a90de7638f9af442d7461e58f480abb1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 14,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 281.70000000298023,
+        "duplicateHashStageMs": 1.7057009999989532,
+        "mainMs": 278.8408309999995,
+        "maxGapMs": 7.0212570000003325,
+        "sampledRssBytes": 190300160,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 279.5,
+        "outputSha256": "d5f419ab55a623643f7d8ceb41e761973012d82d8d0c71a2689bb0ee224a2050",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 282.70000000298023,
+        "duplicateHashStageMs": 0.04352699999981269,
+        "mainMs": 279.6412049999999,
+        "maxGapMs": 6.30538499999966,
+        "sampledRssBytes": 191152128,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 280.3999999910593,
+        "outputSha256": "d5f419ab55a623643f7d8ceb41e761973012d82d8d0c71a2689bb0ee224a2050",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 15,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 278.5,
+        "duplicateHashStageMs": 1.844583000001876,
+        "mainMs": 275.6265679999997,
+        "maxGapMs": 6.980115000002115,
+        "sampledRssBytes": 196259840,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 276.40000000596046,
+        "outputSha256": "fab6897d3ab68afee20ff11a817892bf4a31bf72adea78aa0314cabeda5b60a1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 282.90000000596046,
+        "duplicateHashStageMs": 0.03309400000034657,
+        "mainMs": 280.14937700000155,
+        "maxGapMs": 6.898951999999554,
+        "sampledRssBytes": 197148672,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 280.90000000596046,
+        "outputSha256": "fab6897d3ab68afee20ff11a817892bf4a31bf72adea78aa0314cabeda5b60a1",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 16,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 277,
+        "duplicateHashStageMs": 1.7895370000005641,
+        "mainMs": 274.14103500000056,
+        "maxGapMs": 6.44592399999965,
+        "sampledRssBytes": 193273856,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 274.80000001192093,
+        "outputSha256": "0c4b32a9bd1dccf55ac0a28e7717dcb0268b2d801124d2e8d7de0dbd65663432",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 279.79999999701977,
+        "duplicateHashStageMs": 0.03346199999941746,
+        "mainMs": 277.023948,
+        "maxGapMs": 8.334892999999283,
+        "sampledRssBytes": 194113536,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 277.69999998807907,
+        "outputSha256": "0c4b32a9bd1dccf55ac0a28e7717dcb0268b2d801124d2e8d7de0dbd65663432",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 17,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 284.20000000298023,
+        "duplicateHashStageMs": 1.715462000000116,
+        "mainMs": 281.0159760000024,
+        "maxGapMs": 8.242660000003525,
+        "sampledRssBytes": 199290880,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 281.79999999701977,
+        "outputSha256": "2c6e8cfe1a65a843a8bebebd41ef3a8d739eb2c3d90a2b33c864d769f8dff949",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 277.8999999910593,
+        "duplicateHashStageMs": 0.019110999999611522,
+        "mainMs": 274.9722780000011,
+        "maxGapMs": 8.275048999999854,
+        "sampledRssBytes": 200130560,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 275.70000000298023,
+        "outputSha256": "2c6e8cfe1a65a843a8bebebd41ef3a8d739eb2c3d90a2b33c864d769f8dff949",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 18,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 288,
+        "duplicateHashStageMs": 1.6996209999997518,
+        "mainMs": 284.9357940000009,
+        "maxGapMs": 6.603049000001192,
+        "sampledRssBytes": 191160320,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 285.80000001192093,
+        "outputSha256": "6e6f5495f80a96a6c7bb10616aa4bd330bb0cd6a7e846a3cadecdd9d3b919f07",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 282.5,
+        "duplicateHashStageMs": 0.04676599999947939,
+        "mainMs": 279.6649069999985,
+        "maxGapMs": 7.7629349999988335,
+        "sampledRssBytes": 191897600,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 280.5,
+        "outputSha256": "6e6f5495f80a96a6c7bb10616aa4bd330bb0cd6a7e846a3cadecdd9d3b919f07",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 19,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 276,
+        "duplicateHashStageMs": 1.7147110000005341,
+        "mainMs": 273.44754699999976,
+        "maxGapMs": 6.232296000001952,
+        "sampledRssBytes": 197177344,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 274.1000000089407,
+        "outputSha256": "8bc2231ada116d85ff8387150213876d5aff26e539760a1c4996c51a068b698a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 282,
+        "duplicateHashStageMs": 0.017593000000488246,
+        "mainMs": 279.1860909999996,
+        "maxGapMs": 6.586860999999772,
+        "sampledRssBytes": 197918720,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 280.1000000089407,
+        "outputSha256": "8bc2231ada116d85ff8387150213876d5aff26e539760a1c4996c51a068b698a",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 20,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 281.6000000089407,
+        "duplicateHashStageMs": 1.7518270000000484,
+        "mainMs": 278.7649859999983,
+        "maxGapMs": 8.128729000000021,
+        "sampledRssBytes": 200945664,
+        "processHighWaterRssBytes": 214745088,
+        "ipcMs": 279.5,
+        "outputSha256": "2ce34194654757ce2d9c93d231aed62a93fa175aa5d6581dbd89678ae6eb7f4f",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      },
+      "experimental": {
+        "totalMs": 279.59999999403954,
+        "duplicateHashStageMs": 0.027636999999231193,
+        "mainMs": 276.6841319999985,
+        "maxGapMs": 6.41820000000007,
+        "sampledRssBytes": 200286208,
+        "processHighWaterRssBytes": 214921216,
+        "ipcMs": 277.59999999403954,
+        "outputSha256": "2ce34194654757ce2d9c93d231aed62a93fa175aa5d6581dbd89678ae6eb7f4f",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 745386, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3492,
+        "duplicateHashStageMs": 100.1645929999977,
+        "mainMs": 3489.441192000002,
+        "maxGapMs": 174.24733800000104,
+        "sampledRssBytes": 717398016,
+        "processHighWaterRssBytes": 721838080,
+        "ipcMs": 3490.1000000089407,
+        "outputSha256": "bf9fa4b0fcb039f5d753265b7a724731a6dc514415d4c34777e4165f167dcdb4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3410.5999999940395,
+        "duplicateHashStageMs": 0.028519999999844003,
+        "mainMs": 3407.622083000002,
+        "maxGapMs": 174.35215799999787,
+        "sampledRssBytes": 721403904,
+        "processHighWaterRssBytes": 721936384,
+        "ipcMs": 3408.3999999910593,
+        "outputSha256": "bf9fa4b0fcb039f5d753265b7a724731a6dc514415d4c34777e4165f167dcdb4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3500.2999999970198,
+        "duplicateHashStageMs": 100.30630999999994,
+        "mainMs": 3497.347643000001,
+        "maxGapMs": 176.25109399999928,
+        "sampledRssBytes": 714706944,
+        "processHighWaterRssBytes": 721838080,
+        "ipcMs": 3498.0999999940395,
+        "outputSha256": "32219f74335bde4a85ee18c5c837c2bc69e48df7a5f1f97f4bd071b6766b25fd",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3397.3999999910593,
+        "duplicateHashStageMs": 0.04559099999823957,
+        "mainMs": 3393.7578060000014,
+        "maxGapMs": 174.63300099999833,
+        "sampledRssBytes": 862851072,
+        "processHighWaterRssBytes": 862859264,
+        "ipcMs": 3394.7999999970198,
+        "outputSha256": "32219f74335bde4a85ee18c5c837c2bc69e48df7a5f1f97f4bd071b6766b25fd",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3490.2999999970198,
+        "duplicateHashStageMs": 99.99599400000443,
+        "mainMs": 3487.4572439999974,
+        "maxGapMs": 175.50270399999863,
+        "sampledRssBytes": 856207360,
+        "processHighWaterRssBytes": 862035968,
+        "ipcMs": 3488.2000000029802,
+        "outputSha256": "f0fbb6bfaa103b29fbc3d722abafc1adf7c976b039f84261779699539ed8dea6",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3399.7999999970198,
+        "duplicateHashStageMs": 0.0396450000043842,
+        "mainMs": 3396.9772079999966,
+        "maxGapMs": 175.13233000000037,
+        "sampledRssBytes": 721424384,
+        "processHighWaterRssBytes": 862859264,
+        "ipcMs": 3397.7999999970198,
+        "outputSha256": "f0fbb6bfaa103b29fbc3d722abafc1adf7c976b039f84261779699539ed8dea6",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3519.2999999970198,
+        "duplicateHashStageMs": 100.12072899999475,
+        "mainMs": 3516.0365109999984,
+        "maxGapMs": 178.2742539999963,
+        "sampledRssBytes": 718331904,
+        "processHighWaterRssBytes": 862035968,
+        "ipcMs": 3516.9000000059605,
+        "outputSha256": "728346a1dfe24d0a67a221a0346e128f152a2ef683f3a1bd5004da3330b2bd75",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3416.0999999940395,
+        "duplicateHashStageMs": 0.03692000000592088,
+        "mainMs": 3413.3064559999984,
+        "maxGapMs": 178.9337749999977,
+        "sampledRssBytes": 854065152,
+        "processHighWaterRssBytes": 862859264,
+        "ipcMs": 3414,
+        "outputSha256": "728346a1dfe24d0a67a221a0346e128f152a2ef683f3a1bd5004da3330b2bd75",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3501.4000000059605,
+        "duplicateHashStageMs": 100.43459299999813,
+        "mainMs": 3498.694263999998,
+        "maxGapMs": 176.56977400000324,
+        "sampledRssBytes": 858312704,
+        "processHighWaterRssBytes": 862035968,
+        "ipcMs": 3499.3999999910593,
+        "outputSha256": "815f4f838836dec14fa7dde2b5413233c50e79f064ccfa5e5ebe221b9076da99",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3417.2999999970198,
+        "duplicateHashStageMs": 0.03927000000112457,
+        "mainMs": 3414.279957999999,
+        "maxGapMs": 175.75540300000284,
+        "sampledRssBytes": 718794752,
+        "processHighWaterRssBytes": 862859264,
+        "ipcMs": 3415.199999988079,
+        "outputSha256": "815f4f838836dec14fa7dde2b5413233c50e79f064ccfa5e5ebe221b9076da99",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3595.8999999910593,
+        "duplicateHashStageMs": 100.7228860000032,
+        "mainMs": 3592.919651999997,
+        "maxGapMs": 175.61312599999656,
+        "sampledRssBytes": 719462400,
+        "processHighWaterRssBytes": 862035968,
+        "ipcMs": 3593.7999999970198,
+        "outputSha256": "944a87d33f96e001fdd4e1e5e7280adbb62ffeae61c0fa42b1f82095146700ab",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3423.5,
+        "duplicateHashStageMs": 0.03288399999291869,
+        "mainMs": 3420.152347000003,
+        "maxGapMs": 176.22437399999762,
+        "sampledRssBytes": 855269376,
+        "processHighWaterRssBytes": 863002624,
+        "ipcMs": 3421.2000000029802,
+        "outputSha256": "944a87d33f96e001fdd4e1e5e7280adbb62ffeae61c0fa42b1f82095146700ab",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 6,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3488.2000000029802,
+        "duplicateHashStageMs": 100.24304799998936,
+        "mainMs": 3485.4078299999965,
+        "maxGapMs": 174.8682659999904,
+        "sampledRssBytes": 860921856,
+        "processHighWaterRssBytes": 862076928,
+        "ipcMs": 3486.0999999940395,
+        "outputSha256": "d358151a38470192f559bf2176ed5b90936787317976857d05ceca8e14542c9b",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3392.5999999940395,
+        "duplicateHashStageMs": 0.03692399999999907,
+        "mainMs": 3389.4219900000026,
+        "maxGapMs": 173.75826800000505,
+        "sampledRssBytes": 715579392,
+        "processHighWaterRssBytes": 863002624,
+        "ipcMs": 3390.2999999970198,
+        "outputSha256": "d358151a38470192f559bf2176ed5b90936787317976857d05ceca8e14542c9b",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 7,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3496.1000000089407,
+        "duplicateHashStageMs": 100.62099700000545,
+        "mainMs": 3493.438936999999,
+        "maxGapMs": 176.2262810000102,
+        "sampledRssBytes": 715010048,
+        "processHighWaterRssBytes": 862076928,
+        "ipcMs": 3494.2000000029802,
+        "outputSha256": "990ff6332c49050cbd80d881d397ddc11e8180687938c3e34dd0f2abd84c9db3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3423.5,
+        "duplicateHashStageMs": 0.029290999998920597,
+        "mainMs": 3420.8505219999934,
+        "maxGapMs": 175.48839900000894,
+        "sampledRssBytes": 862924800,
+        "processHighWaterRssBytes": 863002624,
+        "ipcMs": 3421.5,
+        "outputSha256": "990ff6332c49050cbd80d881d397ddc11e8180687938c3e34dd0f2abd84c9db3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 8,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3548.5,
+        "duplicateHashStageMs": 99.7758579999936,
+        "mainMs": 3545.672663000005,
+        "maxGapMs": 191.25851200000034,
+        "sampledRssBytes": 858148864,
+        "processHighWaterRssBytes": 862433280,
+        "ipcMs": 3546.3999999910593,
+        "outputSha256": "8120703a750f1a9a1ce170d032b0b54fee00b1ae76e3d7e207b4b5df1d4023c4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3421.300000011921,
+        "duplicateHashStageMs": 0.03944900000351481,
+        "mainMs": 3418.099556999994,
+        "maxGapMs": 174.57219600000826,
+        "sampledRssBytes": 712359936,
+        "processHighWaterRssBytes": 863002624,
+        "ipcMs": 3419.1000000089407,
+        "outputSha256": "8120703a750f1a9a1ce170d032b0b54fee00b1ae76e3d7e207b4b5df1d4023c4",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 9,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3594.6000000089407,
+        "duplicateHashStageMs": 99.96639299999515,
+        "mainMs": 3591.8207019999973,
+        "maxGapMs": 180.83279699999548,
+        "sampledRssBytes": 721539072,
+        "processHighWaterRssBytes": 862433280,
+        "ipcMs": 3592.6000000089407,
+        "outputSha256": "fbb6f08d679140689bd21eabf545d50bef2e60c85c5a1b5febb3d598d8a1c9f5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3390.300000011921,
+        "duplicateHashStageMs": 0.03044400000362657,
+        "mainMs": 3387.5385280000046,
+        "maxGapMs": 175.52122700000473,
+        "sampledRssBytes": 862638080,
+        "processHighWaterRssBytes": 863195136,
+        "ipcMs": 3388.2000000029802,
+        "outputSha256": "fbb6f08d679140689bd21eabf545d50bef2e60c85c5a1b5febb3d598d8a1c9f5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 10,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3658.1000000089407,
+        "duplicateHashStageMs": 100.41220299999986,
+        "mainMs": 3654.7684849999932,
+        "maxGapMs": 183.813645000002,
+        "sampledRssBytes": 854913024,
+        "processHighWaterRssBytes": 862597120,
+        "ipcMs": 3655.7000000029802,
+        "outputSha256": "50e463b722057e00de78b9891008a8dfc1178e02cd6b0e46798cadaac8f19979",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3444.1000000089407,
+        "duplicateHashStageMs": 0.04222699999809265,
+        "mainMs": 3441.3095540000068,
+        "maxGapMs": 179.13795800000662,
+        "sampledRssBytes": 722546688,
+        "processHighWaterRssBytes": 863195136,
+        "ipcMs": 3442.1000000089407,
+        "outputSha256": "50e463b722057e00de78b9891008a8dfc1178e02cd6b0e46798cadaac8f19979",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 11,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3555.5,
+        "duplicateHashStageMs": 101.01163399999496,
+        "mainMs": 3552.6444150000025,
+        "maxGapMs": 177.3718579999986,
+        "sampledRssBytes": 717578240,
+        "processHighWaterRssBytes": 862597120,
+        "ipcMs": 3553.4000000059605,
+        "outputSha256": "5e79b155daa3925528a01d34b315f1a6b5ce7901c8ad78786c49eb29a0225830",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3433.2999999970198,
+        "duplicateHashStageMs": 0.03367999999318272,
+        "mainMs": 3430.257639999996,
+        "maxGapMs": 175.4932659999904,
+        "sampledRssBytes": 859131904,
+        "processHighWaterRssBytes": 863195136,
+        "ipcMs": 3431,
+        "outputSha256": "5e79b155daa3925528a01d34b315f1a6b5ce7901c8ad78786c49eb29a0225830",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 12,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3528.7000000029802,
+        "duplicateHashStageMs": 101.13622199998645,
+        "mainMs": 3525.6083079999953,
+        "maxGapMs": 174.76313300000038,
+        "sampledRssBytes": 858439680,
+        "processHighWaterRssBytes": 862855168,
+        "ipcMs": 3526.5999999940395,
+        "outputSha256": "cd58d9bdd52cf2f84851bf95697e9749ce613386bf8ad9bffa1ce76e706e07d3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3449.2999999970198,
+        "duplicateHashStageMs": 0.04201099998317659,
+        "mainMs": 3445.8844249999966,
+        "maxGapMs": 178.2036809999845,
+        "sampledRssBytes": 720228352,
+        "processHighWaterRssBytes": 863195136,
+        "ipcMs": 3447.199999988079,
+        "outputSha256": "cd58d9bdd52cf2f84851bf95697e9749ce613386bf8ad9bffa1ce76e706e07d3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 13,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3601.2000000029802,
+        "duplicateHashStageMs": 101.25737300000037,
+        "mainMs": 3598.4437679999974,
+        "maxGapMs": 182.3695969999826,
+        "sampledRssBytes": 715841536,
+        "processHighWaterRssBytes": 862855168,
+        "ipcMs": 3599.2000000029802,
+        "outputSha256": "cb3657a4bb0c8b51897370e0ae63d8ab7d4387781079d8fb84f29b0355c7ecde",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3432.9000000059605,
+        "duplicateHashStageMs": 0.02956700001959689,
+        "mainMs": 3429.852497999993,
+        "maxGapMs": 175.4725589999871,
+        "sampledRssBytes": 860450816,
+        "processHighWaterRssBytes": 863248384,
+        "ipcMs": 3430.6000000089407,
+        "outputSha256": "cb3657a4bb0c8b51897370e0ae63d8ab7d4387781079d8fb84f29b0355c7ecde",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 14,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3550.3999999910593,
+        "duplicateHashStageMs": 100.3847769999993,
+        "mainMs": 3546.7291569999943,
+        "maxGapMs": 183.00474699999904,
+        "sampledRssBytes": 858505216,
+        "processHighWaterRssBytes": 862924800,
+        "ipcMs": 3547.7000000029802,
+        "outputSha256": "d2a40ca965753a53b89b8b572dff5f5bf22fe7ca3385e938019dd7eb7db7e568",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3473.4000000059605,
+        "duplicateHashStageMs": 0.039342000003671274,
+        "mainMs": 3470.384441000002,
+        "maxGapMs": 179.99909699999262,
+        "sampledRssBytes": 719237120,
+        "processHighWaterRssBytes": 863248384,
+        "ipcMs": 3471.199999988079,
+        "outputSha256": "d2a40ca965753a53b89b8b572dff5f5bf22fe7ca3385e938019dd7eb7db7e568",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 15,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3567.7999999970198,
+        "duplicateHashStageMs": 100.31372000000556,
+        "mainMs": 3564.9660560000048,
+        "maxGapMs": 180.7717469999916,
+        "sampledRssBytes": 716951552,
+        "processHighWaterRssBytes": 862924800,
+        "ipcMs": 3565.8999999910593,
+        "outputSha256": "e5a82cc8d7b0db0e99544aa360d09c5553e3dc4a9e1ba0602b583de65b7bf5f3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3450.5,
+        "duplicateHashStageMs": 0.028525999980047345,
+        "mainMs": 3447.6395769999945,
+        "maxGapMs": 177.4092820000078,
+        "sampledRssBytes": 858066944,
+        "processHighWaterRssBytes": 863330304,
+        "ipcMs": 3448.3999999910593,
+        "outputSha256": "e5a82cc8d7b0db0e99544aa360d09c5553e3dc4a9e1ba0602b583de65b7bf5f3",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 16,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3545.7000000029802,
+        "duplicateHashStageMs": 100.8615399999835,
+        "mainMs": 3542.6448789999995,
+        "maxGapMs": 175.54495000001043,
+        "sampledRssBytes": 860872704,
+        "processHighWaterRssBytes": 862924800,
+        "ipcMs": 3543.5,
+        "outputSha256": "ea4db19348607b9447116e24cff5cd0a440f39367b57be775fb1a80879b5a394",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3434.7999999970198,
+        "duplicateHashStageMs": 0.039558999997098,
+        "mainMs": 3432.0933800000057,
+        "maxGapMs": 177.36999100001412,
+        "sampledRssBytes": 721543168,
+        "processHighWaterRssBytes": 863330304,
+        "ipcMs": 3432.7999999970198,
+        "outputSha256": "ea4db19348607b9447116e24cff5cd0a440f39367b57be775fb1a80879b5a394",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 17,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3515.8999999910593,
+        "duplicateHashStageMs": 100.31508600001689,
+        "mainMs": 3513.2090460000036,
+        "maxGapMs": 175.78335700000753,
+        "sampledRssBytes": 713580544,
+        "processHighWaterRssBytes": 862924800,
+        "ipcMs": 3513.9000000059605,
+        "outputSha256": "6e2f0120100f757a36c71d57eb2dbe6a045f01337786de1451e2855b26038719",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3427.6000000089407,
+        "duplicateHashStageMs": 0.02777099999366328,
+        "mainMs": 3423.865937000024,
+        "maxGapMs": 176.9919880000234,
+        "sampledRssBytes": 857853952,
+        "processHighWaterRssBytes": 863330304,
+        "ipcMs": 3425.2999999970198,
+        "outputSha256": "6e2f0120100f757a36c71d57eb2dbe6a045f01337786de1451e2855b26038719",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 18,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3518.5999999940395,
+        "duplicateHashStageMs": 100.21691400001873,
+        "mainMs": 3515.7703470000124,
+        "maxGapMs": 178.9575060000061,
+        "sampledRssBytes": 853913600,
+        "processHighWaterRssBytes": 862924800,
+        "ipcMs": 3516.5,
+        "outputSha256": "c73500acda87d4d2407f982914d04618f26d8649bc6f7af5352d75396d2ec711",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3436,
+        "duplicateHashStageMs": 0.03752499999245629,
+        "mainMs": 3433.0751049999963,
+        "maxGapMs": 177.38244800001848,
+        "sampledRssBytes": 714932224,
+        "processHighWaterRssBytes": 863330304,
+        "ipcMs": 3433.8999999910593,
+        "outputSha256": "c73500acda87d4d2407f982914d04618f26d8649bc6f7af5352d75396d2ec711",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 19,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "baseline": {
+        "totalMs": 3539.9000000059605,
+        "duplicateHashStageMs": 100.18763599998783,
+        "mainMs": 3536.9857239999983,
+        "maxGapMs": 180.53921200000332,
+        "sampledRssBytes": 720109568,
+        "processHighWaterRssBytes": 862924800,
+        "ipcMs": 3537.9000000059605,
+        "outputSha256": "0a876167d9babc78fad2352d33a09c3c06cce7e33ff8cb48f3e743dbb624bcd5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3446.2000000029802,
+        "duplicateHashStageMs": 0.02934899998945184,
+        "mainMs": 3442.9575999999943,
+        "maxGapMs": 179.75778700000956,
+        "sampledRssBytes": 854261760,
+        "processHighWaterRssBytes": 863330304,
+        "ipcMs": 3443.8999999910593,
+        "outputSha256": "0a876167d9babc78fad2352d33a09c3c06cce7e33ff8cb48f3e743dbb624bcd5",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 20,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "baseline": {
+        "totalMs": 3525,
+        "duplicateHashStageMs": 100.28611799998907,
+        "mainMs": 3522.2595870000077,
+        "maxGapMs": 178.74348999999347,
+        "sampledRssBytes": 854798336,
+        "processHighWaterRssBytes": 862924800,
+        "ipcMs": 3523,
+        "outputSha256": "acbd59cb1ff0139b512087c8fb2ba992ada1f92ad2d116a3c85262b392e01561",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      },
+      "experimental": {
+        "totalMs": 3971.4000000059605,
+        "duplicateHashStageMs": 0.038083999999798834,
+        "mainMs": 3967.394339999999,
+        "maxGapMs": 225.30810199998086,
+        "sampledRssBytes": 716595200,
+        "processHighWaterRssBytes": 863330304,
+        "ipcMs": 3969,
+        "outputSha256": "acbd59cb1ff0139b512087c8fb2ba992ada1f92ad2d116a3c85262b392e01561",
+        "readCounts": {
+          "receipt-preflight": 2,
+          "source-read": 1,
+          "receipt-revalidate": 2,
+          "published-read": 1,
+          "receipt-reconcile": 2
+        },
+        "nativeCallCounts": [["in-place", 44487518, 1]]
+      }
+    }
+  ],
+  "controls": {
+    "pilotExcluded": true,
+    "coldCache": false,
+    "pairOrderAlternates": true,
+    "pairHashOutputsEqual": true,
+    "independentReadCountsEqual": true,
+    "nativeCallsBytesAndFlushCountsEqual": true,
+    "nestedStagesNotAdded": true,
+    "memoryHighWaterCumulativePerApp": true
+  },
+  "bootstrap": {
+    "seed": 2718,
+    "resamples": 20000,
+    "method": "paired median percentile interval, descriptive for this run"
+  },
+  "completion": {
+    "event": "completed",
+    "pairsPerCell": 20,
+    "meetsSampleCount": true,
+    "byteIdentical": true,
+    "independentReadsPreserved": true,
+    "externalInputsUnchanged": true
+  },
+  "host": {
+    "macOS": "15.8.3",
+    "architecture": "x86_64",
+    "measuredElectron": "44.9.2",
+    "measuredNode": "24.22.0"
+  },
+  "safety": {
+    "unitPassed": 584,
+    "unitSkipped": 1,
+    "newRegression": "Each of two successive edits journals its own verified source revision",
+    "suitesPassed": [
+      "publication (32 checks)",
+      "publication-electron (32 checks)",
+      "metadata-edit",
+      "metadata-playback",
+      "metadata-ui",
+      "inline-metadata",
+      "metadata-ui --noowners",
+      "player-stable --metadata"
+    ],
+    "initialContendedUnitRun": "The new two-edit test reached its existing five-second deadline while the pilot benchmark ran concurrently. The isolated full rerun passed without changing deadlines or assertions.",
+    "typecheck": true,
+    "build": true,
+    "format": true,
+    "whitespace": true
+  },
+  "acceptance": {
+    "hashStage80Percent": "passed in all four cases",
+    "repeatableEndToEndGain": "passed for both large-file warm cases; not met across the small controls or first-edit samples",
+    "integrityAndRecovery": "passed existing regressions and paired output/read/durability comparisons",
+    "responsivenessAndMemory": "passed the reported experiment thresholds",
+    "overall": "partial; broad end-to-end latency criterion not met; experimental change retained for review"
+  }
+}

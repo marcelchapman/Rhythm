@@ -136,6 +136,39 @@ test("managed FLAC title edit preserves identity/path/relationships/audio and up
   });
 });
 
+test("each edit journals the digest of its own verified source revision", async () => {
+  await fixture(async ({ l, t, use, before }) => {
+    let source = before;
+    for (const value of ["First revision", "Second revision"]) {
+      const expectedDigest = createHash("sha256").update(source).digest("hex");
+      await editManagedFlac(
+        l,
+        t.id,
+        { title: { action: "set", value } },
+        {
+          usage: use,
+          hooks: {
+            at: async (phase, editId) => {
+              if (phase !== "journal") return;
+              const row = l.db
+                .prepare("SELECT journal FROM metadata_edits WHERE id=?")
+                .get(editId)!;
+              const recorded = JSON.parse(String(row.journal));
+              expect(recorded.originalSha256).toBe(expectedDigest);
+              expect(recorded.receipt.digest).toBe(expectedDigest);
+              expect(await readFile(t.path)).toEqual(source);
+            },
+          },
+        },
+      );
+      const candidate = await readFile(t.path);
+      expect(candidate).not.toEqual(source);
+      expect(inspectFlac(candidate).audio).toEqual(inspectFlac(before).audio);
+      source = candidate;
+    }
+  });
+});
+
 test.each(["journal", "staged", "published", "committed"] as const)(
   "interrupted %s edit recovers on Library.open",
   async (phase) => {

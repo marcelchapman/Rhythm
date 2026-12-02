@@ -721,10 +721,11 @@ export async function editManagedFlac(
       )
       .get(trackId) as unknown as Journal["receipt"];
     releaseBudget = reserveMetadataInput(Number(originalFingerprint.size));
-    const original = await bytesAt(
+    const { bytes: original, digest: originalDigest } = await withObservedFile(
       track.path,
       receipt,
       receipt.digest,
+      ({ bytes, digest }) => ({ bytes, digest }),
       timing,
       "source-read",
     );
@@ -737,7 +738,8 @@ export async function editManagedFlac(
       root,
       relative: track.mediaRelativePath!,
       original: originalFingerprint,
-      originalSha256: sha(original),
+      // Reuse only the digest verified with this operation's source image.
+      originalSha256: originalDigest,
       receipt: structuredClone(receipt),
       patch: snapshot,
     };
