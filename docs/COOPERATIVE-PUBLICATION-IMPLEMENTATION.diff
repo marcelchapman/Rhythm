@@ -1,0 +1,330 @@
+--- /dev/null
++++ experimental/dist/domain/publication-cooperative.js
+@@ -0,0 +1,222 @@
++import { createSnapshotHasher } from "../research/cooperative-hash.mjs";
++import { publicationNativeBinding } from "./publication.js";
++import { MAX_FLAC_FILE_BYTES, FLAC_SIZE_MESSAGE, } from "../shared/flac-limits.js";
++/** Isolated native publication capabilities. Never imported by UI, IPC or Library. */
++import { randomUUID } from "node:crypto";
++const sha = createSnapshotHasher(MAX_FLAC_FILE_BYTES);
++const identity = (a, b) => !!a && a.device === b.device && a.inode === b.inode && a.type === b.type;
++async function inspection(raw, stage = "inspection") {
++    const entry = async ({ identity, data, error }, role) => ({
++        ...(identity ? { identity: { ...identity } } : {}),
++        ...(data ? { sha256: await sha(data, stage + "." + role) } : {}),
++        ...(error ? { error } : {}),
++    });
++    return {
++        boundaryValid: raw.boundaryValid,
++        ...(raw.boundaryError ? { boundaryError: raw.boundaryError } : {}),
++        target: await entry(raw.target, "target"),
++        slot: await entry(raw.slot, "slot"),
++        rollback: await entry(raw.rollback, "rollback"),
++    };
++}
++function failure(error) {
++    const e = error;
++    return {
++        status: e.code === "unsupported" ? "unsupported" : "no-change",
++        reason: e.message ?? String(error),
++    };
++}
++function snapshot(value) {
++    return structuredClone(value);
++}
++export class PublicationLease {
++    #closed = false;
++    #exchanged = false;
++    #binding;
++    #handle;
++    #record;
++    /** Construction is internal; callers obtain leases through openPublicationLease. */
++    constructor(binding, handle, record, exchanged = false) {
++        this.#exchanged = exchanged;
++        this.#binding = binding;
++        this.#handle = handle;
++        this.#record = snapshot(record);
++    }
++    get record() {
++        return snapshot(this.#record);
++    }
++    #check() {
++        if (this.#closed)
++            throw Error("Publication lease is closed.");
++    }
++    async inspectPublication(stage = "lease-inspection") {
++        this.#check();
++        return await inspection(this.#binding.inspect(this.#handle), stage);
++    }
++    async exchangeAndObserve() {
++        this.#check();
++        // Independent byte verification immediately before the native precheck/exchange.
++        const before = await this.inspectPublication("before-exchange"), r = this.#record;
++        if (!before.boundaryValid ||
++            !identity(before.target.identity, r.expected) ||
++            before.target.sha256 !== r.originalSha256 ||
++            !identity(before.slot.identity, r.candidateIdentity) ||
++            before.slot.sha256 !== r.candidateSha256 ||
++            !identity(before.rollback.identity, r.rollbackIdentity) ||
++            before.rollback.sha256 !== r.originalSha256)
++            return {
++                status: "no-change",
++                reason: "Publication evidence changed before exchange.",
++                inspection: before,
++            };
++        let raw;
++        try {
++            raw = this.#binding.exchange(this.#handle);
++        }
++        catch (error) {
++            // A binding failure after entry can never be classified as 'nothing changed'.
++            return { status: "recovery-required", reason: String(error) };
++        }
++        this.#exchanged ||= [
++            "exchanged-expected",
++            "exchanged-conflict",
++            "recovery-required",
++        ].includes(raw.status);
++        const observed = raw.inspection ? await inspection(raw.inspection, "after-exchange") : undefined;
++        if (raw.status === "exchanged-expected" &&
++            (!observed?.boundaryValid ||
++                observed.slot.sha256 !== r.originalSha256 ||
++                observed.target.sha256 !== r.candidateSha256 ||
++                observed.rollback.sha256 !== r.originalSha256))
++            return {
++                status: "exchanged-conflict",
++                reason: "Post-exchange digest verification failed.",
++                inspection: observed,
++            };
++        return { ...raw, ...(observed ? { inspection: observed } : {}) };
++    }
++    syncPublication() {
++        this.#check();
++        return this.#binding.sync(this.#handle);
++    }
++    async cleanupVerifiedArtifacts(disposition) {
++        this.#check();
++        const observed = await this.inspectPublication("before-cleanup"), r = this.#record;
++        const committed = disposition === "committed";
++        if (!observed.boundaryValid ||
++            (committed && !this.#exchanged) ||
++            !identity(observed.target.identity, committed ? r.candidateIdentity : r.expected) ||
++            observed.target.sha256 !==
++                (committed ? r.candidateSha256 : r.originalSha256) ||
++            !identity(observed.slot.identity, committed ? r.expected : r.candidateIdentity) ||
++            observed.slot.sha256 !==
++                (committed ? r.originalSha256 : r.candidateSha256) ||
++            !identity(observed.rollback.identity, r.rollbackIdentity) ||
++            observed.rollback.sha256 !== r.originalSha256)
++            return {
++                status: "cleanup-refused",
++                reason: "Cleanup requires exact owned identities, verified bytes and the requested layout.",
++                inspection: observed,
++            };
++        this.#check();
++        return this.#binding.cleanup(this.#handle, {
++            target: observed.target.identity,
++            slot: observed.slot.identity,
++            rollback: observed.rollback.identity,
++        }, disposition);
++    }
++    close() {
++        if (!this.#closed) {
++            this.#binding.close(this.#handle);
++            this.#closed = true;
++        }
++    }
++}
++export function createPublicationAdapter(binding) {
++    return {
++        probePublicationSupport(target) {
++            try {
++                return binding.probe(snapshot(target), `.rio-publication-${randomUUID()}`);
++            }
++            catch (error) {
++                return failure(error);
++            }
++        },
++        async openPublicationLease(options) {
++            options = { ...options, expected: snapshot(options.expected), rootIdentity: snapshot(options.rootIdentity) };
++            let handle;
++            try {
++                if (options.candidate instanceof Uint8Array &&
++                    options.candidate.byteLength > MAX_FLAC_FILE_BYTES)
++                    throw Error(FLAC_SIZE_MESSAGE);
++                if (!(options.candidate instanceof Uint8Array) ||
++                    !/^[a-f0-9]{64}$/.test(options.originalSha256))
++                    throw Error("Supply bounded candidate bytes and an independently verified original SHA-256.");
++                const candidate = Buffer.from(options.candidate), target = snapshot({
++                    root: options.root,
++                    rootIdentity: options.rootIdentity,
++                    relative: options.relative,
++                });
++                const expected = snapshot(options.expected), opened = binding.open({ ...target, expected });
++                handle = opened.handle;
++                if (await sha(opened.original, "opened-original") !== options.originalSha256)
++                    throw Error("Opened target does not match the supplied digest.");
++                const prepared = binding.prepare(handle, `.rio-publication-${randomUUID()}`, candidate), observed = await inspection(prepared, "prepared");
++                if (!observed.boundaryValid ||
++                    observed.slot.sha256 !== await sha(candidate, "candidate-check") ||
++                    observed.rollback.sha256 !== options.originalSha256)
++                    throw Error("Prepared artifact verification failed.");
++                const record = {
++                    ...target,
++                    version: 1,
++                    workspace: prepared.workspace,
++                    parentIdentity: prepared.parentIdentity,
++                    workspaceIdentity: prepared.workspaceIdentity,
++                    expected,
++                    originalSha256: options.originalSha256,
++                    candidateSha256: await sha(candidate, "candidate-record"),
++                    candidateIdentity: observed.slot.identity,
++                    rollbackIdentity: observed.rollback.identity,
++                };
++                return {
++                    status: "ready",
++                    lease: new PublicationLease(binding, handle, record),
++                };
++            }
++            catch (error) {
++                const result = failure(error);
++                if (handle) {
++                    try {
++                        const state = binding.inspect(handle);
++                        if (state.workspace)
++                            result.retainedWorkspace = {
++                                root: options.root,
++                                relative: options.relative,
++                                workspace: state.workspace,
++                                identity: state.workspaceIdentity,
++                            };
++                    }
++                    catch {
++                        /* Never guess ownership if even inspection fails. */
++                    }
++                    binding.close(handle);
++                }
++                return result;
++            }
++        },
++    };
++}
++
++// No native capability is transferred. Guards run synchronously immediately
++// before open/prepare/exchange, after any cooperative scheduling above.
++export async function openCooperativePublicationLease(options, assertAuthority) {
++  const native = publicationNativeBinding(), binding = {};
++  for (const name of Object.getOwnPropertyNames(native)) {
++    const fn = native[name];
++    binding[name] = typeof fn !== "function" ? fn : (...args) => {
++      if (["open", "prepare", "exchange"].includes(name)) assertAuthority(name);
++      return Reflect.apply(fn, native, args);
++    };
++  }
++  return await createPublicationAdapter(binding).openPublicationLease(options);
++}
+--- /dev/null
++++ experimental/dist/research/cooperative-hash.mjs
+@@ -0,0 +1,55 @@
++// Research only: copied into a disposable app, never imported by production.
++import { createHash } from "node:crypto";
++import { setImmediate } from "node:timers/promises";
++
++export function createSnapshotHasher(maxBytes, sliceBytes = 512 * 1024) {
++  if (
++    !Number.isSafeInteger(maxBytes) ||
++    maxBytes < 0 ||
++    !Number.isSafeInteger(sliceBytes) ||
++    sliceBytes < 1 ||
++    sliceBytes > 1024 * 1024
++  )
++    throw new Error("Invalid cooperative hash budget.");
++  return async (input, site = "proof") => {
++    if (
++      !(input instanceof Uint8Array) ||
++      input.byteLength > maxBytes ||
++      input.buffer instanceof SharedArrayBuffer
++    )
++      throw new Error("Require a bounded, non-shared byte image.");
++    // This synchronous copy occurs before the first await. No alias to this
++    // private image escapes, including through timing/probe callbacks.
++    const started = performance.now();
++    const image = Buffer.from(input);
++    const copyMs = performance.now() - started;
++    const metrics = globalThis.rioCooperativeMetrics;
++    if (metrics) {
++      metrics.hashes++;
++      metrics.snapshotBytes += image.length;
++      metrics.snapshotCopyMs += copyMs;
++      metrics.maxSnapshotCopyMs = Math.max(metrics.maxSnapshotCopyMs, copyMs);
++    }
++    const hash = createHash("sha256");
++    for (let at = 0; at < image.length; at += sliceBytes) {
++      const end = Math.min(at + sliceBytes, image.length);
++      const before = performance.now();
++      hash.update(image.subarray(at, end));
++      const wallMs = performance.now() - before;
++      if (metrics) {
++        if (metrics.slices.length >= 8192)
++          throw new Error("Research slice budget exceeded.");
++        metrics.slices.push(wallMs);
++      }
++      // Yield after the last update as well: consecutive proof hashes must not
++      // coalesce with the next synchronous native operation in the same turn.
++      await setImmediate();
++      await globalThis.rioCooperativeProbe?.({
++        site,
++        offset: end,
++        bytes: image.length,
++      });
++    }
++    return hash.digest("hex");
++  };
++}
+--- baseline/dist/domain/metadata-edit.js
++++ experimental/dist/domain/metadata-edit.js
+@@ -1,3 +1,4 @@
++import { openCooperativePublicationLease } from "./publication-cooperative.js";
+ import { reserveMetadataInput } from "./metadata-budget.js";
+ import { MAX_FLAC_FILE_BYTES, FLAC_SIZE_MESSAGE, } from "../shared/flac-limits.js";
+ /** Phase 2A domain coordinator. No UI, IPC, path relocation or external-file writes. */
+@@ -328,7 +329,8 @@
+     const synced = lease.syncPublication();
+     if (synced.status !== "synced")
+         throw new Error(`Publication durability unresolved: ${synced.reason}`);
+-    const result = lease.cleanupVerifiedArtifacts(disposition);
++    const pendingCleanup = lease.cleanupVerifiedArtifacts(disposition);
++    const result = pendingCleanup instanceof Promise ? await pendingCleanup : pendingCleanup;
+     if (result.status !== "cleaned")
+         throw new Error(`Publication cleanup unresolved: ${result.reason}`);
+     await hooks?.at?.("artifacts-cleaned", id);
+@@ -504,7 +506,7 @@
+             await options.hooks?.at?.("cleaned", id);
+             return { status: "committed", editId: id, track: reconciled };
+         }
+-        const opened = openPublicationLease({
++        const opened = await openCooperativePublicationLease({
+             root: root.path,
+             rootIdentity: {
+                 device: root.device,
+@@ -515,6 +517,11 @@
+             expected: originalFingerprint,
+             originalSha256: journal.originalSha256,
+             candidate: prepared.candidate,
++        }, (operation) => {
++            use.assertIdle();
++            checkTrack(l, journal);
++            if (operation === "exchange" && l.db.prepare("SELECT phase FROM metadata_edits WHERE id=?").get(id)?.phase !== "staged")
++                throw new Error("Metadata edit journal changed before publication.");
+         });
+         if (!("lease" in opened))
+             throw new Error(`Publication staging failed: ${opened.reason ?? opened.status}`);
+@@ -543,7 +550,7 @@
+             ?.phase !== "staged")
+             throw new Error("Metadata edit journal changed before publication.");
+         options.timing?.("revalidate");
+-        const published = leased.exchangeAndObserve();
++        const published = await leased.exchangeAndObserve();
+         if (published.status !== "exchanged-expected")
+             throw new Error(`Publication did not verify: ${published.status} ${published.reason ?? ""}`);
+         put(l, id, "published", journal);

@@ -1,0 +1,6493 @@
+{
+  "phase": "2F.3",
+  "date": "2026-12-02",
+  "host": {
+    "cpu": "Intel(R) Core(TM) i5-8500B CPU @ 3.00GHz",
+    "logicalCpus": 6,
+    "totalMemoryBytes": 38654705664,
+    "architecture": "x64",
+    "kernel": "24.6.0",
+    "driverNode": "v26.12.0"
+  },
+  "provenance": {
+    "event": "provenance",
+    "head": "2e5a01c243df90eb881eb100391b318b7a6ed255",
+    "baselineCoordinatorSha256": "80807068d1a9eb692a681ad00f149e2d1bd0c4df12b4369bdec62476f4100fd4",
+    "experimentalCoordinatorSha256": "19e1b9ef26725ce376e181c4d488ac93b5f553dc13f2bb0f27472857166c62ac",
+    "warmLargePairs": 20,
+    "warmSmallPairs": 5,
+    "differences": [
+      "domain/metadata-edit.js",
+      "domain/publication-cooperative.js",
+      "research/cooperative-hash.mjs"
+    ],
+    "nativeSha256": "3728e7983f5dd63a306b1ec1961795a569b559763dc0a4d647b2a9d3d69c2051",
+    "originalPublicationSha256": "17f03b3234f83241e0cf9a76cdf5bd025c2be60fe6edc60a1f5b66c1facae364",
+    "workerSha256": "3a04db642209a242ecc5cfea8f578b3fa47017236133ac6d98e56b6c2313ac52",
+    "sliceBytes": 524288,
+    "memoryScope": "Main process including workers/native; sampled per-save and cumulative high-water RSS; renderer/GPU excluded"
+  },
+  "fixtures": [
+    {
+      "event": "fixture",
+      "label": "small",
+      "bytes": 749478,
+      "seconds": 3,
+      "sha256": "04aaf30f3bf23288f58c352168d230abc6cac57f090eff5f16707480dc98f5d0",
+      "independentlyDecoded": true
+    },
+    {
+      "event": "fixture",
+      "label": "large",
+      "bytes": 44487518,
+      "seconds": 180,
+      "sha256": "600ea34b7f7a4a74efb6319a7eb4dc4d5d2942c45c9394ec8214be5a3cb3aa72",
+      "independentlyDecoded": true
+    }
+  ],
+  "runtimes": [
+    {
+      "event": "runtime",
+      "strategy": "staged",
+      "node": "24.22.0",
+      "electron": "44.9.2",
+      "platform": "darwin",
+      "arch": "x64"
+    },
+    {
+      "event": "runtime",
+      "strategy": "in-place",
+      "node": "24.22.0",
+      "electron": "44.9.2",
+      "platform": "darwin",
+      "arch": "x64"
+    }
+  ],
+  "method": {
+    "largeWarmPairsPerStrategy": 20,
+    "smallWarmPairsPerStrategy": 5,
+    "totalSaves": 108,
+    "timerMs": 5,
+    "sliceBytes": 524288,
+    "storage": "Internal owned APFS and a disposable noowners APFS image backed by internal storage",
+    "percentiles": "Linear interpolation; warm-only. Timer intervals include ordinary scheduling. Hash slices exclude private snapshot copying and yield waiting.",
+    "memory": "Per-save timer-sampled RSS can miss blocked-turn allocations. Cumulative process high-water includes workers/native, excludes renderer/GPU; GC and retained allocations vary."
+  },
+  "acceptance": {
+    "stagedMedianGapReductionAtLeast50Percent": true,
+    "hashSliceP99Under10ms": true,
+    "priorF2SuggestedLatencyLimit5Percent": false,
+    "priorF2SuggestedHighWaterLimit10Percent": false
+  },
+  "summary": [
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "warmPairs": 5,
+      "first": {
+        "baseline": {
+          "totalMs": 993.8,
+          "maxGapMs": 184.588465,
+          "sampledRssBytes": 193236992,
+          "processHighWaterRssBytes": 193236992
+        },
+        "experimental": {
+          "totalMs": 939.2,
+          "maxGapMs": 160.13664,
+          "sampledRssBytes": 204746752,
+          "processHighWaterRssBytes": 204750848
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "n": 5,
+            "median": 877.6,
+            "p10": 839.16,
+            "p90": 936.4,
+            "p95": 936.9,
+            "p99": 937.3,
+            "min": 833.2,
+            "max": 937.4
+          },
+          "maxGapMs": {
+            "n": 5,
+            "median": 176.141173,
+            "p10": 172.070037,
+            "p90": 212.517375,
+            "p95": 223.483054,
+            "p99": 232.255597,
+            "min": 170.71841,
+            "max": 234.448733
+          },
+          "sampledRssBytes": {
+            "n": 5,
+            "median": 194068480,
+            "p10": 192813465.6,
+            "p90": 203825152,
+            "p95": 205582336,
+            "p99": 206988083.2,
+            "min": 192520192,
+            "max": 207339520
+          },
+          "processHighWaterRssBytes": {
+            "n": 5,
+            "median": 208969728,
+            "p10": 208969728,
+            "p90": 208969728,
+            "p95": 208969728,
+            "p99": 208969728,
+            "min": 208969728,
+            "max": 208969728
+          },
+          "timerIntervalsMs": {
+            "n": 382,
+            "median": 5.635561,
+            "p10": 5.166217,
+            "p90": 6.081005,
+            "p95": 69.990766,
+            "p99": 171.360433,
+            "min": 4.063165,
+            "max": 234.448733
+          },
+          "hashSlicesMs": {
+            "n": 0,
+            "median": null,
+            "p10": null,
+            "p90": null,
+            "p95": null,
+            "p99": null,
+            "min": null,
+            "max": null
+          },
+          "snapshotCopyMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "maxSnapshotCopyMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "nativeFullfsyncMs": {
+            "n": 5,
+            "median": 406.672,
+            "p10": 402.9852,
+            "p90": 454.0134,
+            "p95": 469.3132,
+            "p99": 481.55304,
+            "min": 401.892,
+            "max": 484.613
+          },
+          "gapCounts": {
+            "above10": 21,
+            "above50": 20,
+            "above100": 11,
+            "above500": 0,
+            "above1000": 0
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "n": 5,
+            "median": 875.9,
+            "p10": 849.56,
+            "p90": 928.42,
+            "p95": 941.76,
+            "p99": 952.432,
+            "min": 848.4,
+            "max": 955.1
+          },
+          "maxGapMs": {
+            "n": 5,
+            "median": 159.4925,
+            "p10": 158.625675,
+            "p90": 161.046113,
+            "p95": 161.309325,
+            "p99": 161.519895,
+            "min": 158.462437,
+            "max": 161.572537
+          },
+          "sampledRssBytes": {
+            "n": 5,
+            "median": 216563712,
+            "p10": 211443712,
+            "p90": 218297139.2,
+            "p95": 218479001.6,
+            "p99": 218624491.52,
+            "min": 208117760,
+            "max": 218660864
+          },
+          "processHighWaterRssBytes": {
+            "n": 5,
+            "median": 217772032,
+            "p10": 211668992,
+            "p90": 219430912,
+            "p95": 219430912,
+            "p99": 219430912,
+            "min": 208343040,
+            "max": 219430912
+          },
+          "timerIntervalsMs": {
+            "n": 419,
+            "median": 5.678819,
+            "p10": 5.154774,
+            "p90": 6.587196,
+            "p95": 32.129646,
+            "p99": 154.129341,
+            "min": 4.095172,
+            "max": 161.572537
+          },
+          "hashSlicesMs": {
+            "n": 150,
+            "median": 1.14261,
+            "p10": 0.495493,
+            "p90": 1.272522,
+            "p95": 1.367823,
+            "p99": 1.57645,
+            "min": 0.482436,
+            "max": 1.599468
+          },
+          "snapshotCopyMs": {
+            "n": 5,
+            "median": 2.644238,
+            "p10": 2.344493,
+            "p90": 4.692916,
+            "p95": 5.245935,
+            "p99": 5.688349,
+            "min": 2.219637,
+            "max": 5.798953
+          },
+          "maxSnapshotCopyMs": {
+            "n": 5,
+            "median": 0.292646,
+            "p10": 0.242505,
+            "p90": 0.909883,
+            "p95": 1.101515,
+            "p99": 1.254821,
+            "min": 0.241699,
+            "max": 1.293147
+          },
+          "nativeFullfsyncMs": {
+            "n": 5,
+            "median": 408.546,
+            "p10": 405.2926,
+            "p90": 409.882,
+            "p95": 409.932,
+            "p99": 409.972,
+            "min": 405.113,
+            "max": 409.982
+          },
+          "gapCounts": {
+            "above10": 28,
+            "above50": 19,
+            "above100": 10,
+            "above500": 0,
+            "above1000": 0
+          }
+        }
+      },
+      "paired": {
+        "latencyDeltaMs": {
+          "n": 5,
+          "median": 3.2,
+          "p10": -55.5,
+          "p90": 52.58,
+          "p95": 65.04,
+          "p99": 75.008,
+          "min": -61.5,
+          "max": 77.5
+        },
+        "gapDeltaMs": {
+          "n": 5,
+          "median": -15.884697,
+          "p10": -52.19286,
+          "p90": -13.444362,
+          "p95": -12.850167,
+          "p99": -12.374812,
+          "min": -74.956233,
+          "max": -12.255973
+        },
+        "lowerGapPairs": 5,
+        "slowerSavePairs": 3
+      },
+      "gapReductionFraction": 0.094519,
+      "latencyIncreaseFraction": -0.001937,
+      "highWaterIncreaseFraction": 0.050061
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "warmPairs": 20,
+      "first": {
+        "baseline": {
+          "totalMs": 7303.7,
+          "maxGapMs": 1219.832489,
+          "sampledRssBytes": 726192128,
+          "processHighWaterRssBytes": 730554368
+        },
+        "experimental": {
+          "totalMs": 7751.6,
+          "maxGapMs": 413.480686,
+          "sampledRssBytes": 785240064,
+          "processHighWaterRssBytes": 785244160
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "n": 20,
+            "median": 7525.65,
+            "p10": 7179.91,
+            "p90": 8115.8,
+            "p95": 8627.065,
+            "p99": 9872.933,
+            "min": 7120.7,
+            "max": 10184.4
+          },
+          "maxGapMs": {
+            "n": 20,
+            "median": 1229.458282,
+            "p10": 1211.557977,
+            "p90": 1374.873387,
+            "p95": 1588.567007,
+            "p99": 1678.542372,
+            "min": 1205.029165,
+            "max": 1701.036213
+          },
+          "sampledRssBytes": {
+            "n": 20,
+            "median": 833818624,
+            "p10": 717974732.8,
+            "p90": 950211788.8,
+            "p95": 951484416,
+            "p99": 951608934.4,
+            "min": 716521472,
+            "max": 951640064
+          },
+          "processHighWaterRssBytes": {
+            "n": 20,
+            "median": 953643008,
+            "p10": 951582720,
+            "p90": 953643008,
+            "p95": 953643008,
+            "p99": 953643008,
+            "min": 730554368,
+            "max": 953643008
+          },
+          "timerIntervalsMs": {
+            "n": 14148,
+            "median": 5.707579,
+            "p10": 5.164834,
+            "p90": 5.894441,
+            "p95": 6.463056,
+            "p99": 99.732167,
+            "min": 4.046598,
+            "max": 1701.036213
+          },
+          "hashSlicesMs": {
+            "n": 0,
+            "median": null,
+            "p10": null,
+            "p90": null,
+            "p95": null,
+            "p99": null,
+            "min": null,
+            "max": null
+          },
+          "snapshotCopyMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "maxSnapshotCopyMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "nativeFullfsyncMs": {
+            "n": 20,
+            "median": 432.4255,
+            "p10": 421.1221,
+            "p90": 513.2367,
+            "p95": 523.0984,
+            "p99": 547.45488,
+            "min": 417.779,
+            "max": 553.544
+          },
+          "gapCounts": {
+            "above10": 301,
+            "above50": 191,
+            "above100": 142,
+            "above500": 60,
+            "above1000": 40
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "n": 20,
+            "median": 7975.95,
+            "p10": 7800.3,
+            "p90": 8758.97,
+            "p95": 8902.525,
+            "p99": 8913.545,
+            "min": 7752.4,
+            "max": 8916.3
+          },
+          "maxGapMs": {
+            "n": 20,
+            "median": 416.212738,
+            "p10": 404.2413,
+            "p90": 497.260067,
+            "p95": 521.849596,
+            "p99": 533.516697,
+            "min": 399.578696,
+            "max": 536.433472
+          },
+          "sampledRssBytes": {
+            "n": 20,
+            "median": 901449728,
+            "p10": 787107430.4,
+            "p90": 1102062796.8,
+            "p95": 1102132633.6,
+            "p99": 1103026053.12,
+            "min": 785674240,
+            "max": 1103249408
+          },
+          "processHighWaterRssBytes": {
+            "n": 20,
+            "median": 1105051648,
+            "p10": 1103499264,
+            "p90": 1105051648,
+            "p95": 1105051648,
+            "p99": 1105051648,
+            "min": 1103499264,
+            "max": 1105051648
+          },
+          "timerIntervalsMs": {
+            "n": 20859,
+            "median": 5.453099,
+            "p10": 5.095711,
+            "p90": 5.860535,
+            "p95": 6.271984,
+            "p99": 75.751362,
+            "min": 4.010695,
+            "max": 536.433472
+          },
+          "hashSlicesMs": {
+            "n": 25500,
+            "median": 1.191158,
+            "p10": 1.17753,
+            "p90": 1.310826,
+            "p95": 1.458662,
+            "p99": 2.028418,
+            "min": 1.00163,
+            "max": 14.926325
+          },
+          "snapshotCopyMs": {
+            "n": 20,
+            "median": 397.745021,
+            "p10": 379.997571,
+            "p90": 428.285145,
+            "p95": 440.820382,
+            "p99": 444.917844,
+            "min": 371.755776,
+            "max": 445.94221
+          },
+          "maxSnapshotCopyMs": {
+            "n": 20,
+            "median": 30.096295,
+            "p10": 28.046665,
+            "p90": 38.361809,
+            "p95": 39.091648,
+            "p99": 43.223627,
+            "min": 27.366544,
+            "max": 44.256622
+          },
+          "nativeFullfsyncMs": {
+            "n": 20,
+            "median": 454.3845,
+            "p10": 421.305,
+            "p90": 516.8538,
+            "p95": 520.24705,
+            "p99": 521.09901,
+            "min": 415.057,
+            "max": 521.312
+          },
+          "gapCounts": {
+            "above10": 560,
+            "above50": 267,
+            "above100": 188,
+            "above500": 2,
+            "above1000": 0
+          }
+        }
+      },
+      "paired": {
+        "latencyDeltaMs": {
+          "n": 20,
+          "median": 608.05,
+          "p10": -145.89,
+          "p90": 1076,
+          "p95": 1461.375,
+          "p99": 1477.715,
+          "min": -2173.5,
+          "max": 1481.8
+        },
+        "gapDeltaMs": {
+          "n": 20,
+          "median": -807.89583,
+          "p10": -952.233632,
+          "p90": -781.259266,
+          "p95": -763.354543,
+          "p99": -709.758373,
+          "min": -1301.457517,
+          "max": -696.359331
+        },
+        "lowerGapPairs": 20,
+        "slowerSavePairs": 17
+      },
+      "gapReductionFraction": 0.661467,
+      "latencyIncreaseFraction": 0.059835,
+      "highWaterIncreaseFraction": 0.158769
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "warmPairs": 5,
+      "first": {
+        "baseline": {
+          "totalMs": 316.6,
+          "maxGapMs": 7.751043,
+          "sampledRssBytes": 188547072,
+          "processHighWaterRssBytes": 188571648
+        },
+        "experimental": {
+          "totalMs": 339,
+          "maxGapMs": 8.205991,
+          "sampledRssBytes": 188579840,
+          "processHighWaterRssBytes": 188620800
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "n": 5,
+            "median": 282.7,
+            "p10": 280.06,
+            "p90": 301,
+            "p95": 304.9,
+            "p99": 308.02,
+            "min": 279.5,
+            "max": 308.8
+          },
+          "maxGapMs": {
+            "n": 5,
+            "median": 7.932188,
+            "p10": 6.912362,
+            "p90": 16.492052,
+            "p95": 19.212783,
+            "p99": 21.389368,
+            "min": 6.673304,
+            "max": 21.933514
+          },
+          "sampledRssBytes": {
+            "n": 5,
+            "median": 200167424,
+            "p10": 186095206.4,
+            "p90": 207047884.8,
+            "p95": 209139302.4,
+            "p99": 210812436.48,
+            "min": 183029760,
+            "max": 211230720
+          },
+          "processHighWaterRssBytes": {
+            "n": 5,
+            "median": 200167424,
+            "p10": 200167424,
+            "p90": 207065907.2,
+            "p95": 209156505.6,
+            "p99": 210828984.32,
+            "min": 200167424,
+            "max": 211247104
+          },
+          "timerIntervalsMs": {
+            "n": 253,
+            "median": 5.686593,
+            "p10": 5.161708,
+            "p90": 5.896778,
+            "p95": 6.301324,
+            "p99": 8.12307,
+            "min": 1.590857,
+            "max": 21.933514
+          },
+          "hashSlicesMs": {
+            "n": 0,
+            "median": null,
+            "p10": null,
+            "p90": null,
+            "p95": null,
+            "p99": null,
+            "min": null,
+            "max": null
+          },
+          "snapshotCopyMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "maxSnapshotCopyMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "nativeFullfsyncMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "gapCounts": {
+            "above10": 1,
+            "above50": 0,
+            "above100": 0,
+            "above500": 0,
+            "above1000": 0
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "n": 5,
+            "median": 283,
+            "p10": 279.92,
+            "p90": 299.26,
+            "p95": 303.58,
+            "p99": 307.036,
+            "min": 279,
+            "max": 307.9
+          },
+          "maxGapMs": {
+            "n": 5,
+            "median": 6.888629,
+            "p10": 6.09232,
+            "p90": 7.457073,
+            "p95": 7.615884,
+            "p99": 7.742933,
+            "min": 6.06794,
+            "max": 7.774695
+          },
+          "sampledRssBytes": {
+            "n": 5,
+            "median": 200712192,
+            "p10": 188633907.2,
+            "p90": 210812928,
+            "p95": 212893696,
+            "p99": 214558310.4,
+            "min": 185008128,
+            "max": 214974464
+          },
+          "processHighWaterRssBytes": {
+            "n": 5,
+            "median": 200732672,
+            "p10": 200732672,
+            "p90": 210829312,
+            "p95": 212910080,
+            "p99": 214574694.4,
+            "min": 200732672,
+            "max": 214990848
+          },
+          "timerIntervalsMs": {
+            "n": 258,
+            "median": 5.666119,
+            "p10": 5.123774,
+            "p90": 5.843058,
+            "p95": 5.904849,
+            "p99": 6.876064,
+            "min": 1.647292,
+            "max": 7.774695
+          },
+          "hashSlicesMs": {
+            "n": 0,
+            "median": null,
+            "p10": null,
+            "p90": null,
+            "p95": null,
+            "p99": null,
+            "min": null,
+            "max": null
+          },
+          "snapshotCopyMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "maxSnapshotCopyMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "nativeFullfsyncMs": {
+            "n": 5,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "gapCounts": {
+            "above10": 0,
+            "above50": 0,
+            "above100": 0,
+            "above500": 0,
+            "above1000": 0
+          }
+        }
+      },
+      "paired": {
+        "latencyDeltaMs": {
+          "n": 5,
+          "median": -0.5,
+          "p10": -17.7,
+          "p90": 15.96,
+          "p95": 20.58,
+          "p99": 24.276,
+          "min": -27.5,
+          "max": 25.2
+        },
+        "gapDeltaMs": {
+          "n": 5,
+          "median": -0.951548,
+          "p10": -10.387542,
+          "p90": 0.388378,
+          "p95": 0.446062,
+          "p99": 0.492209,
+          "min": -15.804624,
+          "max": 0.503746
+        },
+        "lowerGapPairs": 3,
+        "slowerSavePairs": 2
+      },
+      "gapReductionFraction": 0.13156,
+      "latencyIncreaseFraction": 0.001061,
+      "highWaterIncreaseFraction": 0.017722
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "warmPairs": 20,
+      "first": {
+        "baseline": {
+          "totalMs": 3497,
+          "maxGapMs": 195.06144,
+          "sampledRssBytes": 722190336,
+          "processHighWaterRssBytes": 725708800
+        },
+        "experimental": {
+          "totalMs": 3615.1,
+          "maxGapMs": 190.410684,
+          "sampledRssBytes": 720871424,
+          "processHighWaterRssBytes": 726683648
+        }
+      },
+      "warm": {
+        "baseline": {
+          "totalMs": {
+            "n": 20,
+            "median": 3591.1,
+            "p10": 3439.27,
+            "p90": 3904.75,
+            "p95": 3974.48,
+            "p99": 3987.856,
+            "min": 3432.9,
+            "max": 3991.2
+          },
+          "maxGapMs": {
+            "n": 20,
+            "median": 183.4968,
+            "p10": 180.220775,
+            "p90": 216.393473,
+            "p95": 219.898149,
+            "p99": 244.71302,
+            "min": 176.893901,
+            "max": 250.916738
+          },
+          "sampledRssBytes": {
+            "n": 20,
+            "median": 721113088,
+            "p10": 715483136,
+            "p90": 861417062.4,
+            "p95": 862096588.8,
+            "p99": 862955765.76,
+            "min": 714379264,
+            "max": 863170560
+          },
+          "processHighWaterRssBytes": {
+            "n": 20,
+            "median": 862769152,
+            "p10": 762933248,
+            "p90": 863084544,
+            "p95": 863089049.6,
+            "p99": 863157534.72,
+            "min": 725708800,
+            "max": 863174656
+          },
+          "timerIntervalsMs": {
+            "n": 10584,
+            "median": 5.640926,
+            "p10": 5.100581,
+            "p90": 5.850106,
+            "p95": 6.142068,
+            "p99": 37.995673,
+            "min": 1.331506,
+            "max": 250.916738
+          },
+          "hashSlicesMs": {
+            "n": 0,
+            "median": null,
+            "p10": null,
+            "p90": null,
+            "p95": null,
+            "p99": null,
+            "min": null,
+            "max": null
+          },
+          "snapshotCopyMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "maxSnapshotCopyMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "nativeFullfsyncMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "gapCounts": {
+            "above10": 152,
+            "above50": 102,
+            "above100": 80,
+            "above500": 0,
+            "above1000": 0
+          }
+        },
+        "experimental": {
+          "totalMs": {
+            "n": 20,
+            "median": 3591.95,
+            "p10": 3456.11,
+            "p90": 3939.81,
+            "p95": 3979.105,
+            "p99": 4068.861,
+            "min": 3447.4,
+            "max": 4091.3
+          },
+          "maxGapMs": {
+            "n": 20,
+            "median": 183.923706,
+            "p10": 179.250174,
+            "p90": 220.661892,
+            "p95": 237.101576,
+            "p99": 249.60865,
+            "min": 178.500507,
+            "max": 252.735418
+          },
+          "sampledRssBytes": {
+            "n": 20,
+            "median": 718397440,
+            "p10": 714652467.2,
+            "p90": 863903744,
+            "p95": 864054272,
+            "p99": 864100966.4,
+            "min": 712765440,
+            "max": 864112640
+          },
+          "processHighWaterRssBytes": {
+            "n": 20,
+            "median": 863580160,
+            "p10": 729227264,
+            "p90": 864337100.8,
+            "p95": 864587776,
+            "p99": 864587776,
+            "min": 726683648,
+            "max": 864587776
+          },
+          "timerIntervalsMs": {
+            "n": 10610,
+            "median": 5.628369,
+            "p10": 5.114931,
+            "p90": 5.869408,
+            "p95": 6.195606,
+            "p99": 40.402295,
+            "min": 1.381238,
+            "max": 252.735418
+          },
+          "hashSlicesMs": {
+            "n": 0,
+            "median": null,
+            "p10": null,
+            "p90": null,
+            "p95": null,
+            "p99": null,
+            "min": null,
+            "max": null
+          },
+          "snapshotCopyMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "maxSnapshotCopyMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "nativeFullfsyncMs": {
+            "n": 20,
+            "median": 0,
+            "p10": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "min": 0,
+            "max": 0
+          },
+          "gapCounts": {
+            "above10": 167,
+            "above50": 104,
+            "above100": 80,
+            "above500": 0,
+            "above1000": 0
+          }
+        }
+      },
+      "paired": {
+        "latencyDeltaMs": {
+          "n": 20,
+          "median": 13.6,
+          "p10": -178.93,
+          "p90": 321.2,
+          "p95": 329.38,
+          "p99": 426.356,
+          "min": -253.6,
+          "max": 450.6
+        },
+        "gapDeltaMs": {
+          "n": 20,
+          "median": 0.07873,
+          "p10": -34.571281,
+          "p90": 38.610635,
+          "p95": 43.554637,
+          "p99": 66.686768,
+          "min": -72.416231,
+          "max": 72.469801
+        },
+        "lowerGapPairs": 10,
+        "slowerSavePairs": 11
+      },
+      "gapReductionFraction": -0.002327,
+      "latencyIncreaseFraction": 0.000237,
+      "highWaterIncreaseFraction": 0.001637
+    }
+  ],
+  "pairs": [
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "f8f72c8d153696d38fd9e3848e721320d108c7b128c133109162be1719c605e5",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 749478,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 1494869,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 993.8,
+        "ipcMs": 989,
+        "mainMs": 987.788885,
+        "maxGapMs": 184.588465,
+        "sampledRssBytes": 193236992,
+        "processHighWaterRssBytes": 193236992,
+        "gaps": {
+          "n": 84,
+          "median": 5.679647,
+          "p10": 5.221317,
+          "p90": 7.635714,
+          "p95": 33.753019,
+          "p99": 142.889099,
+          "min": 4.614202,
+          "max": 184.588465
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 939.2,
+        "ipcMs": 935.3,
+        "mainMs": 933.924261,
+        "maxGapMs": 160.13664,
+        "sampledRssBytes": 204746752,
+        "processHighWaterRssBytes": 204750848,
+        "gaps": {
+          "n": 88,
+          "median": 5.704322,
+          "p10": 5.143555,
+          "p90": 6.746321,
+          "p95": 23.936823,
+          "p99": 139.392477,
+          "min": 4.555454,
+          "max": 160.13664
+        },
+        "hashSlices": {
+          "n": 30,
+          "median": 0.9704,
+          "p10": 0.502341,
+          "p90": 1.213879,
+          "p95": 1.252445,
+          "p99": 1.420377,
+          "min": 0.493271,
+          "max": 1.48401
+        },
+        "hashes": 15,
+        "snapshotBytes": 11217648,
+        "snapshotCopyMs": 5.292451,
+        "maxSnapshotCopyMs": 0.602141
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "78b333d4cc208824a4efb63d0caeb9006d381ab6dc6f28889c46d472664d7d24",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 745391,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 1490782,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 937.4,
+        "ipcMs": 934.5,
+        "mainMs": 933.520021,
+        "maxGapMs": 170.71841,
+        "sampledRssBytes": 207339520,
+        "processHighWaterRssBytes": 208969728,
+        "gaps": {
+          "n": 86,
+          "median": 5.803736,
+          "p10": 5.2305,
+          "p90": 6.364364,
+          "p95": 7.042002,
+          "p99": 139.929022,
+          "min": 4.422259,
+          "max": 170.71841
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 875.9,
+        "ipcMs": 872.9,
+        "mainMs": 871.816255,
+        "maxGapMs": 158.462437,
+        "sampledRssBytes": 208117760,
+        "processHighWaterRssBytes": 208343040,
+        "gaps": {
+          "n": 82,
+          "median": 5.65535,
+          "p10": 5.069024,
+          "p90": 6.200651,
+          "p95": 31.013766,
+          "p99": 138.963507,
+          "min": 4.355064,
+          "max": 158.462437
+        },
+        "hashSlices": {
+          "n": 30,
+          "median": 0.874133,
+          "p10": 0.496848,
+          "p90": 1.199683,
+          "p95": 1.293798,
+          "p99": 1.501275,
+          "min": 0.494432,
+          "max": 1.578709
+        },
+        "hashes": 15,
+        "snapshotBytes": 11180865,
+        "snapshotCopyMs": 2.644238,
+        "maxSnapshotCopyMs": 0.243714
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "c1901ffa4ee7bdbbb2a9f063497cea72e59a9e329e6a79d96a3449c87a457dc0",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 745391,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 1490782,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 877.6,
+        "ipcMs": 873.8,
+        "mainMs": 873.068701,
+        "maxGapMs": 176.141173,
+        "sampledRssBytes": 193253376,
+        "processHighWaterRssBytes": 208969728,
+        "gaps": {
+          "n": 79,
+          "median": 5.476097,
+          "p10": 5.162397,
+          "p90": 5.902953,
+          "p95": 12.948819,
+          "p99": 143.650826,
+          "min": 4.31739,
+          "max": 176.141173
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 955.1,
+        "ipcMs": 952.9,
+        "mainMs": 951.879076,
+        "maxGapMs": 160.256476,
+        "sampledRssBytes": 216432640,
+        "processHighWaterRssBytes": 216657920,
+        "gaps": {
+          "n": 96,
+          "median": 5.694864,
+          "p10": 5.176899,
+          "p90": 6.37858,
+          "p95": 16.369948,
+          "p99": 132.550683,
+          "min": 4.473395,
+          "max": 160.256476
+        },
+        "hashSlices": {
+          "n": 30,
+          "median": 0.970106,
+          "p10": 0.499776,
+          "p90": 1.273784,
+          "p95": 1.392107,
+          "p99": 1.454415,
+          "min": 0.493297,
+          "max": 1.46683
+        },
+        "hashes": 15,
+        "snapshotBytes": 11180865,
+        "snapshotCopyMs": 5.798953,
+        "maxSnapshotCopyMs": 1.293147
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "b2b9f95678860b5b41fcdbd03ea690004729d8c6461962dcbea071fa362cb129",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 745391,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 1490782,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 934.9,
+        "ipcMs": 932.3,
+        "mainMs": 931.219562,
+        "maxGapMs": 234.448733,
+        "sampledRssBytes": 192520192,
+        "processHighWaterRssBytes": 208969728,
+        "gaps": {
+          "n": 74,
+          "median": 5.584052,
+          "p10": 5.186925,
+          "p90": 5.945201,
+          "p95": 32.947137,
+          "p99": 157.84754,
+          "min": 4.063165,
+          "max": 234.448733
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 888.4,
+        "ipcMs": 885.9,
+        "mainMs": 885.051491,
+        "maxGapMs": 159.4925,
+        "sampledRssBytes": 217751552,
+        "processHighWaterRssBytes": 217772032,
+        "gaps": {
+          "n": 85,
+          "median": 5.737537,
+          "p10": 5.145253,
+          "p90": 6.714262,
+          "p95": 23.417692,
+          "p99": 136.646842,
+          "min": 4.294213,
+          "max": 159.4925
+        },
+        "hashSlices": {
+          "n": 30,
+          "median": 1.168165,
+          "p10": 0.499292,
+          "p90": 1.292062,
+          "p95": 1.362074,
+          "p99": 1.535784,
+          "min": 0.498086,
+          "max": 1.599468
+        },
+        "hashes": 15,
+        "snapshotBytes": 11180865,
+        "snapshotCopyMs": 3.033861,
+        "maxSnapshotCopyMs": 0.334988
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "715d03265e5db4842bdca20accd3464c100ade95aeeed06abf878d22b1fa87b7",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 745391,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 1490782,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 848.1,
+        "ipcMs": 845.2,
+        "mainMs": 844.088577,
+        "maxGapMs": 179.620338,
+        "sampledRssBytes": 194068480,
+        "processHighWaterRssBytes": 208969728,
+        "gaps": {
+          "n": 72,
+          "median": 5.623339,
+          "p10": 5.142407,
+          "p90": 5.809669,
+          "p95": 40.860573,
+          "p99": 144.984935,
+          "min": 4.452046,
+          "max": 179.620338
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 851.3,
+        "ipcMs": 848.7,
+        "mainMs": 847.599209,
+        "maxGapMs": 161.572537,
+        "sampledRssBytes": 218660864,
+        "processHighWaterRssBytes": 219430912,
+        "gaps": {
+          "n": 79,
+          "median": 5.558178,
+          "p10": 5.157393,
+          "p90": 6.074504,
+          "p95": 30.333284,
+          "p99": 136.593007,
+          "min": 4.095172,
+          "max": 161.572537
+        },
+        "hashSlices": {
+          "n": 30,
+          "median": 0.935492,
+          "p10": 0.494175,
+          "p90": 1.265162,
+          "p95": 1.285527,
+          "p99": 1.492735,
+          "min": 0.482436,
+          "max": 1.572636
+        },
+        "hashes": 15,
+        "snapshotBytes": 11180865,
+        "snapshotCopyMs": 2.531776,
+        "maxSnapshotCopyMs": 0.292646
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "c47614addf52fccba7a6637936325f9add6c274250377e4f5f674ffcb75b3c2f",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 745391,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 1490782,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 833.2,
+        "ipcMs": 830.6,
+        "mainMs": 829.674112,
+        "maxGapMs": 174.097478,
+        "sampledRssBytes": 198553600,
+        "processHighWaterRssBytes": 208969728,
+        "gaps": {
+          "n": 71,
+          "median": 5.591062,
+          "p10": 5.134441,
+          "p90": 5.820927,
+          "p95": 41.409512,
+          "p99": 143.862212,
+          "min": 4.182896,
+          "max": 174.097478
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 848.4,
+        "ipcMs": 845.9,
+        "mainMs": 844.834293,
+        "maxGapMs": 158.870533,
+        "sampledRssBytes": 216563712,
+        "processHighWaterRssBytes": 219430912,
+        "gaps": {
+          "n": 77,
+          "median": 5.69027,
+          "p10": 5.167689,
+          "p90": 6.851594,
+          "p95": 36.07426,
+          "p99": 137.040699,
+          "min": 4.225744,
+          "max": 158.870533
+        },
+        "hashSlices": {
+          "n": 30,
+          "median": 0.865151,
+          "p10": 0.495155,
+          "p90": 1.278772,
+          "p95": 1.443175,
+          "p99": 1.573303,
+          "min": 0.493737,
+          "max": 1.574098
+        },
+        "hashes": 15,
+        "snapshotBytes": 11180865,
+        "snapshotCopyMs": 2.219637,
+        "maxSnapshotCopyMs": 0.241699
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "4787274bc2ead3061ec4125a7c4094bf69b8c465e84c972f322ce467bb082f49",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7303.7,
+        "ipcMs": 7300.2,
+        "mainMs": 7299.215785,
+        "maxGapMs": 1219.832489,
+        "sampledRssBytes": 726192128,
+        "processHighWaterRssBytes": 730554368,
+        "gaps": {
+          "n": 695,
+          "median": 5.626452,
+          "p10": 5.125872,
+          "p90": 5.820839,
+          "p95": 5.894056,
+          "p99": 78.63164,
+          "min": 4.154619,
+          "max": 1219.832489
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7751.6,
+        "ipcMs": 7749,
+        "mainMs": 7748.133997,
+        "maxGapMs": 413.480686,
+        "sampledRssBytes": 785240064,
+        "processHighWaterRssBytes": 785244160,
+        "gaps": {
+          "n": 1015,
+          "median": 5.407347,
+          "p10": 5.096429,
+          "p90": 5.819689,
+          "p95": 5.906658,
+          "p99": 65.629079,
+          "min": 4.075329,
+          "max": 413.480686
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.18861,
+          "p10": 1.177697,
+          "p90": 1.287018,
+          "p95": 1.49809,
+          "p99": 2.106132,
+          "min": 1.003925,
+          "max": 2.268156
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 379.904587,
+        "maxSnapshotCopyMs": 26.578019
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "d920eb9d26bc530b72c45a93a98c9a87220b71d091e9fe51a8a87fd8a9a75924",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7898.4,
+        "ipcMs": 7895.5,
+        "mainMs": 7894.452788,
+        "maxGapMs": 1234.377729,
+        "sampledRssBytes": 718553088,
+        "processHighWaterRssBytes": 730554368,
+        "gaps": {
+          "n": 721,
+          "median": 5.656541,
+          "p10": 5.137211,
+          "p90": 5.907234,
+          "p95": 6.989996,
+          "p99": 76.838243,
+          "min": 4.136935,
+          "max": 1234.377729
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7941,
+        "ipcMs": 7938.8,
+        "mainMs": 7938.034097,
+        "maxGapMs": 401.390754,
+        "sampledRssBytes": 1102073856,
+        "processHighWaterRssBytes": 1103499264,
+        "gaps": {
+          "n": 1021,
+          "median": 5.455946,
+          "p10": 5.095918,
+          "p90": 5.818825,
+          "p95": 5.979671,
+          "p99": 65.702987,
+          "min": 4.033494,
+          "max": 401.390754
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.192668,
+          "p10": 1.177566,
+          "p90": 1.313431,
+          "p95": 1.427281,
+          "p99": 2.032826,
+          "min": 1.005109,
+          "max": 2.276025
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 400.613596,
+        "maxSnapshotCopyMs": 32.938905
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "95c3793e09d52474941b49f1bce7769086960ab44effbf374ccb4f2fb9da7beb",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7529.8,
+        "ipcMs": 7527.1,
+        "mainMs": 7526.231146,
+        "maxGapMs": 1234.544512,
+        "sampledRssBytes": 948379648,
+        "processHighWaterRssBytes": 951582720,
+        "gaps": {
+          "n": 709,
+          "median": 5.71143,
+          "p10": 5.204618,
+          "p90": 5.90738,
+          "p95": 6.464368,
+          "p99": 79.353426,
+          "min": 4.081527,
+          "max": 1234.544512
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8012.5,
+        "ipcMs": 8010.2,
+        "mainMs": 8009.330727,
+        "maxGapMs": 420.836109,
+        "sampledRssBytes": 786698240,
+        "processHighWaterRssBytes": 1103499264,
+        "gaps": {
+          "n": 1018,
+          "median": 5.426741,
+          "p10": 5.092976,
+          "p90": 5.80836,
+          "p95": 5.92231,
+          "p99": 70.540652,
+          "min": 4.039377,
+          "max": 420.836109
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.187834,
+          "p10": 1.177796,
+          "p90": 1.276069,
+          "p95": 1.385667,
+          "p99": 1.821093,
+          "min": 1.0044,
+          "max": 2.250354
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 396.866699,
+        "maxSnapshotCopyMs": 30.516728
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "df9562823a413ceb41258f0f5515b58359510227d8b2ab86ffe6db41b837e48c",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7470.1,
+        "ipcMs": 7467.6,
+        "mainMs": 7466.587228,
+        "maxGapMs": 1217.441355,
+        "sampledRssBytes": 722595840,
+        "processHighWaterRssBytes": 951582720,
+        "gaps": {
+          "n": 696,
+          "median": 5.718764,
+          "p10": 5.170281,
+          "p90": 5.887318,
+          "p95": 6.509067,
+          "p99": 80.095613,
+          "min": 4.248788,
+          "max": 1217.441355
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8284.4,
+        "ipcMs": 8282.1,
+        "mainMs": 8281.301179,
+        "maxGapMs": 521.082024,
+        "sampledRssBytes": 1015164928,
+        "processHighWaterRssBytes": 1103499264,
+        "gaps": {
+          "n": 1042,
+          "median": 5.386792,
+          "p10": 5.105156,
+          "p90": 5.841619,
+          "p95": 6.25406,
+          "p99": 71.609777,
+          "min": 4.087695,
+          "max": 521.082024
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.191474,
+          "p10": 1.178126,
+          "p90": 1.239252,
+          "p95": 1.285426,
+          "p99": 1.607461,
+          "min": 1.003515,
+          "max": 2.232712
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 394.819863,
+        "maxSnapshotCopyMs": 28.864219
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "6b04ad2f70d31d65084b800d9de80b5b193ed046d8d78da4f50f3db04b8c9a97",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 8545.1,
+        "ipcMs": 8542.3,
+        "mainMs": 8541.461875,
+        "maxGapMs": 1582.647575,
+        "sampledRssBytes": 946069504,
+        "processHighWaterRssBytes": 952557568,
+        "gaps": {
+          "n": 725,
+          "median": 5.697746,
+          "p10": 5.193879,
+          "p90": 6.017514,
+          "p95": 7.223222,
+          "p99": 98.486362,
+          "min": 4.159994,
+          "max": 1582.647575
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8377.7,
+        "ipcMs": 8375.7,
+        "mainMs": 8374.784936,
+        "maxGapMs": 536.433472,
+        "sampledRssBytes": 787152896,
+        "processHighWaterRssBytes": 1103499264,
+        "gaps": {
+          "n": 1033,
+          "median": 5.433253,
+          "p10": 5.098195,
+          "p90": 5.825329,
+          "p95": 6.137828,
+          "p99": 80.107409,
+          "min": 4.063463,
+          "max": 536.433472
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.189615,
+          "p10": 1.177719,
+          "p90": 1.307105,
+          "p95": 1.452311,
+          "p99": 1.818056,
+          "min": 1.004236,
+          "max": 14.926325
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 404.451272,
+        "maxSnapshotCopyMs": 38.819807
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "a1a340074287e0b571cbb28b8c856f09245eeea83ef2a288fb6ebdbfc8466eb8",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7521.5,
+        "ipcMs": 7519.3,
+        "mainMs": 7518.230482,
+        "maxGapMs": 1261.49379,
+        "sampledRssBytes": 716521472,
+        "processHighWaterRssBytes": 952557568,
+        "gaps": {
+          "n": 703,
+          "median": 5.704983,
+          "p10": 5.207777,
+          "p90": 5.843108,
+          "p95": 6.005761,
+          "p99": 97.742231,
+          "min": 4.309994,
+          "max": 1261.49379
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8314,
+        "ipcMs": 8311.9,
+        "mainMs": 8311.191316,
+        "maxGapMs": 494.613183,
+        "sampledRssBytes": 1103249408,
+        "processHighWaterRssBytes": 1104863232,
+        "gaps": {
+          "n": 1040,
+          "median": 5.537811,
+          "p10": 5.101455,
+          "p90": 5.916642,
+          "p95": 6.336074,
+          "p99": 75.100079,
+          "min": 4.060847,
+          "max": 494.613183
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.201415,
+          "p10": 1.178093,
+          "p90": 1.429223,
+          "p95": 1.682953,
+          "p99": 2.147033,
+          "min": 1.00367,
+          "max": 8.755771
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 440.550812,
+        "maxSnapshotCopyMs": 37.055677
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 6,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "cfa2760b18a7a3e58fced3e78c52c9f52d8643b975f9f1aed0a412edffae6ad1",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7770.5,
+        "ipcMs": 7768.2,
+        "mainMs": 7767.387236,
+        "maxGapMs": 1215.345782,
+        "sampledRssBytes": 951640064,
+        "processHighWaterRssBytes": 952709120,
+        "gaps": {
+          "n": 700,
+          "median": 5.72492,
+          "p10": 5.196197,
+          "p90": 5.930601,
+          "p95": 6.769764,
+          "p99": 81.195469,
+          "min": 4.176066,
+          "max": 1215.345782
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8626.9,
+        "ipcMs": 8624.8,
+        "mainMs": 8624.000128,
+        "maxGapMs": 421.169047,
+        "sampledRssBytes": 787378176,
+        "processHighWaterRssBytes": 1104863232,
+        "gaps": {
+          "n": 1084,
+          "median": 5.463862,
+          "p10": 5.117492,
+          "p90": 6.044525,
+          "p95": 7.330812,
+          "p99": 71.750481,
+          "min": 4.112704,
+          "max": 421.169047
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.19268,
+          "p10": 1.178266,
+          "p90": 1.305599,
+          "p95": 1.407825,
+          "p99": 1.877435,
+          "min": 1.003882,
+          "max": 2.2746
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 405.804853,
+        "maxSnapshotCopyMs": 31.864315
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 7,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "c72a77775549d9e6ba876f848863573a44d7f16d31e4f8dff6099f41a26628a5",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7871.6,
+        "ipcMs": 7868.8,
+        "mainMs": 7867.40794,
+        "maxGapMs": 1212.009901,
+        "sampledRssBytes": 717008896,
+        "processHighWaterRssBytes": 952709120,
+        "gaps": {
+          "n": 726,
+          "median": 5.705821,
+          "p10": 5.18925,
+          "p90": 6.109392,
+          "p95": 7.480187,
+          "p99": 75.131483,
+          "min": 4.083803,
+          "max": 1212.009901
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7902.9,
+        "ipcMs": 7900.7,
+        "mainMs": 7899.922522,
+        "maxGapMs": 408.244639,
+        "sampledRssBytes": 1098874880,
+        "processHighWaterRssBytes": 1105010688,
+        "gaps": {
+          "n": 1026,
+          "median": 5.440026,
+          "p10": 5.096132,
+          "p90": 5.836514,
+          "p95": 6.016004,
+          "p99": 68.390661,
+          "min": 4.048443,
+          "max": 408.244639
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.187593,
+          "p10": 1.177124,
+          "p90": 1.274947,
+          "p95": 1.347133,
+          "p99": 1.839549,
+          "min": 1.003311,
+          "max": 2.240949
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 384.941615,
+        "maxSnapshotCopyMs": 29.303228
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 8,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "3ade4068d02e0fd5ff5b61885f2f3206a13388bc8e46b1e8929ddab37aa2220d",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7920,
+        "ipcMs": 7917.3,
+        "mainMs": 7914.92363,
+        "maxGapMs": 1277.013165,
+        "sampledRssBytes": 947785728,
+        "processHighWaterRssBytes": 952709120,
+        "gaps": {
+          "n": 747,
+          "median": 5.701211,
+          "p10": 5.208746,
+          "p90": 6.215511,
+          "p95": 7.203421,
+          "p99": 87.748127,
+          "min": 4.352634,
+          "max": 1277.013165
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8916.3,
+        "ipcMs": 8914,
+        "mainMs": 8913.16498,
+        "maxGapMs": 415.60641,
+        "sampledRssBytes": 787591168,
+        "processHighWaterRssBytes": 1105010688,
+        "gaps": {
+          "n": 1108,
+          "median": 5.506305,
+          "p10": 5.120388,
+          "p90": 6.077282,
+          "p95": 7.457642,
+          "p99": 73.123193,
+          "min": 4.117297,
+          "max": 415.60641
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.190388,
+          "p10": 1.17781,
+          "p90": 1.3028,
+          "p95": 1.415187,
+          "p99": 1.840676,
+          "min": 1.004352,
+          "max": 2.458596
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 421.579539,
+        "maxSnapshotCopyMs": 34.539168
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 9,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "4d64b965f66e090fbdc2d5398790e20736aadff3b040ecfc87e6a8966a230707",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 8068.1,
+        "ipcMs": 8065.5,
+        "mainMs": 8064.509976,
+        "maxGapMs": 1351.787366,
+        "sampledRssBytes": 722006016,
+        "processHighWaterRssBytes": 952709120,
+        "gaps": {
+          "n": 745,
+          "median": 5.604013,
+          "p10": 5.203264,
+          "p90": 6.003831,
+          "p95": 6.346167,
+          "p99": 92.65473,
+          "min": 4.234155,
+          "max": 1351.787366
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7924.6,
+        "ipcMs": 7922.3,
+        "mainMs": 7921.34975,
+        "maxGapMs": 409.996009,
+        "sampledRssBytes": 1102061568,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1021,
+          "median": 5.42686,
+          "p10": 5.10159,
+          "p90": 5.826338,
+          "p95": 5.961648,
+          "p99": 71.521299,
+          "min": 4.056158,
+          "max": 409.996009
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.1865,
+          "p10": 1.177297,
+          "p90": 1.253691,
+          "p95": 1.302395,
+          "p99": 1.569055,
+          "min": 1.004376,
+          "max": 2.193933
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 381.460811,
+        "maxSnapshotCopyMs": 28.84598
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 10,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "c9d7e62714646228d5feed5216c08334646f754899c2b01dfee62d360ddad648",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7629.9,
+        "ipcMs": 7626.2,
+        "mainMs": 7625.168179,
+        "maxGapMs": 1261.146413,
+        "sampledRssBytes": 946397184,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 698,
+          "median": 5.735243,
+          "p10": 5.217208,
+          "p90": 5.98257,
+          "p95": 6.323623,
+          "p99": 80.932045,
+          "min": 4.231383,
+          "max": 1261.146413
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7939.7,
+        "ipcMs": 7936.8,
+        "mainMs": 7935.566714,
+        "maxGapMs": 475.724381,
+        "sampledRssBytes": 787329024,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1019,
+          "median": 5.440696,
+          "p10": 5.116444,
+          "p90": 5.822743,
+          "p95": 5.89522,
+          "p99": 66.786987,
+          "min": 4.076469,
+          "max": 475.724381
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.189123,
+          "p10": 1.177321,
+          "p90": 1.275786,
+          "p95": 1.349341,
+          "p99": 1.755261,
+          "min": 1.004023,
+          "max": 2.229545
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 398.623342,
+        "maxSnapshotCopyMs": 29.301849
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 11,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "57ce66d3ce82a03ff577aaffd0a56eb4c8c53a3b3147078bc546f6688bb7afe0",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7868.5,
+        "ipcMs": 7865.6,
+        "mainMs": 7864.578948,
+        "maxGapMs": 1278.495914,
+        "sampledRssBytes": 720793600,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 726,
+          "median": 5.718828,
+          "p10": 5.185228,
+          "p90": 5.991889,
+          "p95": 6.578915,
+          "p99": 86.332898,
+          "min": 4.046598,
+          "max": 1278.495914
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8901.8,
+        "ipcMs": 8899.7,
+        "mainMs": 8898.865957,
+        "maxGapMs": 409.863722,
+        "sampledRssBytes": 1101398016,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1132,
+          "median": 5.513034,
+          "p10": 5.104894,
+          "p90": 6.11189,
+          "p95": 6.580625,
+          "p99": 67.243493,
+          "min": 4.075052,
+          "max": 409.863722
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.197389,
+          "p10": 1.177207,
+          "p90": 1.516652,
+          "p95": 1.73852,
+          "p99": 2.420026,
+          "min": 1.004016,
+          "max": 5.58768
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 445.94221,
+        "maxSnapshotCopyMs": 38.31092
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 12,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "43488da819599a25e081f25b43b67103dd4ca04270ef8a5fbf111f0d18c61191",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7366.5,
+        "ipcMs": 7364,
+        "mainMs": 7363.064042,
+        "maxGapMs": 1216.638567,
+        "sampledRssBytes": 944779264,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 680,
+          "median": 5.669804,
+          "p10": 5.113187,
+          "p90": 5.802698,
+          "p95": 5.839379,
+          "p99": 84.905371,
+          "min": 4.322867,
+          "max": 1216.638567
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7844.5,
+        "ipcMs": 7842.2,
+        "mainMs": 7841.228806,
+        "maxGapMs": 433.781672,
+        "sampledRssBytes": 787410944,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1025,
+          "median": 5.351084,
+          "p10": 5.084976,
+          "p90": 5.807653,
+          "p95": 5.921661,
+          "p99": 65.911347,
+          "min": 4.010695,
+          "max": 433.781672
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.188136,
+          "p10": 1.177215,
+          "p90": 1.278857,
+          "p95": 1.440548,
+          "p99": 1.952965,
+          "min": 1.003232,
+          "max": 2.635521
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 387.119395,
+        "maxSnapshotCopyMs": 27.730514
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 13,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "6479c3c88072975e3463bdca43b6ebe36ba5031d6dd495b17b1c26b05759e045",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 10184.4,
+        "ipcMs": 10182,
+        "mainMs": 10181.170648,
+        "maxGapMs": 1701.036213,
+        "sampledRssBytes": 722698240,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 809,
+          "median": 5.712951,
+          "p10": 5.220548,
+          "p90": 7.462215,
+          "p95": 12.067893,
+          "p99": 97.693544,
+          "min": 4.085188,
+          "max": 1701.036213
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8010.9,
+        "ipcMs": 8008.8,
+        "mainMs": 8007.99374,
+        "maxGapMs": 399.578696,
+        "sampledRssBytes": 1097687040,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1041,
+          "median": 5.502965,
+          "p10": 5.098795,
+          "p90": 5.850406,
+          "p95": 6.076966,
+          "p99": 62.678375,
+          "min": 4.088549,
+          "max": 399.578696
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.194882,
+          "p10": 1.177564,
+          "p90": 1.380183,
+          "p95": 1.547045,
+          "p99": 2.163809,
+          "min": 1.003837,
+          "max": 4.862153
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 407.091022,
+        "maxSnapshotCopyMs": 33.490584
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 14,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "010703b2a3e20dc3012102c96eb1ffa77268328b90a841436f4b8ff943b09289",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7282.8,
+        "ipcMs": 7280.1,
+        "mainMs": 7279.258474,
+        "maxGapMs": 1224.538835,
+        "sampledRssBytes": 951476224,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 683,
+          "median": 5.613502,
+          "p10": 5.110562,
+          "p90": 5.809477,
+          "p95": 5.882104,
+          "p99": 82.810012,
+          "min": 4.5145,
+          "max": 1224.538835
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8743.1,
+        "ipcMs": 8740.7,
+        "mainMs": 8739.141829,
+        "maxGapMs": 425.867027,
+        "sampledRssBytes": 787390464,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1073,
+          "median": 5.525805,
+          "p10": 5.127811,
+          "p90": 6.162702,
+          "p95": 7.691216,
+          "p99": 73.743936,
+          "min": 4.037743,
+          "max": 425.867027
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.192258,
+          "p10": 1.17782,
+          "p90": 1.311477,
+          "p95": 1.430489,
+          "p99": 1.894304,
+          "min": 1.003373,
+          "max": 2.782152
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 426.922293,
+        "maxSnapshotCopyMs": 44.256622
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 15,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "839a732e444c95401eb5579a96e7ffd517ce81cc4103d2e7966e571cbf95aeab",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7257.3,
+        "ipcMs": 7254.9,
+        "mainMs": 7253.946579,
+        "maxGapMs": 1222.417781,
+        "sampledRssBytes": 719065088,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 682,
+          "median": 5.718029,
+          "p10": 5.121461,
+          "p90": 5.807823,
+          "p95": 5.86267,
+          "p99": 86.832624,
+          "min": 4.086004,
+          "max": 1222.417781
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 8739.1,
+        "ipcMs": 8736.9,
+        "mainMs": 8735.878679,
+        "maxGapMs": 421.324939,
+        "sampledRssBytes": 1097527296,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1100,
+          "median": 5.524919,
+          "p10": 5.09565,
+          "p90": 6.106424,
+          "p95": 6.915179,
+          "p99": 56.164091,
+          "min": 4.030085,
+          "max": 421.324939
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.199168,
+          "p10": 1.177401,
+          "p90": 1.36146,
+          "p95": 1.499985,
+          "p99": 1.926089,
+          "min": 1.00288,
+          "max": 2.242196
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 421.273007,
+        "maxSnapshotCopyMs": 31.859763
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 16,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "b5f1720ad84a4e71b47031012b701878a40977e88f04ee51771ad9d47c2f54da",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7180.7,
+        "ipcMs": 7177,
+        "mainMs": 7176.095021,
+        "maxGapMs": 1207.490665,
+        "sampledRssBytes": 946655232,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 680,
+          "median": 5.721254,
+          "p10": 5.122348,
+          "p90": 5.837252,
+          "p95": 5.895137,
+          "p99": 89.993557,
+          "min": 4.313233,
+          "max": 1207.490665
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7817.2,
+        "ipcMs": 7815.1,
+        "mainMs": 7814.31398,
+        "maxGapMs": 416.819066,
+        "sampledRssBytes": 787374080,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1010,
+          "median": 5.483855,
+          "p10": 5.075234,
+          "p90": 5.802196,
+          "p95": 5.889858,
+          "p99": 67.876803,
+          "min": 4.086584,
+          "max": 416.819066
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.190227,
+          "p10": 1.177177,
+          "p90": 1.299422,
+          "p95": 1.407815,
+          "p99": 1.808791,
+          "min": 1.00356,
+          "max": 2.293795
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 390.978974,
+        "maxSnapshotCopyMs": 29.675863
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 17,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "665cad168570a13647ef88cfd2c737ba3f0a0fda6da51a41ebc45024d8009b84",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7201.1,
+        "ipcMs": 7198.9,
+        "mainMs": 7197.988561,
+        "maxGapMs": 1218.116586,
+        "sampledRssBytes": 718082048,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 681,
+          "median": 5.692677,
+          "p10": 5.099945,
+          "p90": 5.82575,
+          "p95": 5.874195,
+          "p99": 83.03179,
+          "min": 4.169879,
+          "max": 1218.116586
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7914.4,
+        "ipcMs": 7911.7,
+        "mainMs": 7910.946996,
+        "maxGapMs": 405.005211,
+        "sampledRssBytes": 1095454720,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1026,
+          "median": 5.336601,
+          "p10": 5.086611,
+          "p90": 5.814012,
+          "p95": 5.943667,
+          "p99": 65.205009,
+          "min": 4.109728,
+          "max": 405.005211
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.191769,
+          "p10": 1.177409,
+          "p90": 1.283354,
+          "p95": 1.428825,
+          "p99": 2.090447,
+          "min": 1.004574,
+          "max": 2.242914
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 371.755776,
+        "maxSnapshotCopyMs": 27.366544
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 18,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "efe597e8323d13328b468689de6d7540d5438b351c7c7773606b872f29d2e163",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7172.8,
+        "ipcMs": 7170.5,
+        "mainMs": 7169.711292,
+        "maxGapMs": 1205.029165,
+        "sampledRssBytes": 950071296,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 682,
+          "median": 5.60723,
+          "p10": 5.131197,
+          "p90": 5.827118,
+          "p95": 5.888454,
+          "p99": 90.674022,
+          "min": 4.16423,
+          "max": 1205.029165
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7752.4,
+        "ipcMs": 7750.4,
+        "mainMs": 7749.50411,
+        "maxGapMs": 410.570278,
+        "sampledRssBytes": 785674240,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1013,
+          "median": 5.42099,
+          "p10": 5.091409,
+          "p90": 5.816153,
+          "p95": 5.894197,
+          "p99": 73.845364,
+          "min": 4.044363,
+          "max": 410.570278
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.197057,
+          "p10": 1.177633,
+          "p90": 1.285395,
+          "p95": 1.520329,
+          "p99": 2.076233,
+          "min": 1.00163,
+          "max": 2.257397
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 379.979521,
+        "maxSnapshotCopyMs": 28.081793
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 19,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "e54427f8c49faed1206a7ab2e5430a78df4b84c7edf1206dcc243e9c7f3772c1",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7324.1,
+        "ipcMs": 7321.8,
+        "mainMs": 7320.946968,
+        "maxGapMs": 1310.203999,
+        "sampledRssBytes": 722857984,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 685,
+          "median": 5.710809,
+          "p10": 5.136148,
+          "p90": 5.810663,
+          "p95": 5.865154,
+          "p99": 84.803314,
+          "min": 4.059977,
+          "max": 1310.203999
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7797.6,
+        "ipcMs": 7795.4,
+        "mainMs": 7794.603449,
+        "maxGapMs": 405.281468,
+        "sampledRssBytes": 1101299712,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1008,
+          "median": 5.452646,
+          "p10": 5.063912,
+          "p90": 5.814268,
+          "p95": 5.968792,
+          "p99": 73.37572,
+          "min": 4.019628,
+          "max": 405.281468
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.196941,
+          "p10": 1.178085,
+          "p90": 1.308724,
+          "p95": 1.472473,
+          "p99": 2.106175,
+          "min": 1.004906,
+          "max": 2.241627
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 379.999576,
+        "maxSnapshotCopyMs": 28.106729
+      }
+    },
+    {
+      "strategy": "staged",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 20,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "b4e2d727d0062abcd4194bd9e24e8915b7ec46aac5041386cb0db736c3d027d4",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "publication-read": 2,
+        "receipt-revalidate": 2,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "capability-probe",
+          "bytes": 0,
+          "flushes": 6
+        },
+        {
+          "stage": "staged-read",
+          "bytes": 44487518,
+          "flushes": 0
+        },
+        {
+          "stage": "staged-prepare",
+          "bytes": 88975036,
+          "flushes": 9
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-sync",
+          "bytes": 0,
+          "flushes": 5
+        },
+        {
+          "stage": "staged-cleanup",
+          "bytes": 0,
+          "flushes": 2
+        }
+      ],
+      "baseline": {
+        "totalMs": 7120.7,
+        "ipcMs": 7118.1,
+        "mainMs": 7117.350408,
+        "maxGapMs": 1216.584424,
+        "sampledRssBytes": 947945472,
+        "processHighWaterRssBytes": 953643008,
+        "gaps": {
+          "n": 670,
+          "median": 5.721282,
+          "p10": 5.115629,
+          "p90": 5.811367,
+          "p95": 5.849016,
+          "p99": 84.323752,
+          "min": 4.575041,
+          "max": 1216.584424
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 7800.6,
+        "ipcMs": 7798.6,
+        "mainMs": 7797.788193,
+        "maxGapMs": 404.558027,
+        "sampledRssBytes": 787734528,
+        "processHighWaterRssBytes": 1105051648,
+        "gaps": {
+          "n": 1019,
+          "median": 5.423372,
+          "p10": 5.071016,
+          "p90": 5.809602,
+          "p95": 5.86558,
+          "p99": 72.117792,
+          "min": 4.05112,
+          "max": 404.558027
+        },
+        "hashSlices": {
+          "n": 1275,
+          "median": 1.188224,
+          "p10": 1.177046,
+          "p90": 1.310854,
+          "p95": 1.42167,
+          "p99": 2.090195,
+          "min": 1.003374,
+          "max": 2.221233
+        },
+        "hashes": 15,
+        "snapshotBytes": 667312770,
+        "snapshotCopyMs": 380.829838,
+        "maxSnapshotCopyMs": 28.509596
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "f8f72c8d153696d38fd9e3848e721320d108c7b128c133109162be1719c605e5",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 749478,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 316.6,
+        "ipcMs": 312.8,
+        "mainMs": 311.786967,
+        "maxGapMs": 7.751043,
+        "sampledRssBytes": 188547072,
+        "processHighWaterRssBytes": 188571648,
+        "gaps": {
+          "n": 56,
+          "median": 5.68097,
+          "p10": 5.167644,
+          "p90": 5.840666,
+          "p95": 6.553677,
+          "p99": 7.422739,
+          "min": 1.73817,
+          "max": 7.751043
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 339,
+        "ipcMs": 335.3,
+        "mainMs": 334.323252,
+        "maxGapMs": 8.205991,
+        "sampledRssBytes": 188579840,
+        "processHighWaterRssBytes": 188620800,
+        "gaps": {
+          "n": 60,
+          "median": 5.681661,
+          "p10": 5.183485,
+          "p90": 5.854628,
+          "p95": 5.944658,
+          "p99": 7.316934,
+          "min": 2.687736,
+          "max": 8.205991
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "78b333d4cc208824a4efb63d0caeb9006d381ab6dc6f28889c46d472664d7d24",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 745391,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 282.7,
+        "ipcMs": 279.9,
+        "mainMs": 279.111077,
+        "maxGapMs": 6.673304,
+        "sampledRssBytes": 200167424,
+        "processHighWaterRssBytes": 200167424,
+        "gaps": {
+          "n": 51,
+          "median": 5.687156,
+          "p10": 5.075383,
+          "p90": 5.82812,
+          "p95": 5.89582,
+          "p99": 6.388588,
+          "min": 1.638025,
+          "max": 6.673304
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 307.9,
+        "ipcMs": 305.4,
+        "mainMs": 304.636927,
+        "maxGapMs": 6.888629,
+        "sampledRssBytes": 200712192,
+        "processHighWaterRssBytes": 200732672,
+        "gaps": {
+          "n": 55,
+          "median": 5.641088,
+          "p10": 5.232791,
+          "p90": 5.859734,
+          "p95": 5.898505,
+          "p99": 6.814618,
+          "min": 2.2116,
+          "max": 6.888629
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "c1901ffa4ee7bdbbb2a9f063497cea72e59a9e329e6a79d96a3449c87a457dc0",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 745391,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 279.5,
+        "ipcMs": 276.8,
+        "mainMs": 276.055922,
+        "maxGapMs": 7.932188,
+        "sampledRssBytes": 183029760,
+        "processHighWaterRssBytes": 200167424,
+        "gaps": {
+          "n": 49,
+          "median": 5.704564,
+          "p10": 5.173806,
+          "p90": 5.905059,
+          "p95": 6.383825,
+          "p99": 7.345167,
+          "min": 4.295391,
+          "max": 7.932188
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 279,
+        "ipcMs": 276.9,
+        "mainMs": 276.170088,
+        "maxGapMs": 6.98064,
+        "sampledRssBytes": 185008128,
+        "processHighWaterRssBytes": 200732672,
+        "gaps": {
+          "n": 50,
+          "median": 5.703505,
+          "p10": 5.111543,
+          "p90": 5.853225,
+          "p95": 5.996911,
+          "p99": 6.619172,
+          "min": 4.238608,
+          "max": 6.98064
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "b2b9f95678860b5b41fcdbd03ea690004729d8c6461962dcbea071fa362cb129",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 745391,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 280.9,
+        "ipcMs": 278.1,
+        "mainMs": 277.328718,
+        "maxGapMs": 7.270949,
+        "sampledRssBytes": 190693376,
+        "processHighWaterRssBytes": 200167424,
+        "gaps": {
+          "n": 50,
+          "median": 5.658472,
+          "p10": 5.226508,
+          "p90": 5.80461,
+          "p95": 5.82945,
+          "p99": 6.930509,
+          "min": 4.069228,
+          "max": 7.270949
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 283,
+        "ipcMs": 280.9,
+        "mainMs": 280.098334,
+        "maxGapMs": 7.774695,
+        "sampledRssBytes": 194072576,
+        "processHighWaterRssBytes": 200732672,
+        "gaps": {
+          "n": 50,
+          "median": 5.753442,
+          "p10": 5.27155,
+          "p90": 5.905864,
+          "p95": 6.348035,
+          "p99": 7.329722,
+          "min": 1.647292,
+          "max": 7.774695
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "715d03265e5db4842bdca20accd3464c100ade95aeeed06abf878d22b1fa87b7",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 745391,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 308.8,
+        "ipcMs": 306.3,
+        "mainMs": 305.673539,
+        "maxGapMs": 21.933514,
+        "sampledRssBytes": 200773632,
+        "processHighWaterRssBytes": 200794112,
+        "gaps": {
+          "n": 52,
+          "median": 5.701313,
+          "p10": 5.190473,
+          "p90": 6.101247,
+          "p95": 6.511845,
+          "p99": 15.032044,
+          "min": 1.590857,
+          "max": 21.933514
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 281.3,
+        "ipcMs": 279,
+        "mainMs": 278.228569,
+        "maxGapMs": 6.12889,
+        "sampledRssBytes": 204570624,
+        "processHighWaterRssBytes": 204587008,
+        "gaps": {
+          "n": 51,
+          "median": 5.620396,
+          "p10": 4.92913,
+          "p90": 5.798558,
+          "p95": 5.816121,
+          "p99": 6.001118,
+          "min": 4.249124,
+          "max": 6.12889
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "small",
+      "bytes": 749478,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "c47614addf52fccba7a6637936325f9add6c274250377e4f5f674ffcb75b3c2f",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 745391,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 289.3,
+        "ipcMs": 286.8,
+        "mainMs": 286.081082,
+        "maxGapMs": 8.329859,
+        "sampledRssBytes": 211230720,
+        "processHighWaterRssBytes": 211247104,
+        "gaps": {
+          "n": 51,
+          "median": 5.673951,
+          "p10": 5.151831,
+          "p90": 5.975247,
+          "p95": 6.154648,
+          "p99": 7.692889,
+          "min": 4.248925,
+          "max": 8.329859
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 286.3,
+        "ipcMs": 284.3,
+        "mainMs": 283.558062,
+        "maxGapMs": 6.06794,
+        "sampledRssBytes": 214974464,
+        "processHighWaterRssBytes": 214990848,
+        "gaps": {
+          "n": 52,
+          "median": 5.521077,
+          "p10": 4.987997,
+          "p90": 5.804555,
+          "p95": 5.842249,
+          "p99": 5.979162,
+          "min": 4.192154,
+          "max": 6.06794
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 0,
+      "firstEdit": true,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "4787274bc2ead3061ec4125a7c4094bf69b8c465e84c972f322ce467bb082f49",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3497,
+        "ipcMs": 3485.1,
+        "mainMs": 3484.351843,
+        "maxGapMs": 195.06144,
+        "sampledRssBytes": 722190336,
+        "processHighWaterRssBytes": 725708800,
+        "gaps": {
+          "n": 513,
+          "median": 5.664588,
+          "p10": 5.082307,
+          "p90": 5.807725,
+          "p95": 5.851393,
+          "p99": 8.543299,
+          "min": 4.239049,
+          "max": 195.06144
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3615.1,
+        "ipcMs": 3613.1,
+        "mainMs": 3612.295453,
+        "maxGapMs": 190.410684,
+        "sampledRssBytes": 720871424,
+        "processHighWaterRssBytes": 726683648,
+        "gaps": {
+          "n": 522,
+          "median": 5.584018,
+          "p10": 5.066731,
+          "p90": 5.826632,
+          "p95": 5.869843,
+          "p99": 50.605641,
+          "min": 4.48369,
+          "max": 190.410684
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 1,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "d920eb9d26bc530b72c45a93a98c9a87220b71d091e9fe51a8a87fd8a9a75924",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3432.9,
+        "ipcMs": 3430.9,
+        "mainMs": 3430.071922,
+        "maxGapMs": 181.483377,
+        "sampledRssBytes": 718540800,
+        "processHighWaterRssBytes": 725708800,
+        "gaps": {
+          "n": 509,
+          "median": 5.669843,
+          "p10": 5.062133,
+          "p90": 5.790141,
+          "p95": 5.828192,
+          "p99": 7.715401,
+          "min": 4.403402,
+          "max": 181.483377
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3459.4,
+        "ipcMs": 3457.3,
+        "mainMs": 3456.549097,
+        "maxGapMs": 183.213444,
+        "sampledRssBytes": 718831616,
+        "processHighWaterRssBytes": 726683648,
+        "gaps": {
+          "n": 514,
+          "median": 5.672928,
+          "p10": 5.060034,
+          "p90": 5.79567,
+          "p95": 5.816388,
+          "p99": 8.450918,
+          "min": 2.927525,
+          "max": 183.213444
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 2,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "95c3793e09d52474941b49f1bce7769086960ab44effbf374ccb4f2fb9da7beb",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3446.2,
+        "ipcMs": 3444.1,
+        "mainMs": 3443.121106,
+        "maxGapMs": 181.422385,
+        "sampledRssBytes": 760754176,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 508,
+          "median": 5.701178,
+          "p10": 5.056774,
+          "p90": 5.803237,
+          "p95": 5.83809,
+          "p99": 20.190659,
+          "min": 4.54285,
+          "max": 181.422385
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3512.1,
+        "ipcMs": 3509.1,
+        "mainMs": 3508.223246,
+        "maxGapMs": 181.937163,
+        "sampledRssBytes": 714162176,
+        "processHighWaterRssBytes": 726683648,
+        "gaps": {
+          "n": 516,
+          "median": 5.624106,
+          "p10": 5.102219,
+          "p90": 5.818683,
+          "p95": 5.871263,
+          "p99": 16.608205,
+          "min": 1.381238,
+          "max": 181.937163
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 3,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "df9562823a413ceb41258f0f5515b58359510227d8b2ab86ffe6db41b837e48c",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3439.4,
+        "ipcMs": 3436.9,
+        "mainMs": 3436.030042,
+        "maxGapMs": 181.613367,
+        "sampledRssBytes": 715505664,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 509,
+          "median": 5.70934,
+          "p10": 5.066696,
+          "p90": 5.801627,
+          "p95": 5.847537,
+          "p99": 7.296757,
+          "min": 4.044738,
+          "max": 181.613367
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3489.7,
+        "ipcMs": 3487.2,
+        "mainMs": 3486.472414,
+        "maxGapMs": 179.932763,
+        "sampledRssBytes": 729452544,
+        "processHighWaterRssBytes": 729509888,
+        "gaps": {
+          "n": 515,
+          "median": 5.603142,
+          "p10": 5.13668,
+          "p90": 5.808148,
+          "p95": 5.854181,
+          "p99": 15.44389,
+          "min": 2.924237,
+          "max": 179.932763
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 4,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "6b04ad2f70d31d65084b800d9de80b5b193ed046d8d78da4f50f3db04b8c9a97",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3515.4,
+        "ipcMs": 3513.2,
+        "mainMs": 3512.505221,
+        "maxGapMs": 182.896607,
+        "sampledRssBytes": 728494080,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 515,
+          "median": 5.709644,
+          "p10": 5.07156,
+          "p90": 5.825158,
+          "p95": 5.971253,
+          "p99": 14.660516,
+          "min": 2.822621,
+          "max": 182.896607
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3452.6,
+        "ipcMs": 3450.3,
+        "mainMs": 3449.583894,
+        "maxGapMs": 184.633969,
+        "sampledRssBytes": 712765440,
+        "processHighWaterRssBytes": 729509888,
+        "gaps": {
+          "n": 510,
+          "median": 5.669906,
+          "p10": 5.063088,
+          "p90": 5.798403,
+          "p95": 5.85297,
+          "p99": 7.499043,
+          "min": 2.857836,
+          "max": 184.633969
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 5,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "a1a340074287e0b571cbb28b8c856f09245eeea83ef2a288fb6ebdbfc8466eb8",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3438.1,
+        "ipcMs": 3435.8,
+        "mainMs": 3435.088536,
+        "maxGapMs": 181.755844,
+        "sampledRssBytes": 715280384,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 510,
+          "median": 5.611406,
+          "p10": 5.075588,
+          "p90": 5.801332,
+          "p95": 5.836284,
+          "p99": 7.737352,
+          "min": 1.429105,
+          "max": 181.755844
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3463.4,
+        "ipcMs": 3461.4,
+        "mainMs": 3460.708873,
+        "maxGapMs": 180.729735,
+        "sampledRssBytes": 714706944,
+        "processHighWaterRssBytes": 729509888,
+        "gaps": {
+          "n": 509,
+          "median": 5.697817,
+          "p10": 5.076021,
+          "p90": 5.80813,
+          "p95": 5.854023,
+          "p99": 22.6084,
+          "min": 4.645217,
+          "max": 180.729735
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 6,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "cfa2760b18a7a3e58fced3e78c52c9f52d8643b975f9f1aed0a412edffae6ad1",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3530,
+        "ipcMs": 3528,
+        "mainMs": 3527.172773,
+        "maxGapMs": 180.804429,
+        "sampledRssBytes": 728817664,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 510,
+          "median": 5.678327,
+          "p10": 5.066244,
+          "p90": 5.806816,
+          "p95": 5.854576,
+          "p99": 51.917851,
+          "min": 4.086399,
+          "max": 180.804429
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3456.5,
+        "ipcMs": 3454.5,
+        "mainMs": 3453.551216,
+        "maxGapMs": 181.673118,
+        "sampledRssBytes": 714788864,
+        "processHighWaterRssBytes": 729509888,
+        "gaps": {
+          "n": 512,
+          "median": 5.656859,
+          "p10": 5.075508,
+          "p90": 5.801231,
+          "p95": 5.830999,
+          "p99": 7.20219,
+          "min": 2.882917,
+          "max": 181.673118
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 7,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "c72a77775549d9e6ba876f848863573a44d7f16d31e4f8dff6099f41a26628a5",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3775.2,
+        "ipcMs": 3772.9,
+        "mainMs": 3771.794818,
+        "maxGapMs": 216.18546,
+        "sampledRssBytes": 716775424,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 539,
+          "median": 5.714696,
+          "p10": 5.16445,
+          "p90": 6.144382,
+          "p95": 7.008682,
+          "p99": 16.963591,
+          "min": 1.594618,
+          "max": 216.18546
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3521.6,
+        "ipcMs": 3519.7,
+        "mainMs": 3518.800947,
+        "maxGapMs": 182.102595,
+        "sampledRssBytes": 722763776,
+        "processHighWaterRssBytes": 729509888,
+        "gaps": {
+          "n": 523,
+          "median": 5.647426,
+          "p10": 5.077222,
+          "p90": 5.816307,
+          "p95": 5.909392,
+          "p99": 11.591645,
+          "min": 1.610411,
+          "max": 182.102595
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 8,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "3ade4068d02e0fd5ff5b61885f2f3206a13388bc8e46b1e8929ddab37aa2220d",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3973.6,
+        "ipcMs": 3971,
+        "mainMs": 3970.020541,
+        "maxGapMs": 180.265617,
+        "sampledRssBytes": 714379264,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 563,
+          "median": 5.712896,
+          "p10": 5.194822,
+          "p90": 6.444778,
+          "p95": 7.801681,
+          "p99": 25.953898,
+          "min": 3.435984,
+          "max": 180.265617
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 4091.3,
+        "ipcMs": 4089.2,
+        "mainMs": 4088.432397,
+        "maxGapMs": 252.735418,
+        "sampledRssBytes": 717209600,
+        "processHighWaterRssBytes": 729509888,
+        "gaps": {
+          "n": 561,
+          "median": 5.702263,
+          "p10": 5.186978,
+          "p90": 6.354604,
+          "p95": 7.916116,
+          "p99": 28.740711,
+          "min": 2.922849,
+          "max": 252.735418
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 9,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "4d64b965f66e090fbdc2d5398790e20736aadff3b040ecfc87e6a8966a230707",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3678.8,
+        "ipcMs": 3676.6,
+        "mainMs": 3675.79654,
+        "maxGapMs": 214.594801,
+        "sampledRssBytes": 720310272,
+        "processHighWaterRssBytes": 762933248,
+        "gaps": {
+          "n": 540,
+          "median": 5.593741,
+          "p10": 5.092013,
+          "p90": 5.839264,
+          "p95": 6.083174,
+          "p99": 8.886792,
+          "min": 4.291774,
+          "max": 214.594801
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3547.4,
+        "ipcMs": 3545.3,
+        "mainMs": 3544.467286,
+        "maxGapMs": 196.64004,
+        "sampledRssBytes": 861782016,
+        "processHighWaterRssBytes": 863567872,
+        "gaps": {
+          "n": 523,
+          "median": 5.615473,
+          "p10": 5.055353,
+          "p90": 5.839157,
+          "p95": 5.920226,
+          "p99": 7.469747,
+          "min": 4.20723,
+          "max": 196.64004
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 10,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "c9d7e62714646228d5feed5216c08334646f754899c2b01dfee62d360ddad648",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3686.4,
+        "ipcMs": 3684,
+        "mainMs": 3683.272132,
+        "maxGapMs": 211.720574,
+        "sampledRssBytes": 862040064,
+        "processHighWaterRssBytes": 862769152,
+        "gaps": {
+          "n": 538,
+          "median": 5.635022,
+          "p10": 5.106651,
+          "p90": 5.918071,
+          "p95": 6.244501,
+          "p99": 8.14177,
+          "min": 4.220752,
+          "max": 211.720574
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3816.6,
+        "ipcMs": 3814.2,
+        "mainMs": 3813.168974,
+        "maxGapMs": 208.018041,
+        "sampledRssBytes": 716840960,
+        "processHighWaterRssBytes": 863567872,
+        "gaps": {
+          "n": 543,
+          "median": 5.574041,
+          "p10": 5.131567,
+          "p90": 5.890548,
+          "p95": 6.434283,
+          "p99": 37.202366,
+          "min": 1.69414,
+          "max": 208.018041
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 11,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "57ce66d3ce82a03ff577aaffd0a56eb4c8c53a3b3147078bc546f6688bb7afe0",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3819.7,
+        "ipcMs": 3817.6,
+        "mainMs": 3816.642101,
+        "maxGapMs": 250.916738,
+        "sampledRssBytes": 721915904,
+        "processHighWaterRssBytes": 862769152,
+        "gaps": {
+          "n": 552,
+          "median": 5.609037,
+          "p10": 5.141289,
+          "p90": 5.935259,
+          "p95": 6.199349,
+          "p99": 10.661552,
+          "min": 3.034462,
+          "max": 250.916738
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3814.9,
+        "ipcMs": 3811.7,
+        "mainMs": 3809.594051,
+        "maxGapMs": 178.500507,
+        "sampledRssBytes": 859107328,
+        "processHighWaterRssBytes": 863592448,
+        "gaps": {
+          "n": 544,
+          "median": 5.680979,
+          "p10": 5.188313,
+          "p90": 6.235782,
+          "p95": 7.11683,
+          "p99": 23.207729,
+          "min": 4.158641,
+          "max": 178.500507
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 12,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "43488da819599a25e081f25b43b67103dd4ca04270ef8a5fbf111f0d18c61191",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3492,
+        "ipcMs": 3489.7,
+        "mainMs": 3488.943455,
+        "maxGapMs": 192.402388,
+        "sampledRssBytes": 861347840,
+        "processHighWaterRssBytes": 862896128,
+        "gaps": {
+          "n": 516,
+          "median": 5.630915,
+          "p10": 5.101158,
+          "p90": 5.818895,
+          "p95": 5.852449,
+          "p99": 7.697551,
+          "min": 2.968593,
+          "max": 192.402388
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3797.4,
+        "ipcMs": 3793.7,
+        "mainMs": 3792.786996,
+        "maxGapMs": 186.614626,
+        "sampledRssBytes": 717131776,
+        "processHighWaterRssBytes": 863592448,
+        "gaps": {
+          "n": 541,
+          "median": 5.519897,
+          "p10": 5.152728,
+          "p90": 5.88956,
+          "p95": 6.34295,
+          "p99": 44.604905,
+          "min": 4.310294,
+          "max": 186.614626
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 13,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "6479c3c88072975e3463bdca43b6ebe36ba5031d6dd495b17b1c26b05759e045",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3485.5,
+        "ipcMs": 3483.2,
+        "mainMs": 3482.36687,
+        "maxGapMs": 184.096993,
+        "sampledRssBytes": 717512704,
+        "processHighWaterRssBytes": 862896128,
+        "gaps": {
+          "n": 518,
+          "median": 5.524739,
+          "p10": 5.076398,
+          "p90": 5.806277,
+          "p95": 5.857418,
+          "p99": 7.301293,
+          "min": 2.807762,
+          "max": 184.096993
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3936.1,
+        "ipcMs": 3934,
+        "mainMs": 3933.055314,
+        "maxGapMs": 204.657791,
+        "sampledRssBytes": 863887360,
+        "processHighWaterRssBytes": 863895552,
+        "gaps": {
+          "n": 547,
+          "median": 5.619433,
+          "p10": 5.14418,
+          "p90": 5.960515,
+          "p95": 6.715031,
+          "p99": 60.70004,
+          "min": 4.359623,
+          "max": 204.657791
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 14,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "010703b2a3e20dc3012102c96eb1ffa77268328b90a841436f4b8ff943b09289",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3481.3,
+        "ipcMs": 3478.7,
+        "mainMs": 3477.877457,
+        "maxGapMs": 176.893901,
+        "sampledRssBytes": 855666688,
+        "processHighWaterRssBytes": 862896128,
+        "gaps": {
+          "n": 519,
+          "median": 5.583424,
+          "p10": 5.083353,
+          "p90": 5.807754,
+          "p95": 5.841958,
+          "p99": 8.161316,
+          "min": 3.105479,
+          "max": 176.893901
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3804.3,
+        "ipcMs": 3802.3,
+        "mainMs": 3801.435292,
+        "maxGapMs": 218.926687,
+        "sampledRssBytes": 716779520,
+        "processHighWaterRssBytes": 863895552,
+        "gaps": {
+          "n": 542,
+          "median": 5.521004,
+          "p10": 5.083425,
+          "p90": 5.878764,
+          "p95": 6.148065,
+          "p99": 33.317615,
+          "min": 3.234397,
+          "max": 218.926687
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 15,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "839a732e444c95401eb5579a96e7ffd517ce81cc4103d2e7966e571cbf95aeab",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3445.5,
+        "ipcMs": 3443.5,
+        "mainMs": 3442.721963,
+        "maxGapMs": 179.817199,
+        "sampledRssBytes": 720252928,
+        "processHighWaterRssBytes": 862896128,
+        "gaps": {
+          "n": 509,
+          "median": 5.673628,
+          "p10": 5.088434,
+          "p90": 5.807822,
+          "p95": 5.842479,
+          "p99": 7.486693,
+          "min": 4.331291,
+          "max": 179.817199
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3447.4,
+        "ipcMs": 3445.5,
+        "mainMs": 3444.718875,
+        "maxGapMs": 179.459882,
+        "sampledRssBytes": 861110272,
+        "processHighWaterRssBytes": 864243712,
+        "gaps": {
+          "n": 514,
+          "median": 5.569547,
+          "p10": 5.088757,
+          "p90": 5.815141,
+          "p95": 5.853735,
+          "p99": 7.220379,
+          "min": 2.835445,
+          "max": 179.459882
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 16,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "b5f1720ad84a4e71b47031012b701878a40977e88f04ee51771ad9d47c2f54da",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3897.1,
+        "ipcMs": 3894.4,
+        "mainMs": 3893.518512,
+        "maxGapMs": 190.924693,
+        "sampledRssBytes": 859664384,
+        "processHighWaterRssBytes": 862896128,
+        "gaps": {
+          "n": 552,
+          "median": 5.633542,
+          "p10": 5.177269,
+          "p90": 5.976518,
+          "p95": 6.969629,
+          "p99": 40.277133,
+          "min": 4.15943,
+          "max": 190.924693
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3723.9,
+        "ipcMs": 3721.8,
+        "mainMs": 3720.467518,
+        "maxGapMs": 198.020512,
+        "sampledRssBytes": 718913536,
+        "processHighWaterRssBytes": 864243712,
+        "gaps": {
+          "n": 546,
+          "median": 5.655049,
+          "p10": 5.200022,
+          "p90": 5.943717,
+          "p95": 6.149312,
+          "p99": 7.62118,
+          "min": 4.293946,
+          "max": 198.020512
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 17,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "665cad168570a13647ef88cfd2c737ba3f0a0fda6da51a41ebc45024d8009b84",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3678.9,
+        "ipcMs": 3676.9,
+        "mainMs": 3676.188702,
+        "maxGapMs": 218.265592,
+        "sampledRssBytes": 717873152,
+        "processHighWaterRssBytes": 862896128,
+        "gaps": {
+          "n": 540,
+          "median": 5.614398,
+          "p10": 5.116928,
+          "p90": 5.856141,
+          "p95": 6.182174,
+          "p99": 8.351169,
+          "min": 1.331506,
+          "max": 218.265592
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3626.5,
+        "ipcMs": 3623.9,
+        "mainMs": 3623.105167,
+        "maxGapMs": 179.298571,
+        "sampledRssBytes": 864051200,
+        "processHighWaterRssBytes": 864309248,
+        "gaps": {
+          "n": 529,
+          "median": 5.679471,
+          "p10": 5.170176,
+          "p90": 6.024375,
+          "p95": 6.269747,
+          "p99": 11.153271,
+          "min": 1.872762,
+          "max": 179.298571
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 18,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "efe597e8323d13328b468689de6d7540d5438b351c7c7773606b872f29d2e163",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3652.2,
+        "ipcMs": 3650.1,
+        "mainMs": 3649.420119,
+        "maxGapMs": 198.048346,
+        "sampledRssBytes": 856711168,
+        "processHighWaterRssBytes": 863084544,
+        "gaps": {
+          "n": 530,
+          "median": 5.584241,
+          "p10": 5.08323,
+          "p90": 5.881076,
+          "p95": 6.061386,
+          "p99": 40.834703,
+          "min": 4.432263,
+          "max": 198.048346
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3973.2,
+        "ipcMs": 3971,
+        "mainMs": 3970.09304,
+        "maxGapMs": 236.278742,
+        "sampledRssBytes": 717824000,
+        "processHighWaterRssBytes": 864309248,
+        "gaps": {
+          "n": 547,
+          "median": 5.718237,
+          "p10": 5.167879,
+          "p90": 6.083721,
+          "p95": 7.196128,
+          "p99": 38.625249,
+          "min": 3.038961,
+          "max": 236.278742
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 19,
+      "firstEdit": false,
+      "order": ["experimental", "baseline"],
+      "outputSha256": "e54427f8c49faed1206a7ab2e5430a78df4b84c7edf1206dcc243e9c7f3772c1",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3991.2,
+        "ipcMs": 3989.2,
+        "mainMs": 3988.235249,
+        "maxGapMs": 182.047239,
+        "sampledRssBytes": 715874304,
+        "processHighWaterRssBytes": 863084544,
+        "gaps": {
+          "n": 558,
+          "median": 5.684292,
+          "p10": 5.146519,
+          "p90": 6.302863,
+          "p95": 8.179561,
+          "p99": 43.119736,
+          "min": 4.331701,
+          "max": 182.047239
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3882.4,
+        "ipcMs": 3880.4,
+        "mainMs": 3879.393513,
+        "maxGapMs": 198.011892,
+        "sampledRssBytes": 864112640,
+        "processHighWaterRssBytes": 864587776,
+        "gaps": {
+          "n": 546,
+          "median": 5.628317,
+          "p10": 5.174421,
+          "p90": 6.071001,
+          "p95": 6.747077,
+          "p99": 41.329166,
+          "min": 4.830707,
+          "max": 198.011892
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    },
+    {
+      "strategy": "in-place",
+      "fixture": "large",
+      "bytes": 44487518,
+      "iteration": 20,
+      "firstEdit": false,
+      "order": ["baseline", "experimental"],
+      "outputSha256": "b4e2d727d0062abcd4194bd9e24e8915b7ec46aac5041386cb0db736c3d027d4",
+      "readCounts": {
+        "receipt-preflight": 2,
+        "source-read": 1,
+        "receipt-revalidate": 2,
+        "published-read": 1,
+        "receipt-reconcile": 2
+      },
+      "nativeSequence": [
+        {
+          "stage": "in-place",
+          "bytes": 44487518,
+          "flushes": 1
+        }
+      ],
+      "baseline": {
+        "totalMs": 3787.9,
+        "ipcMs": 3785.3,
+        "mainMs": 3784.23697,
+        "maxGapMs": 204.454575,
+        "sampledRssBytes": 863170560,
+        "processHighWaterRssBytes": 863174656,
+        "gaps": {
+          "n": 549,
+          "median": 5.575922,
+          "p10": 5.210913,
+          "p90": 5.898049,
+          "p95": 6.297898,
+          "p99": 8.824408,
+          "min": 4.358316,
+          "max": 204.454575
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      },
+      "experimental": {
+        "totalMs": 3557.4,
+        "ipcMs": 3555.2,
+        "mainMs": 3554.246374,
+        "maxGapMs": 178.814602,
+        "sampledRssBytes": 717963264,
+        "processHighWaterRssBytes": 864587776,
+        "gaps": {
+          "n": 528,
+          "median": 5.554061,
+          "p10": 5.112272,
+          "p90": 5.83382,
+          "p95": 5.927076,
+          "p99": 8.457278,
+          "min": 1.858487,
+          "max": 178.814602
+        },
+        "hashSlices": {
+          "n": 0,
+          "median": null,
+          "p10": null,
+          "p90": null,
+          "p95": null,
+          "p99": null,
+          "min": null,
+          "max": null
+        },
+        "hashes": 0,
+        "snapshotBytes": 0,
+        "snapshotCopyMs": 0,
+        "maxSnapshotCopyMs": 0
+      }
+    }
+  ],
+  "completed": {
+    "event": "completed",
+    "largeWarmPairsPerStrategy": 20,
+    "smallWarmPairsPerStrategy": 5,
+    "meetsSampleCount": true,
+    "byteIdentical": true,
+    "independentReadsPreserved": true,
+    "externalInputsUnchanged": true
+  },
+  "verification": {
+    "baselineUnit": {
+      "passed": 584,
+      "existingSkipped": 1
+    },
+    "experimentalUnit": {
+      "passed": 217,
+      "existingSkipped": 1,
+      "fileCount": 7,
+      "independentFilesSerialized": true,
+      "assertionsAndDeadlinesUnchanged": true
+    },
+    "newTargetedChecks": {
+      "passed": 20,
+      "forcedPostExchangeProcessTerminationAndRestart": true,
+      "postCommitFailurePreservesCommittedPhase": true,
+      "shutdownAtOpeningPreparedAndPreExchangeYields": true,
+      "preReadyFailurePreservesOriginalAndBlocksUnresolvedRetry": true
+    },
+    "nativeQualification": {
+      "instrumentedCases": 32,
+      "productionApiCases": 3
+    },
+    "experimentalDesktopPassed": [
+      "metadata-edit",
+      "metadata-playback",
+      "metadata-ui",
+      "metadata-ui --noowners",
+      "inline-metadata",
+      "player-stable --metadata",
+      "player-stable --metadata --volume noowners"
+    ],
+    "initialQualificationIssues": [
+      "One existing test hit its original 5s deadline in the first multi-file run; focused test, whole metadata suite and final serialized seven-file run passed unchanged. Timing cause unresolved.",
+      "Native runner lacked its disposable labs probe directory; fixed in research runner only."
+    ],
+    "productionSourceChanged": false,
+    "existingTestsChanged": false,
+    "phase2F2FilesPreserved": true,
+    "packagingPerformed": false
+  }
+}
